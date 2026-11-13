@@ -242,6 +242,7 @@ function Game({ start }: { start?: Screen }) {
           avatar={avatarForProfile(profile!)}
           autoSubmit={profile!.autoSubmit}
           blocks={profile!.blocks}
+          blocksDelay={profile!.blocksDelay}
           pageSeconds={profile!.pageSeconds}
           plan={current.plan}
           onFinish={finish}

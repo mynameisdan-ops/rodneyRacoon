@@ -1,7 +1,10 @@
-/* The block picture of a problem (BlockAid.tsx). Only transform and opacity animate. */
+/* The block picture of a problem (BlockAid.tsx). Only transform and opacity animate.
+   The whole picture fades in after --block-wait (the player's "Blocks after" setting);
+   --block-start already includes that wait, and --own is a block's or frame's extra delay. */
 .block-aid {
   position: relative;
   flex: none;
+  animation: block-aid-in var(--block-fade) ease-out var(--block-wait) both;
 }
 
 .block {
@@ -18,12 +21,6 @@
 }
 .block--b {
   background-color: #3a86ff;
-}
-.block--c {
-  background-color: #ffc53d;
-}
-.block--d {
-  background-color: #2a9d8f;
 }
 
 /* A tens rod: notched into ten. */
@@ -45,18 +42,56 @@
 }
 
 .block--moves {
-  animation: block-move var(--block-move) cubic-bezier(0.3, 0.9, 0.35, 1.1) var(--block-start) both;
+  animation: block-move var(--block-move) cubic-bezier(0.3, 0.9, 0.35, 1.1)
+    calc(var(--block-start) + var(--own, 0ms)) both;
 }
 
-.block--leaves {
-  animation: block-leave var(--block-move) ease-in var(--block-start) both;
+/* A group arriving: slides in from --dx/--dy as it fades in. */
+.block--enters {
+  animation: block-enter var(--block-move) cubic-bezier(0.3, 0.9, 0.35, 1.1)
+    calc(var(--block-start) + var(--own, 0ms)) both;
+}
+
+/* Taken away and lit both lay a layer over the block (opacity only, never a color change):
+   gray with a dashed edge for taken away, warm for the answer's group. */
+.block--taken::after,
+.block--lit::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 6px;
+  animation: block-cover 450ms ease-out calc(var(--block-start) + var(--block-move)) both;
+}
+
+.block--taken::after {
+  background: #d9d6cc;
+  border: 3px dashed #8d8a80;
+  animation-delay: var(--block-start);
+}
+
+.block--lit::after {
+  background-color: #f08a3c;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 45%);
+  border: 3px solid var(--ink);
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.18);
 }
 
 .block-aid__frame {
   position: absolute;
   border: 3px dashed var(--ink-soft);
   border-radius: 10px;
-  animation: block-frame 300ms ease-out calc(var(--block-start) + var(--block-move)) both;
+  animation: block-frame 300ms ease-out calc(var(--block-start) + var(--own, var(--block-move)))
+    both;
+}
+
+.block-aid__frame--lit {
+  border: 4px solid #e8590c;
+}
+
+@keyframes block-aid-in {
+  from {
+    opacity: 0;
+  }
 }
 
 @keyframes block-move {
@@ -65,9 +100,15 @@
   }
 }
 
-@keyframes block-leave {
-  to {
-    transform: translate(40px, -70px) rotate(25deg);
+@keyframes block-enter {
+  from {
+    transform: translate(var(--dx), var(--dy));
+    opacity: 0;
+  }
+}
+
+@keyframes block-cover {
+  from {
     opacity: 0;
   }
 }

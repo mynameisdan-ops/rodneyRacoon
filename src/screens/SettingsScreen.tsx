@@ -363,9 +363,21 @@ function PlayerPanel({
             ]}
             onPick={(blocks) => onUpdate({ blocks })}
           />
+          {player.blocks && (
+            <Choices
+              label="Blocks after"
+              value={player.blocksDelay}
+              options={CONFIG.blocks.delayChoices.map((s) => ({
+                value: s,
+                text: s === 0 ? 'Right away' : `${s} s`,
+              }))}
+              onPick={(blocksDelay) => onUpdate({ blocksDelay })}
+            />
+          )}
           <p className="settings__note">
             A new age restarts the difficulty. Difficulty adapts inside each level, never above
-            Hardest. Blocks show how each problem works (try 90 s per page with them).
+            Hardest. Blocks show how each problem works, after a wait so the problem is tried first
+            (try 90 s per page with them).
           </p>
         </>
       ) : (

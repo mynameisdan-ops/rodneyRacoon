@@ -48,6 +48,7 @@ const base = {
   hardest: 1,
   mixMulDiv: false,
   blocks: false,
+  blocksDelay: CONFIG.blocks.delaySeconds,
   stats: emptyStats(),
 };
 

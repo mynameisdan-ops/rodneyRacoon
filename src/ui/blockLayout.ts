@@ -8,10 +8,10 @@ import type { Problem } from '../game/problems';
  * - `+`: the two numbers as two groups that slide together into rows of ten.
  * - `+` with a blank (`3 + _ = 10`): the total as rows of ten, the known part filled, the
  *   rest empty outlines to count.
- * - `−`: the first number; the second number's blocks fly away.
- * - `×`: both ways at once: `a` groups of `b` close up into an array, and `b` groups of `a`
- *   close up into the same array (grouped in rows on one side, columns on the other).
- * - `÷`: a pile that splits into `b` equal groups (each group is the answer).
+ * - `−`: the first number stays on show; the second number's blocks turn gray where they are.
+ * - `×`: `a` groups of `b`, each group framed, all one color, dropping in one group at a time
+ *   (rows, or columns when there are more groups than blocks in each).
+ * - `÷`: a pile dealt into `b` framed groups; then one group lights up (that's the answer).
  *
  * Past 20, numbers are tens rods and ones. For taking away with borrowing, the first number is
  * drawn already regrouped (a rod fewer, ten more ones), so the only motion is taking away; for
@@ -20,11 +20,21 @@ import type { Problem } from '../game/problems';
 
 export const BLOCK_BOX = { w: 760, h: 250 } as const;
 
-/** When blocks start moving and how long a move takes, in ms (the whole picture is < 1 s). */
-export const BLOCK_TIMING = { start: 250, move: 600 } as const;
+/**
+ * The picture's motion, in ms, counted from when the blocks appear (after the player's wait,
+ * `CONFIG.blocks`): when blocks start moving, how long a move takes, and for ×, the wait
+ * between groups arriving (at most `stagger`, and all of them within `groups`).
+ */
+export const BLOCK_TIMING = {
+  fadeIn: 300,
+  start: 450,
+  move: 600,
+  stagger: 220,
+  groups: 1400,
+} as const;
 
-/** Colors by role: the first number, the second, and groups that alternate. */
-export type BlockTone = 'a' | 'b' | 'c' | 'd';
+/** Colors by role: the first number and the second. */
+export type BlockTone = 'a' | 'b';
 
 export interface Block {
   /** Final place (top-left) and size, in design units inside `BLOCK_BOX`. */
@@ -35,8 +45,14 @@ export interface Block {
   /** Where it starts, when it moves. */
   from?: { x: number; y: number };
   tone: BlockTone;
-  /** Flies away (taking away). */
-  leaves?: boolean;
+  /** Taken away: turns gray where it is, so the starting number stays on show. */
+  taken?: boolean;
+  /** Lights up once it has moved (the one shared group that is the answer). */
+  lit?: boolean;
+  /** Slides in from `from` (a group arriving), rather than moving from one place to another. */
+  enters?: boolean;
+  /** Extra wait before this block's move, in ms (groups arriving one after another). */
+  delay?: number;
   /** An empty place to count (a missing addend). */
   ghost?: boolean;
   /** A tens rod (ten ones tall). */
@@ -49,6 +65,10 @@ export interface GroupFrame {
   y: number;
   w: number;
   h: number;
+  /** When it appears, in ms after the blocks start (default: once they have moved). */
+  delay?: number;
+  /** The group that is the answer. */
+  lit?: boolean;
 }
 
 export interface BlockPicture {
@@ -154,7 +174,7 @@ function subOnes(a: number, b: number): BlockPicture {
   const blocks: Block[] = cells.map((cell, i) => ({
     ...unit(cell, pitch, x0, y0),
     tone: 'a',
-    ...(i >= a - b ? { leaves: true } : {}),
+    ...(i >= a - b ? { taken: true } : {}),
   }));
   return { blocks, frames: [] };
 }
@@ -228,54 +248,80 @@ function subTens(a: number, b: number): BlockPicture {
   const placed = tensAndOnes(tens, ones, pitch, x0, y0, 'a');
   const rods = placed.filter((k) => k.rod);
   const units = placed.filter((k) => !k.rod);
-  // The last rods and the last ones leave.
+  // The last rods and the last ones are taken away.
   const blocks = [
-    ...rods.map((k, i) => (i >= rods.length - tb ? { ...k, leaves: true } : k)),
-    ...units.map((k, i) => (i >= units.length - ob ? { ...k, leaves: true } : k)),
+    ...rods.map((k, i) => (i >= rods.length - tb ? { ...k, taken: true } : k)),
+    ...units.map((k, i) => (i >= units.length - ob ? { ...k, taken: true } : k)),
   ];
   return { blocks, frames: [] };
 }
 
 // ---- Times and sharing ----
 
+/** Space between groups, in pitches, so each group's frame stands apart. */
+const GROUP_GAP = 0.4;
+/** How far a group slides in from, in pitches. */
+const SLIDE = 1.5;
+
 /**
- * Two pictures of the same array side by side: `a` groups of `b` and `b` groups of `a`, each
- * group closing up. The array is always wider than tall (the smaller number is its height), so
- * one side groups it in rows and the other in columns: the same blocks, counted two ways.
+ * `a` groups of `b`: one array split into framed groups, all one color (the frames carry the
+ * grouping). Groups are rows, or columns when there are more groups than blocks in each, so
+ * the array stays wider than tall. Each group slides in after the one before.
  */
 function times(a: number, b: number): BlockPicture {
-  const half = (BLOCK_BOX.w - 40) / 2;
-  const spread = 0.5; // extra space between groups at the start, in pitches
-  const [tall, wide] = [Math.min(a, b), Math.max(a, b)];
+  const asColumns = a > b;
+  // Across the groups (with gaps) and along each group.
+  const across = a + (a - 1) * GROUP_GAP;
+  const [spanW, spanH] = asColumns ? [across, b] : [b, across];
   const pitch = Math.min(
-    MAX_PITCH * 0.75,
-    BLOCK_BOX.h / (tall + (tall - 1) * spread),
-    half / (wide + (wide - 1) * spread),
+    MAX_PITCH * 0.8,
+    // Room for the frames' padding on both sides, and for the slide in.
+    BLOCK_BOX.w / (spanW + 0.3 + (asColumns ? 0 : SLIDE)),
+    BLOCK_BOX.h / (spanH + 0.3 + (asColumns ? SLIDE : 0)),
   );
-  const panel = (groups: number, per: number, left: number, tones: [BlockTone, BlockTone]) => {
-    // Groups are columns when there are more groups than blocks in each.
-    const asColumns = groups > per;
-    const ex = left + center(half, wide, pitch);
-    const ey = center(BLOCK_BOX.h, tall, pitch);
-    const sx = left + center(half, wide + (asColumns ? (wide - 1) * spread : 0), pitch);
-    const sy = center(BLOCK_BOX.h, tall + (asColumns ? 0 : (tall - 1) * spread), pitch);
-    return rows(groups * per, per).map(({ col, row }): Block => {
-      // `row` is the group and `col` the place in it; columns swap them on screen.
-      const cell = asColumns ? { col: row, row: col } : { col, row };
-      const end = unit(cell, pitch, ex, ey);
+  const x0 = (BLOCK_BOX.w - (spanW * pitch - pitch * GAP)) / 2;
+  const y0 = (BLOCK_BOX.h - (spanH * pitch - pitch * GAP)) / 2;
+  const stagger = Math.min(BLOCK_TIMING.stagger, BLOCK_TIMING.groups / a);
+  const step = pitch * (1 + GROUP_GAP);
+  const pad = pitch * 0.12;
+  const blocks: Block[] = [];
+  const frames: GroupFrame[] = [];
+  for (let g = 0; g < a; g++) {
+    const delay = g * stagger;
+    const gx = asColumns ? x0 + g * step : x0;
+    const gy = asColumns ? y0 : y0 + g * step;
+    for (let i = 0; i < b; i++) {
+      const cell = asColumns ? { col: 0, row: i } : { col: i, row: 0 };
+      const end = unit(cell, pitch, gx, gy);
+      // Rows slide in from the left, columns drop from above.
       const from = asColumns
-        ? { x: sx + cell.col * pitch * (1 + spread), y: end.y }
-        : { x: end.x, y: sy + cell.row * pitch * (1 + spread) };
-      return { ...end, from, tone: tones[row % 2]! };
+        ? { x: end.x, y: end.y - SLIDE * pitch }
+        : { x: end.x - SLIDE * pitch, y: end.y };
+      blocks.push({ ...end, from: clampFrom(from, end), tone: 'a', enters: true, delay });
+    }
+    const len = b * pitch - pitch * GAP;
+    const thick = pitch * (1 - GAP);
+    frames.push({
+      x: gx - pad,
+      y: gy - pad,
+      w: (asColumns ? thick : len) + 2 * pad,
+      h: (asColumns ? len : thick) + 2 * pad,
+      delay: delay + BLOCK_TIMING.move,
     });
-  };
-  return {
-    blocks: [...panel(a, b, 0, ['a', 'c']), ...panel(b, a, half + 40, ['b', 'd'])],
-    frames: [],
-  };
+  }
+  return { blocks, frames };
 }
 
-/** A pile of `a` that splits into `b` equal groups (rows), each group framed. */
+/** Keeps a sliding block's start inside the box (the slide just gets shorter). */
+const clampFrom = (from: { x: number; y: number }, end: { w: number; h: number }) => ({
+  x: Math.min(Math.max(0, from.x), BLOCK_BOX.w - end.w),
+  y: Math.min(Math.max(0, from.y), BLOCK_BOX.h - end.h),
+});
+
+/**
+ * A pile of `a` dealt into `b` equal groups (rows), each group framed, all one color. Then the
+ * first group lights up: how many in one group is the answer.
+ */
 function share(a: number, b: number): BlockPicture {
   const q = a / b;
   const pileCols = a > 50 ? 20 : 10;
@@ -283,7 +329,7 @@ function share(a: number, b: number): BlockPicture {
   const spread = 0.5;
   const pitch = Math.min(
     MAX_PITCH * 0.75,
-    BLOCK_BOX.h / (b + (b - 1) * spread),
+    BLOCK_BOX.h / (b + (b - 1) * spread + 0.3), // + room for the frames' padding
     BLOCK_BOX.h / size(pile).rows,
     BLOCK_BOX.w / pileCols,
   );
@@ -298,7 +344,12 @@ function share(a: number, b: number): BlockPicture {
     const slot = Math.floor(i / b);
     const end = unit({ col: slot, row: 0 }, pitch, gx, rowY(group));
     const from = unit(cell, pitch, px, py);
-    return { ...end, from: { x: from.x, y: from.y }, tone: group % 2 ? 'b' : 'a' };
+    return {
+      ...end,
+      from: { x: from.x, y: from.y },
+      tone: 'b',
+      ...(group === 0 ? { lit: true } : {}),
+    };
   });
   const pad = pitch * 0.12;
   const frames = Array.from({ length: b }, (_, r) => ({
@@ -306,6 +357,7 @@ function share(a: number, b: number): BlockPicture {
     y: rowY(r) - pad,
     w: q * pitch - pitch * GAP + 2 * pad,
     h: pitch * (1 - GAP) + 2 * pad,
+    ...(r === 0 ? { lit: true } : {}),
   }));
   return { blocks, frames };
 }

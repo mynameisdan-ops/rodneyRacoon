@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_AUDIO, emptySave, migrate, NewerSaveError, SAVE_VERSION } from './schema';
+import { CONFIG } from '../game/config';
 
 describe('migrate', () => {
   it('returns an empty save for nothing or junk', () => {
@@ -15,7 +16,7 @@ describe('migrate', () => {
 
   it('keeps valid data unchanged', () => {
     const save = {
-      version: 8,
+      version: 9,
       lastProfileId: 'a',
       audio: { sound: 3, music: 0, muted: true },
       profiles: [
@@ -54,6 +55,7 @@ describe('migrate', () => {
           hardest: 0.5,
           mixMulDiv: true,
           blocks: true,
+          blocksDelay: 10,
           stats: {
             skills: { doubles: { answered: 10, right: 9, firstTry: 7, ms: 31000 } },
             recent: [{ at: 9, level: 1, right: 9, total: 10, stars: 2, passed: true, seconds: 41 }],
@@ -129,6 +131,14 @@ describe('migrate', () => {
     expect(out.profiles[0]).toMatchObject({ mixMulDiv: false, blocks: false });
   });
 
+  it('migrates a v8 save: blocks wait the default time', () => {
+    const out = migrate({ version: 8, profiles: [{ id: 'a', name: 'Sam', blocks: true }] });
+    expect(out.profiles[0]).toMatchObject({
+      blocks: true,
+      blocksDelay: CONFIG.blocks.delaySeconds,
+    });
+  });
+
   it('cleans up damaged player settings and stats', () => {
     const out = migrate({
       version: 7,
@@ -141,6 +151,7 @@ describe('migrate', () => {
           hardest: 7,
           mixMulDiv: 'yes',
           blocks: 1,
+          blocksDelay: 7,
           stats: {
             skills: {
               doubles: { answered: 4, right: 9, firstTry: 5, ms: -3 },
@@ -160,6 +171,7 @@ describe('migrate', () => {
       hardest: 1,
       mixMulDiv: false,
       blocks: false,
+      blocksDelay: CONFIG.blocks.delaySeconds,
     });
     expect(a!.stats.skills).toEqual({ doubles: { answered: 4, right: 4, firstTry: 4, ms: 0 } });
     expect(a!.stats.recent).toEqual([

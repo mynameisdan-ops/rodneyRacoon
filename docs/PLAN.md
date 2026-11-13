@@ -115,7 +115,8 @@ Numbers in `CONFIG.adaptive`.
   are in the repo. The app has no camera or photo feature.
 - **Look picker** in the player editor: pick a preset, then the shirt, pants and shoe colors.
   Shop items (hats, capes, packs, pets) are extra layers on top. A new save version adds
-  `avatar` (v6 went to M9's sound settings, v8 to the × ÷ and blocks settings, so it is v9).
+  `avatar` (v6 went to M9's sound settings, v8 to the × ÷ and blocks settings, v9 to the
+  blocks' wait, so it is v10).
 - The same `<Hero>` is used everywhere (map, page strip, cut scenes, shop), posed by a prop and
   (from M7b) given an expression.
 
@@ -143,8 +144,10 @@ Numbers in `CONFIG.adaptive`.
   (save v8): **× and ÷** (in their levels / in every page: 30% of a page on levels 1–24 is
   times and sharing, each table at the player's own rating, the easier tables only for younger
   players) and **blocks** (off / show each problem: + joins two groups into rows of ten, −
-  sends blocks away, a missing number shows empty places, × shows the same array grouped both
-  ways, ÷ deals a pile into equal groups; past 20, tens rods and ones). Name & color
+  grays out the taken blocks in place, a missing number shows empty places, × shows `a` framed
+  groups of `b` in one color arriving one at a time, ÷ deals a pile onto framed plates and
+  lights up one; past 20, tens rods and ones). Added Nov 13 (save v9): **blocks after** (right
+  away / 3 / 5 / 10 s, default 5), so the problem is tried before the blocks appear. Name & color
   (the player editor), **start over** (levels, stars, stickers, difficulty and stats; coins, gear
   and settings are kept) and delete, each confirmed.
 - **Progress**: levels passed, stars, pages played, right %, seconds per answer; a row per fact
