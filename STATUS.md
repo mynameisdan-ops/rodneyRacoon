@@ -60,6 +60,6 @@ are playable with rewards, audio and parent settings.
 
 ## Handoff
 
-- **Branch:** `fb-blocks-refine` (Nov 13 feedback), committed, not yet merged to `main`. On the user's
+- **Branch:** `main`, pushed, with `fb-blocks-refine` (Nov 13 feedback) merged. On the user's
   PC, `handover.md` is the user's own old file (out of date; leave it).
 - **Waiting on the user:** installing and playing on the PC and the tablet, photos for M8.
