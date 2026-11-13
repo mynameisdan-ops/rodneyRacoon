@@ -16,7 +16,7 @@ import { GEAR_SLOTS, getItem, type Gear } from '../content/shop';
 /**
  * Save format. Bump SAVE_VERSION and add a step to `migrate` whenever this shape changes.
  */
-export const SAVE_VERSION = 8;
+export const SAVE_VERSION = 9;
 
 /** A player. The adaptive fields (`age`, `ratings`, `weakFacts`) were added in v3. */
 export interface Profile extends AdaptiveState {
@@ -46,6 +46,9 @@ export interface Profile extends AdaptiveState {
   mixMulDiv: boolean;
   /** A parent setting: each problem drawn as blocks that join, split or group (added in v8). */
   blocks: boolean;
+  /** Seconds a problem is on show before its blocks appear, one of `CONFIG.blocks.delayChoices`
+   * (added in v9, so a child tries the problem before counting). */
+  blocksDelay: number;
   /** For the parent: answers by fact family and recent pages (added in v7). */
   stats: PlayerStats;
 }
@@ -98,7 +101,8 @@ export function migrate(raw: unknown): SaveData {
   // `autoSubmit` (Enter), v3 added `age` (not set), `ratings` and `weakFacts` (empty),
   // v4 added `unlockAll` (off), v5 added `coins` (0), `owned` and `gear` (none), v6 added
   // `audio` (the default volumes), v7 added `pageSeconds` (60), `adapts` (on), `hardest` (no
-  // limit) and `stats` (empty), v8 added `mixMulDiv` and `blocks` (both off).
+  // limit) and `stats` (empty), v8 added `mixMulDiv` and `blocks` (both off),
+  // v9 added `blocksDelay` (the default wait).
   const profiles = Array.isArray(raw.profiles)
     ? raw.profiles.map(sanitizeProfile).filter((p): p is Profile => p !== null)
     : [];
@@ -149,6 +153,7 @@ function sanitizeProfile(raw: unknown): Profile | null {
     hardest: oneOf(raw.hardest, CONFIG.adaptive.hardestChoices, 1),
     mixMulDiv: raw.mixMulDiv === true,
     blocks: raw.blocks === true,
+    blocksDelay: oneOf(raw.blocksDelay, CONFIG.blocks.delayChoices, CONFIG.blocks.delaySeconds),
     stats: sanitizeStats(raw.stats),
   };
 }

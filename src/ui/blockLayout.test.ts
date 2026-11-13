@@ -19,7 +19,7 @@ const make = (a: number, op: Op, b: number, unknown: Problem['unknown'] = 'resul
 
 /** How many ones a set of blocks is worth (a rod is ten). */
 const worth = (blocks: readonly Block[]) => blocks.reduce((n, k) => n + (k.rod ? 10 : 1), 0);
-const solid = (pic: BlockPicture) => pic.blocks.filter((k) => !k.ghost && !k.leaves);
+const solid = (pic: BlockPicture) => pic.blocks.filter((k) => !k.ghost && !k.taken);
 
 const inside = (x: number, y: number, w: number, h: number) =>
   x >= -0.01 && y >= -0.01 && x + w <= BLOCK_BOX.w + 0.01 && y + h <= BLOCK_BOX.h + 0.01;
@@ -38,10 +38,12 @@ describe('blockPicture', () => {
     expect(pic.blocks.filter((k) => k.ghost)).toHaveLength(7);
   });
 
-  it('takes away: the second number leaves, the answer stays', () => {
+  it('takes away: all of the first number stays, the second turns gray in place', () => {
     const pic = blockPicture(make(9, '−', 4))!;
     expect(pic.blocks).toHaveLength(9);
     expect(solid(pic)).toHaveLength(5);
+    expect(pic.blocks.filter((k) => k.taken)).toHaveLength(4);
+    expect(pic.blocks.every((k) => !k.from)).toBe(true); // nothing moves
   });
 
   it('takes away with borrowing, drawn already regrouped', () => {
@@ -57,18 +59,21 @@ describe('blockPicture', () => {
     expect(pic.blocks.filter((k) => !k.rod)).toHaveLength(15);
   });
 
-  it('multiplies both ways: a groups of b and b groups of a', () => {
-    const pic = blockPicture(make(2, '×', 3))!;
+  it('multiplies: a framed groups of b, one color, arriving one after another', () => {
+    const pic = blockPicture(make(3, '×', 4))!;
     expect(pic.blocks).toHaveLength(12);
-    const left = pic.blocks.filter((k) => k.tone === 'a' || k.tone === 'c');
-    expect(left).toHaveLength(6);
-    expect(new Set(left.map((k) => k.y)).size).toBe(2); // 2 rows of 3
-    // The same 2 × 3 array, as 3 columns of 2 that start apart.
-    const right = pic.blocks.filter((k) => k.tone === 'b' || k.tone === 'd');
-    expect(new Set(right.map((k) => k.y)).size).toBe(2);
-    expect(new Set(right.map((k) => k.x)).size).toBe(3);
-    expect(new Set(right.map((k) => k.from!.x)).size).toBe(3);
-    expect(right.filter((k) => k.tone === 'b')).toHaveLength(4); // columns 1 and 3
+    expect(pic.frames).toHaveLength(3);
+    expect(new Set(pic.blocks.map((k) => k.tone))).toEqual(new Set(['a']));
+    expect(new Set(pic.blocks.map((k) => k.y)).size).toBe(3); // 3 rows of 4
+    expect(new Set(pic.blocks.map((k) => k.delay)).size).toBe(3); // a group at a time
+    expect(pic.blocks.every((k) => k.enters && k.from)).toBe(true);
+  });
+
+  it('multiplies: more groups than blocks in each are columns', () => {
+    const pic = blockPicture(make(6, '×', 2))!;
+    expect(new Set(pic.blocks.map((k) => k.x)).size).toBe(6); // 6 columns of 2
+    expect(new Set(pic.blocks.map((k) => k.y)).size).toBe(2);
+    for (const f of pic.frames) expect(f.h).toBeGreaterThan(f.w);
   });
 
   it('shares: b groups, each the size of the answer', () => {
@@ -78,6 +83,11 @@ describe('blockPicture', () => {
     const byRow = new Map<number, number>();
     for (const k of pic.blocks) byRow.set(k.y, (byRow.get(k.y) ?? 0) + 1);
     expect([...byRow.values()]).toEqual([4, 4, 4]);
+    // One color, and the one group that is the answer lights up.
+    expect(new Set(pic.blocks.map((k) => k.tone)).size).toBe(1);
+    expect(pic.blocks.filter((k) => k.lit)).toHaveLength(4);
+    expect(new Set(pic.blocks.filter((k) => k.lit).map((k) => k.y)).size).toBe(1);
+    expect(pic.frames.filter((f) => f.lit)).toHaveLength(1);
   });
 
   it('draws nothing for a zero product', () => {
@@ -91,14 +101,16 @@ describe('blockPicture', () => {
         const pic = blockPicture(p);
         if (!pic) continue;
         // What's left at the end is worth the answer, or the total for a missing addend.
-        const expected =
-          p.op === '×' ? 2 * p.result : p.op === '÷' ? p.a : p.unknown === 'b' ? p.a : p.result;
+        const expected = p.op === '÷' ? p.a : p.unknown === 'b' ? p.a : p.result;
         expect(worth(solid(pic)), `${skill} ${p.key}`).toBe(expected);
         for (const k of pic.blocks) {
           expect(inside(k.x, k.y, k.w, k.h), `${skill} ${p.key} end`).toBe(true);
           if (k.from)
             expect(inside(k.from.x, k.from.y, k.w, k.h), `${skill} ${p.key} start`).toBe(true);
         }
+        for (const f of pic.frames)
+          expect(inside(f.x, f.y, f.w, f.h), `${skill} ${p.key} frame`).toBe(true);
+        if (p.op === '÷') expect(pic.blocks.filter((k) => k.lit)).toHaveLength(p.result);
         const ends = new Set(pic.blocks.map((k) => `${Math.round(k.x)},${Math.round(k.y)}`));
         expect(ends.size, `${skill} ${p.key} overlap`).toBe(pic.blocks.length);
       }

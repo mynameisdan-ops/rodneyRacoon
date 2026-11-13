@@ -25,6 +25,8 @@ interface Props {
   autoSubmit: boolean;
   /** Draw each problem as blocks (a parent setting). */
   blocks?: boolean;
+  /** Seconds before the blocks appear. */
+  blocksDelay?: number;
   /** Seconds on the clock (a parent can give a player more than the standard page). */
   pageSeconds: number;
   /** How many problems, how hard, and which missed facts to bring back (adaptive difficulty). */
@@ -74,7 +76,8 @@ export function PageScreen(props: Props) {
 }
 
 function TimedPage(props: Props) {
-  const { level, avatar, autoSubmit, blocks = false, pageSeconds, plan, onFinish, onQuit } = props;
+  const { level, avatar, autoSubmit, blocks = false, blocksDelay = 0 } = props;
+  const { pageSeconds, plan, onFinish, onQuit } = props;
   const [problems] = useState<Problem[]>(() =>
     generatePage(
       level.skill,
@@ -250,7 +253,7 @@ function TimedPage(props: Props) {
       ) : done ? (
         <div className="page-over">{state.timedOut ? "Time's up!" : 'Page done!'}</div>
       ) : (
-        <ProblemView state={state} blocks={blocks} />
+        <ProblemView state={state} blocks={blocks} blocksDelay={blocksDelay} />
       )}
       {state.combo >= 3 && !done && !paused && <ComboBadge combo={state.combo} />}
     </PageLayout>
@@ -274,7 +277,8 @@ function ComboBadge({ combo }: { combo: number }) {
   );
 }
 
-function ProblemView({ state, blocks }: { state: SessionState; blocks: boolean }) {
+function ProblemView(props: { state: SessionState; blocks: boolean; blocksDelay: number }) {
+  const { state, blocks, blocksDelay } = props;
   const problem = currentProblem(state);
   if (!problem) return null;
   const fb = state.feedback;
@@ -302,7 +306,9 @@ function ProblemView({ state, blocks }: { state: SessionState; blocks: boolean }
         <span className="problem__op">=</span>
         {problem.unknown === 'result' ? box : <span>{problem.result}</span>}
       </div>
-      {blocks && <BlockAid key={`blocks-${state.index}`} problem={problem} />}
+      {blocks && (
+        <BlockAid key={`blocks-${state.index}`} problem={problem} delaySeconds={blocksDelay} />
+      )}
       {fb?.kind === 'correct' && (
         <div className="cheer" key={`cheer-${fb.seq}`}>
           ✓

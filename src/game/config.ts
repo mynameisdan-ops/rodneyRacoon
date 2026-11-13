@@ -67,6 +67,13 @@ export const CONFIG = {
    * A parent setting ("× and ÷: In every page"): times and sharing problems mixed into pages
    * that don't have them yet (levels 1–24), from Nov 2026 feedback.
    */
+  /** The "Blocks" setting: how long a problem is on show before its blocks appear. */
+  blocks: {
+    /** The waits a parent can pick, in seconds (0 = right away); one Settings button each. */
+    delayChoices: [0, 3, 5, 10],
+    /** The wait for every new player and every older save. */
+    delaySeconds: 5,
+  },
   mulDiv: {
     /** This share of such a page is × and ÷ (weak facts may take some of those places). */
     share: 0.3,

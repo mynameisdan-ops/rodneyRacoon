@@ -6,6 +6,7 @@ geometry (the hero's pace and the chaser that never reaches him), tested in `Tra
 `stripMotion.ts` is the pure motion of each answer on the strip (a dash, a stumble, the combo
 cut-in), tested in `stripMotion.test.ts`. `#strip` plays the strip by itself (`src/art/CLAUDE.md`).
 `blockLayout.ts` is the pure geometry of the "Blocks" picture of a problem (where each block ends
-and starts, which leave, group frames), tested in `blockLayout.test.ts`; `BlockAid` draws it in a
-fixed-size box with CSS keyframes (transform and opacity only). Check it on
+and starts, which are taken away or lit, group frames), tested in `blockLayout.test.ts`; `BlockAid` draws it in a
+fixed-size box with CSS keyframes (transform and opacity only), fading in after the player's
+"Blocks after" wait (all CSS delays, no timer). Check it on
 `#demo/page/<level>/blocks`.
