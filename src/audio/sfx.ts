@@ -488,7 +488,35 @@ export const SFX: Record<SfxName, Recipe> = {
   },
   scurry: (out, at) => {
     for (let i = 0; i < 5; i++) {
-      noise(out, { at: at + i * 0.04, dur: 0.02, gain: 0.07, filter: { type: 'highpass', freq: 3500 } });
+      noise(out, {
+        at: at + i * 0.04,
+        dur: 0.02,
+        gain: 0.07,
+        filter: { type: 'highpass', freq: 3500 },
+      });
     }
+  },
+  // Western Wagons: an ox's low moo, the hunt's soft pop, and a "Giddy-up!" crack.
+  moo: (out, at) => {
+    tone(out, {
+      type: 'sawtooth',
+      freq: 110,
+      to: 92,
+      at,
+      dur: 0.9,
+      gain: 0.12,
+      attack: 0.12,
+      env: 'hold',
+      vibrato: { rate: 5, depth: 3 },
+    });
+    noise(out, { at, dur: 0.8, gain: 0.05, attack: 0.1, filter: { type: 'lowpass', freq: 500 } });
+  },
+  pop: (out, at) => {
+    noise(out, { at, dur: 0.08, gain: 0.28, filter: { type: 'bandpass', freq: 1200 } });
+    tone(out, { freq: 300, to: 120, at, dur: 0.12, gain: 0.18 });
+  },
+  whipcrack: (out, at) => {
+    noise(out, { at, dur: 0.05, gain: 0.25, filter: { type: 'highpass', freq: 2500 } });
+    tone(out, { type: 'triangle', freq: 880, to: 1760, at: at + 0.06, dur: 0.12, gain: 0.08 });
   },
 };

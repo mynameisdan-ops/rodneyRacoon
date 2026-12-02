@@ -23,6 +23,9 @@ import { DEFAULT_AUDIO, migrate } from '../state/schema';
  *   #demo/worlds/2  #demo/shop  #demo/stickers/2  #demo/page/12  #demo/results/9  #demo/retry/9  #demo/scene/16
  *   #demo/settings  #demo/settings/sam (a player's page)
  *   #demo/crunchy  #demo/crunchy/12  #demo/crunchy/12/primes (Crunchy Numbers: start, a board, a rule family)
+ *   #demo/wagons  #demo/wagons/store  #demo/wagons/travel  #demo/wagons/stop/7  #demo/wagons/river/11
+ *     #demo/wagons/hunt  #demo/wagons/map  #demo/wagons/event  #demo/wagons/end  (Western Wagons; add
+ *     /easy, /medium or /hard last to pick the difficulty)
  *   #demo/magpie  #demo/magpie/europe/2 (Magpie on the Map: the Bureau, a region's case)
  *   #demo/page/12/blocks, #demo/page/3/mix, #demo/page/3/mix+blocks (Sam with those settings on)
  */
@@ -173,6 +176,20 @@ function screenFor(hash: string, sam: Profile): Screen {
       return n === undefined
         ? { name: 'game', id: 'crunchy-numbers' }
         : { name: 'game', id: 'crunchy-numbers', devStart: { board: n, family, seed: 7 } };
+    }
+    case 'wagons': {
+      // #demo/wagons (title), #demo/wagons/<screen>[/<stop>][/<difficulty>].
+      const parts = hash.split('/').slice(2);
+      const screen = parts[0];
+      const stop = parts.find((p) => /^[0-9]+$/.test(p));
+      const difficulty = parts.find((p) => p === 'easy' || p === 'medium' || p === 'hard');
+      return screen
+        ? {
+            name: 'game',
+            id: 'western-wagons',
+            devStart: { screen, stop: stop ? Number(stop) : undefined, difficulty },
+          }
+        : { name: 'game', id: 'western-wagons' };
     }
     case 'magpie': {
       // #demo/magpie (the Bureau), #demo/magpie/europe/2 (that region's case 2, a fixed seed).

@@ -34,6 +34,11 @@ are playable with rewards, audio and parent settings.
   voices, notebook, passport, parent tabs (`src/games/magpie-map/CLAUDE.md`). Needs a play-test:
   clue difficulty per age, the 7-day budget, whether the voices read well on the tablet.
 
+- **Western Wagons (on `claude/project-thread-mqywm6`):** the third game, a 1849 wagon trip
+  from Missouri to Oregon with sourced fact cards, river crossings, hunting and store math
+  (`src/games/western-wagons/CLAUDE.md`). Needs a play-test with the kids: trip length, how
+  often events come, store math difficulty.
+
 - **On `main`:** M0–M7b, M9 and most of M10. All 40 levels with cut scenes; adaptive difficulty;
   a danger chasing the hero on each page; the world overview; coins, the 21-item shop and the
   40-sticker book; the Saturday-morning cartoon look (M7b) in all five worlds and the UI.
