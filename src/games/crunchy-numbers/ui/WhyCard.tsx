@@ -26,16 +26,40 @@ function Pairs({ n }: { n: number }) {
   const w = cols * 40 + 20;
   return (
     <div className="cn-why__col">
-      <svg width={w} height={Math.ceil((pairs + left) / 13) * 70 + 10} viewBox={`0 0 ${w} ${Math.ceil((pairs + left) / 13) * 70 + 10}`}>
+      <svg
+        width={w}
+        height={Math.ceil((pairs + left) / 13) * 70 + 10}
+        viewBox={`0 0 ${w} ${Math.ceil((pairs + left) / 13) * 70 + 10}`}
+      >
         {Array.from({ length: pairs + left }, (_, i) => {
           const x = 20 + (i % 13) * 40;
           const y = 20 + Math.floor(i / 13) * 70;
           const lone = i === pairs;
           return (
             <g key={i}>
-              {!lone && <rect x={x - 13} y={y - 13} width={26} height={56} rx={13} fill="none" stroke="#9a8a70" strokeWidth={2} />}
-              <circle cx={x} cy={y} r={10} fill={lone ? OOPS : '#e7a33c'} stroke={INK} strokeWidth={2} />
-              {!lone && <circle cx={x} cy={y + 30} r={10} fill="#e7a33c" stroke={INK} strokeWidth={2} />}
+              {!lone && (
+                <rect
+                  x={x - 13}
+                  y={y - 13}
+                  width={26}
+                  height={56}
+                  rx={13}
+                  fill="none"
+                  stroke="#9a8a70"
+                  strokeWidth={2}
+                />
+              )}
+              <circle
+                cx={x}
+                cy={y}
+                r={10}
+                fill={lone ? OOPS : '#e7a33c'}
+                stroke={INK}
+                strokeWidth={2}
+              />
+              {!lone && (
+                <circle cx={x} cy={y + 30} r={10} fill="#e7a33c" stroke={INK} strokeWidth={2} />
+              )}
             </g>
           );
         })}
@@ -65,9 +89,25 @@ function Line({ n, value, bigger }: { n: number; value: number; bigger: boolean 
           fill={GOOD}
           opacity={0.35}
         />
-        <line x1={20} x2={W - 20} y1={64} y2={64} stroke={INK} strokeWidth={4} strokeLinecap="round" />
+        <line
+          x1={20}
+          x2={W - 20}
+          y1={64}
+          y2={64}
+          stroke={INK}
+          strokeWidth={4}
+          strokeLinecap="round"
+        />
         {Array.from({ length: span + 1 }, (_, i) => (
-          <line key={i} x1={x(lo + i)} x2={x(lo + i)} y1={56} y2={72} stroke={INK} strokeWidth={2} />
+          <line
+            key={i}
+            x1={x(lo + i)}
+            x2={x(lo + i)}
+            y1={56}
+            y2={72}
+            stroke={INK}
+            strokeWidth={2}
+          />
         ))}
         <g fontFamily={FONT} textAnchor="middle">
           <text x={x(n)} y={42} fontSize={34} fill={GOOD}>
@@ -86,7 +126,17 @@ function Line({ n, value, bigger }: { n: number; value: number; bigger: boolean 
   );
 }
 
-function Track({ m, value, below, above }: { m: number; value: number; below: number; above: number }) {
+function Track({
+  m,
+  value,
+  below,
+  above,
+}: {
+  m: number;
+  value: number;
+  below: number;
+  above: number;
+}) {
   return (
     <div className="cn-why__col">
       <div className="cn-why__track">
@@ -109,10 +159,34 @@ function Fraction({ num, den, want }: { num: number; den: number; want: number }
     <div className="cn-why__col">
       <svg width={W + 8} height={120} viewBox={`-4 -4 ${W + 8} 120`}>
         {Array.from({ length: den }, (_, i) => (
-          <rect key={i} x={i * cell} y={0} width={cell} height={64} fill={i < num ? '#e7a33c' : '#fff8e8'} stroke={INK} strokeWidth={2.5} />
+          <rect
+            key={i}
+            x={i * cell}
+            y={0}
+            width={cell}
+            height={64}
+            fill={i < num ? '#e7a33c' : '#fff8e8'}
+            stroke={INK}
+            strokeWidth={2.5}
+          />
         ))}
-        <line x1={want * cell} x2={want * cell} y1={-4} y2={78} stroke={GOOD} strokeWidth={5} strokeLinecap="round" />
-        <text x={want * cell} y={108} fontFamily={FONT} fontSize={28} textAnchor="middle" fill={GOOD}>
+        <line
+          x1={want * cell}
+          x2={want * cell}
+          y1={-4}
+          y2={78}
+          stroke={GOOD}
+          strokeWidth={5}
+          strokeLinecap="round"
+        />
+        <text
+          x={want * cell}
+          y={108}
+          fontFamily={FONT}
+          fontSize={28}
+          textAnchor="middle"
+          fill={GOOD}
+        >
           {want}
         </text>
       </svg>
@@ -132,10 +206,12 @@ function Body({ why }: { why: Why }) {
       return (
         <div className="cn-why__col">
           <Big>
-            {why.expr.a} {why.expr.op} {why.expr.b} = <span style={{ color: OOPS }}>{why.value}</span>
+            {why.expr.a} {why.expr.op} {why.expr.b} ={' '}
+            <span style={{ color: OOPS }}>{why.value}</span>
           </Big>
           <Big>
-            <span style={{ color: OOPS }}>{why.value}</span> ≠ <span style={{ color: GOOD }}>{why.target}</span>
+            <span style={{ color: OOPS }}>{why.value}</span> ≠{' '}
+            <span style={{ color: GOOD }}>{why.target}</span>
           </Big>
         </div>
       );

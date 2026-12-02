@@ -21,7 +21,10 @@ function SnackArt({ snack, variant }: { snack: Snack; variant: number }) {
       {cookie ? (
         <g>
           <ellipse cx={80} cy={52} rx={68} ry={44} fill={base} {...ink(3)} />
-          <path d="M120 18 C138 28 146 44 144 58 C140 78 118 92 90 95 C118 84 136 66 130 40 C128 32 124 24 120 18Z" fill={shade(base, 0.3)} />
+          <path
+            d="M120 18 C138 28 146 44 144 58 C140 78 118 92 90 95 C118 84 136 66 130 40 C128 32 124 24 120 18Z"
+            fill={shade(base, 0.3)}
+          />
           {[
             [30, 40],
             [128, 56],
@@ -35,8 +38,17 @@ function SnackArt({ snack, variant }: { snack: Snack; variant: number }) {
       ) : (
         <g>
           <rect x={12} y={10} width={136} height={84} rx={12} fill={base} {...ink(3)} />
-          <path d="M136 12 C144 16 148 22 148 30 L148 80 C148 88 142 94 134 94 L30 94 C110 88 136 70 136 12Z" fill={shade(base, 0.3)} />
-          <path d="M22 20 q40 -6 80 -4" fill="none" stroke={tint(base, 0.6)} strokeWidth={3} strokeLinecap="round" />
+          <path
+            d="M136 12 C144 16 148 22 148 30 L148 80 C148 88 142 94 134 94 L30 94 C110 88 136 70 136 12Z"
+            fill={shade(base, 0.3)}
+          />
+          <path
+            d="M22 20 q40 -6 80 -4"
+            fill="none"
+            stroke={tint(base, 0.6)}
+            strokeWidth={3}
+            strokeLinecap="round"
+          />
           {[
             [26, 28],
             [134, 28],
@@ -54,7 +66,15 @@ function SnackArt({ snack, variant }: { snack: Snack; variant: number }) {
           <text x={80} y={48}>
             {snack.frac.num}
           </text>
-          <line x1={62} x2={98} y1={53} y2={53} stroke={INK} strokeWidth={3.5} strokeLinecap="round" />
+          <line
+            x1={62}
+            x2={98}
+            y1={53}
+            y2={53}
+            stroke={INK}
+            strokeWidth={3.5}
+            strokeLinecap="round"
+          />
           <text x={80} y={80}>
             {snack.frac.den}
           </text>

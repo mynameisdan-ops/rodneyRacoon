@@ -142,7 +142,8 @@ export function makeRule(family: Family, d: number, rng: Rng): Rule {
   switch (family) {
     case 'make': {
       // Bonds to 10 (adding only) at the easy end; then + and − up to 20.
-      if (d < 0.25) return { kind: 'equals', family, n: rng.pick([5, 6, 7, 8, 9, 10, 10]), ops: ['+'] };
+      if (d < 0.25)
+        return { kind: 'equals', family, n: rng.pick([5, 6, 7, 8, 9, 10, 10]), ops: ['+'] };
       if (d < 0.5) return { kind: 'equals', family, n: rng.int(6, 12), ops: ['+', '−'] };
       return { kind: 'equals', family, n: rng.int(9, lerp(14, 20, d)), ops: ['+', '−'] };
     }
@@ -150,7 +151,13 @@ export function makeRule(family: Family, d: number, rng: Rng): Rule {
       return { kind: 'parity', family, even: rng.next() < 0.5, max: lerp(12, 30, d) };
     case 'compare': {
       const n = rng.int(lerp(4, 10, d), lerp(8, 18, d));
-      return { kind: 'compare', family, n, bigger: d < 0.4 || rng.next() < 0.5, max: Math.min(30, n * 2 + 4) };
+      return {
+        kind: 'compare',
+        family,
+        n,
+        bigger: d < 0.4 || rng.next() < 0.5,
+        max: Math.min(30, n * 2 + 4),
+      };
     }
     case 'multiples': {
       const pool = d < 0.35 ? [2, 5, 10] : d < 0.7 ? [2, 3, 4, 5, 10] : [3, 4, 3, 4, 5];
@@ -162,7 +169,12 @@ export function makeRule(family: Family, d: number, rng: Rng): Rule {
       return { kind: 'equals', family, n, ops: ['×', '÷'] };
     }
     case 'bigAdd':
-      return { kind: 'equals', family, n: rng.int(lerp(20, 50, d), lerp(50, 95, d)), ops: ['+', '−'] };
+      return {
+        kind: 'equals',
+        family,
+        n: rng.int(lerp(20, 50, d), lerp(50, 95, d)),
+        ops: ['+', '−'],
+      };
     case 'multiplesBig': {
       const pool = d < 0.4 ? [6, 9, 11] : d < 0.7 ? [6, 7, 8, 9, 11, 12] : [7, 8, 12];
       const m = rng.pick(pool);
@@ -176,10 +188,27 @@ export function makeRule(family: Family, d: number, rng: Rng): Rule {
     case 'primes':
       return { kind: 'primes', family, max: lerp(30, 50, d) };
     case 'mixed':
-      return { kind: 'equals', family, n: rng.int(lerp(6, 18, d), lerp(20, 48, d)), ops: ['+', '−', '×', '÷'] };
+      return {
+        kind: 'equals',
+        family,
+        n: rng.int(lerp(6, 18, d), lerp(20, 48, d)),
+        ops: ['+', '−', '×', '÷'],
+      };
     case 'fractions': {
       const pool: [number, number][] =
-        d < 0.4 ? [[1, 2]] : d < 0.7 ? [[1, 2], [1, 4]] : [[1, 2], [1, 4], [1, 3], [3, 4]];
+        d < 0.4
+          ? [[1, 2]]
+          : d < 0.7
+            ? [
+                [1, 2],
+                [1, 4],
+              ]
+            : [
+                [1, 2],
+                [1, 4],
+                [1, 3],
+                [3, 4],
+              ];
       const [num, den] = rng.pick(pool);
       return { kind: 'fraction', family, num, den };
     }
@@ -209,7 +238,12 @@ export function ruleWords(rule: Rule): string {
 }
 
 function fractionWord(num: number, den: number): string {
-  const names: Record<string, string> = { '1/2': 'one half', '1/4': 'one quarter', '1/3': 'one third', '3/4': 'three quarters' };
+  const names: Record<string, string> = {
+    '1/2': 'one half',
+    '1/4': 'one quarter',
+    '1/3': 'one third',
+    '3/4': 'three quarters',
+  };
   return names[`${num}/${den}`] ?? `${num}/${den}`;
 }
 
@@ -322,7 +356,8 @@ function numberPools(rule: Rule): { yes: number[]; no: number[] } | null {
       const yes = range(1, rule.max / rule.m).map((k) => k * rule.m);
       // Near misses teach more than far ones: numbers next to a multiple.
       const no = range(1, rule.max + 2).filter(
-        (v) => v % rule.m !== 0 && (rule.m <= 3 || [1, 2, rule.m - 1, rule.m - 2].includes(v % rule.m)),
+        (v) =>
+          v % rule.m !== 0 && (rule.m <= 3 || [1, 2, rule.m - 1, rule.m - 2].includes(v % rule.m)),
       );
       return { yes, no };
     }
@@ -359,8 +394,10 @@ export function makeSnack(rule: Rule, want: boolean, d: number, rng: Rng): Snack
       }
       v = rng.pick(near);
     }
-    const options = expressionsFor(v, rule.ops, lim);
-    return options.length > 0 ? exprSnack(rng.pick(options)) : num(v);
+    // Pick the operation first, so one with many expressions (÷) doesn't crowd out the rest.
+    const ops = rule.ops.filter((op) => expressionsFor(v, [op], lim).length > 0);
+    if (ops.length === 0) return num(v);
+    return exprSnack(rng.pick(expressionsFor(v, [rng.pick(ops)], lim)));
   }
   if (rule.kind === 'fraction') {
     const k = rng.int(want ? 1 : 2, rule.den === 2 ? 10 : 6);

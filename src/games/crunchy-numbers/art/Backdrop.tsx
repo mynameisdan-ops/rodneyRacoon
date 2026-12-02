@@ -6,13 +6,9 @@ import { memo, type ReactNode } from 'react';
  * the edges and along the top.
  */
 
-export const SCENE_NAMES = ['Campsite', 'Backyard Barbecue', "Farmers' Market", 'Boardwalk', 'Rooftop Pizza Party'] as const;
-
 interface Paint {
   sky: [string, string, string];
   ground: [string, string];
-  /** The blanket's checks. */
-  check: string;
   far: ReactNode;
   near: ReactNode;
 }
@@ -21,7 +17,9 @@ const stars = (seed: number) =>
   Array.from({ length: 26 }, (_, i) => {
     const x = (i * 197 + seed * 61) % 1280;
     const y = 20 + ((i * 89 + seed * 37) % 210);
-    return <circle key={i} cx={x} cy={y} r={i % 5 === 0 ? 2.6 : 1.5} fill="#fff6d8" opacity={0.75} />;
+    return (
+      <circle key={i} cx={x} cy={y} r={i % 5 === 0 ? 2.6 : 1.5} fill="#fff6d8" opacity={0.75} />
+    );
   });
 
 const moon = (x: number, y: number) => (
@@ -37,12 +35,23 @@ const pines = (y: number, color: string, n: number, h: number) =>
   Array.from({ length: n }, (_, i) => {
     const x = i * (1280 / (n - 1));
     const hh = h * (0.7 + ((i * 37) % 10) / 22);
-    return <path key={i} d={`M${x - hh * 0.32} ${y} L${x} ${y - hh} L${x + hh * 0.32} ${y}Z`} fill={color} />;
+    return (
+      <path
+        key={i}
+        d={`M${x - hh * 0.32} ${y} L${x} ${y - hh} L${x + hh * 0.32} ${y}Z`}
+        fill={color}
+      />
+    );
   });
 
 const bulbs = (y: number, colors: string[]) => (
   <g>
-    <path d={`M0 ${y} Q320 ${y + 50} 640 ${y} Q960 ${y + 50} 1280 ${y}`} fill="none" stroke="#2a2030" strokeWidth={2} />
+    <path
+      d={`M0 ${y} Q320 ${y + 50} 640 ${y} Q960 ${y + 50} 1280 ${y}`}
+      fill="none"
+      stroke="#2a2030"
+      strokeWidth={2}
+    />
     {Array.from({ length: 21 }, (_, i) => {
       const x = i * 64;
       const t = (x % 640) / 640;
@@ -63,7 +72,6 @@ const PAINT: Paint[] = [
   {
     sky: ['#0e1838', '#23305e', '#4a4a7a'],
     ground: ['#2a4a34', '#1c3426'],
-    check: '#c8473d',
     far: (
       <g>
         {stars(1)}
@@ -87,14 +95,17 @@ const PAINT: Paint[] = [
   {
     sky: ['#13163a', '#2c2b5c', '#5a4678'],
     ground: ['#35583a', '#26402a'],
-    check: '#3d7fc8',
     far: (
       <g>
         {stars(2)}
         {moon(160, 100)}
         <path d="M0 230 L1280 230 L1280 330 L0 330Z" fill="#5c4434" />
         {Array.from({ length: 33 }, (_, i) => (
-          <path key={i} d={`M${i * 40} 330 L${i * 40} 222 L${i * 40 + 18} 210 L${i * 40 + 36} 222 L${i * 40 + 36} 330Z`} fill={i % 2 ? '#7a5c44' : '#6e523c'} />
+          <path
+            key={i}
+            d={`M${i * 40} 330 L${i * 40} 222 L${i * 40 + 18} 210 L${i * 40 + 36} 222 L${i * 40 + 36} 330Z`}
+            fill={i % 2 ? '#7a5c44' : '#6e523c'}
+          />
         ))}
         {bulbs(120, ['#ffd166', '#ef476f', '#06d6a0', '#ffd166'])}
       </g>
@@ -103,7 +114,14 @@ const PAINT: Paint[] = [
       <g>
         <ellipse cx={1180} cy={290} rx={60} ry={22} fill="#2a2a32" />
         <path d="M1150 300 L1140 340 M1210 300 L1220 340" stroke="#2a2a32" strokeWidth={8} />
-        <path d="M1160 250 q8 -20 0 -40 M1190 248 q8 -20 0 -40" fill="none" stroke="#c0c0d0" strokeWidth={5} opacity={0.35} strokeLinecap="round" />
+        <path
+          d="M1160 250 q8 -20 0 -40 M1190 248 q8 -20 0 -40"
+          fill="none"
+          stroke="#c0c0d0"
+          strokeWidth={5}
+          opacity={0.35}
+          strokeLinecap="round"
+        />
       </g>
     ),
   },
@@ -111,14 +129,17 @@ const PAINT: Paint[] = [
   {
     sky: ['#101a3a', '#2a3a6a', '#6a5a8a'],
     ground: ['#6a5040', '#4a3828'],
-    check: '#4aa05a',
     far: (
       <g>
         {stars(3)}
         {moon(640, 80)}
         {[0, 330, 660, 990].map((x, i) => (
           <g key={x}>
-            <path d={`M${x + 10} 330 L${x + 10} 200 M${x + 280} 330 L${x + 280} 200`} stroke="#4a3426" strokeWidth={10} />
+            <path
+              d={`M${x + 10} 330 L${x + 10} 200 M${x + 280} 330 L${x + 280} 200`}
+              stroke="#4a3426"
+              strokeWidth={10}
+            />
             {Array.from({ length: 7 }, (_, j) => (
               <path
                 key={j}
@@ -147,21 +168,38 @@ const PAINT: Paint[] = [
   {
     sky: ['#0c1a40', '#203a70', '#3a6090'],
     ground: ['#8a6a4a', '#6a4e36'],
-    check: '#e08a2a',
     far: (
       <g>
         {stars(4)}
         {moon(980, 90)}
         <rect x={0} y={250} width={1280} height={90} fill="#1a3a6a" />
-        <path d="M0 270 q40 -6 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0" fill="none" stroke="#3a6aa0" strokeWidth={3} />
+        <path
+          d="M0 270 q40 -6 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0"
+          fill="none"
+          stroke="#3a6aa0"
+          strokeWidth={3}
+        />
         <g transform="translate(200 170)">
           <circle r={120} fill="none" stroke="#e0c080" strokeWidth={6} opacity={0.8} />
           {Array.from({ length: 12 }, (_, i) => {
             const a = (i / 12) * Math.PI * 2;
             return (
               <g key={i}>
-                <line x1={0} y1={0} x2={Math.cos(a) * 120} y2={Math.sin(a) * 120} stroke="#e0c080" strokeWidth={2} opacity={0.6} />
-                <circle cx={Math.cos(a) * 120} cy={Math.sin(a) * 120} r={9} fill={['#ef476f', '#ffd166', '#06d6a0'][i % 3]} />
+                <line
+                  x1={0}
+                  y1={0}
+                  x2={Math.cos(a) * 120}
+                  y2={Math.sin(a) * 120}
+                  stroke="#e0c080"
+                  strokeWidth={2}
+                  opacity={0.6}
+                />
+                <circle
+                  cx={Math.cos(a) * 120}
+                  cy={Math.sin(a) * 120}
+                  r={9}
+                  fill={['#ef476f', '#ffd166', '#06d6a0'][i % 3]}
+                />
               </g>
             );
           })}
@@ -171,7 +209,14 @@ const PAINT: Paint[] = [
     near: (
       <g>
         {Array.from({ length: 16 }, (_, i) => (
-          <rect key={i} x={i * 80} y={300} width={78} height={40} fill={i % 2 ? '#9a7652' : '#8e6c4a'} />
+          <rect
+            key={i}
+            x={i * 80}
+            y={300}
+            width={78}
+            height={40}
+            fill={i % 2 ? '#9a7652' : '#8e6c4a'}
+          />
         ))}
       </g>
     ),
@@ -180,7 +225,6 @@ const PAINT: Paint[] = [
   {
     sky: ['#120c30', '#30205a', '#7a4a7a'],
     ground: ['#4a4a5a', '#36363f'],
-    check: '#8a4ac8',
     far: (
       <g>
         {stars(5)}
@@ -200,7 +244,14 @@ const PAINT: Paint[] = [
           <g key={x}>
             <rect x={x} y={top} width={w} height={340 - top!} fill="#1e1a36" />
             {Array.from({ length: 12 }, (_, j) => (
-              <rect key={j} x={x! + 14 + (j % 3) * ((w! - 28) / 3)} y={top! + 16 + Math.floor(j / 3) * 34} width={14} height={18} fill={(j * 7 + x!) % 5 < 2 ? '#ffd98a' : '#2c2848'} />
+              <rect
+                key={j}
+                x={x! + 14 + (j % 3) * ((w! - 28) / 3)}
+                y={top! + 16 + Math.floor(j / 3) * 34}
+                width={14}
+                height={18}
+                fill={(j * 7 + x!) % 5 < 2 ? '#ffd98a' : '#2c2848'}
+              />
             ))}
           </g>
         ))}
@@ -240,8 +291,3 @@ function BackdropArt({ scene }: { scene: number }) {
 }
 
 export const Backdrop = memo(BackdropArt);
-
-/** The blanket's check color for a scene. */
-export function blanketColor(scene: number): string {
-  return PAINT[(scene - 1) % PAINT.length]!.check;
-}

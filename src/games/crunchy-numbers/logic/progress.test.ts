@@ -17,10 +17,21 @@ import { BAND_FAMILIES } from './rules';
 
 describe('the save', () => {
   it('reads back what it wrote and drops nonsense', () => {
-    const s = { ...emptySave(), board: 7, stars: [3, 2, 1], points: 400, ratings: { multiples: 0.4 } };
+    const s = {
+      ...emptySave(),
+      board: 7,
+      stars: [3, 2, 1],
+      points: 400,
+      ratings: { multiples: 0.4 },
+    };
     expect(migrateSave(JSON.parse(JSON.stringify(s)))).toEqual(s);
     expect(migrateSave(null)).toEqual(emptySave());
-    const bad = migrateSave({ board: -3, stars: [9, 'x'], ratings: { nope: 1, primes: 7 }, settings: { band: 'huge', calm: 'yes' } });
+    const bad = migrateSave({
+      board: -3,
+      stars: [9, 'x'],
+      ratings: { nope: 1, primes: 7 },
+      settings: { band: 'huge', calm: 'yes' },
+    });
     expect(bad.board).toBe(1);
     expect(bad.stars).toEqual([0, 0]);
     expect(bad.ratings).toEqual({ primes: 1 });
@@ -63,7 +74,9 @@ describe('choosing rules', () => {
 
   it('starts older children in a band a little harder', () => {
     expect(rating(emptySave(), 'multiples', 'middle', 8)).toBeCloseTo(CN.rating.start);
-    expect(rating(emptySave(), 'multiples', 'middle', 9)).toBeCloseTo(CN.rating.start + CN.rating.perYear);
+    expect(rating(emptySave(), 'multiples', 'middle', 9)).toBeCloseTo(
+      CN.rating.start + CN.rating.perYear,
+    );
   });
 });
 

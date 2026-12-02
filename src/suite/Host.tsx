@@ -1,16 +1,6 @@
-import { Pet } from '../art/hero/gear/pets';
-import { getItem } from '../content/shop';
+import { Rodney } from '../art/rodney/Rodney';
 
-/**
- * The menu's raccoon host. A stand-in drawn from the shop's raccoon pet until Rodney's own art
- * (shared with Crunchy Numbers, in `src/art/rodney/`) lands.
- */
+/** The menu's host: Rodney the raccoon (the same art as the cruncher in Crunchy Numbers). */
 export function Host({ size }: { size: number }) {
-  const item = getItem('raccoon');
-  if (!item || item.slot !== 'pet') return null;
-  return (
-    <svg width={size} height={size} viewBox="66 112 60 60" aria-hidden className="host">
-      <Pet item={item} />
-    </svg>
-  );
+  return <Rodney pose="wave" size={size} className="host" />;
 }

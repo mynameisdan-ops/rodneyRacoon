@@ -76,7 +76,15 @@ export interface BoardState {
   boardInWorld: number;
   calm: boolean;
   squares: Square[];
-  hero: { pos: Pos; path: Pos[]; stepIn: number; facing: 1 | -1; mood: Mood; moodMs: number; safeMs: number };
+  hero: {
+    pos: Pos;
+    path: Pos[];
+    stepIn: number;
+    facing: 1 | -1;
+    mood: Mood;
+    moodMs: number;
+    safeMs: number;
+  };
   critters: Critter[];
   warnings: Warning[];
   clouds: { pos: Pos; ms: number }[];
@@ -245,7 +253,11 @@ export function crunch(state: BoardState): BoardState {
   if (sq.eaten || state.hero.path.length > 0) return state;
   const s = copy(state);
   const q = squareAt(s, s.hero.pos);
-  s.log.push({ family: factFamily(s.rule, q.snack), fact: ruleFact(s.rule, q.snack), right: q.fits });
+  s.log.push({
+    family: factFamily(s.rule, q.snack),
+    fact: ruleFact(s.rule, q.snack),
+    right: q.fits,
+  });
   if (q.fits) {
     q.eaten = true;
     s.points += CN.points.perCrunch * s.world;
@@ -349,7 +361,8 @@ function moveCritter(s: BoardState, k: Critter, rng: Rng) {
   } else if (k.kind === 'badger') {
     const dc = s.hero.pos.c - from.c;
     const dr = s.hero.pos.r - from.r;
-    const horizontal = Math.abs(dc) > Math.abs(dr) || (Math.abs(dc) === Math.abs(dr) && rng.next() < 0.5);
+    const horizontal =
+      Math.abs(dc) > Math.abs(dr) || (Math.abs(dc) === Math.abs(dr) && rng.next() < 0.5);
     k.dir = horizontal ? { c: Math.sign(dc), r: 0 } : { c: 0, r: Math.sign(dr) };
     k.pos = { c: from.c + k.dir.c, r: from.r + k.dir.r };
   } else {
@@ -367,7 +380,8 @@ function moveCritter(s: BoardState, k: Critter, rng: Rng) {
   }
   k.steps += 1;
   if (!k.leaving && onGrid(k.pos)) {
-    const limit = k.kind === 'badger' ? CN.badgerSteps : k.kind === 'skunk' ? CN.skunkSteps : Infinity;
+    const limit =
+      k.kind === 'badger' ? CN.badgerSteps : k.kind === 'skunk' ? CN.skunkSteps : Infinity;
     if (k.steps >= limit) {
       k.leaving = true;
       k.dir = outward(k.pos);

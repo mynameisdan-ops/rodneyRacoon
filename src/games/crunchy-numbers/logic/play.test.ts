@@ -22,7 +22,15 @@ import type { Rule } from './rules';
 const RULE: Rule = { kind: 'multiples', family: 'multiples', m: 3, max: 30 };
 
 function board(over: Partial<Parameters<typeof newBoard>[0]> = {}): BoardState {
-  return newBoard({ rule: RULE, d: 0.5, world: 1, boardInWorld: 1, calm: false, seed: 42, ...over });
+  return newBoard({
+    rule: RULE,
+    d: 0.5,
+    world: 1,
+    boardInWorld: 1,
+    calm: false,
+    seed: 42,
+    ...over,
+  });
 }
 
 function run(s: BoardState, ms: number, step = 50): BoardState {
@@ -175,7 +183,16 @@ describe('critters', () => {
   it('a bump costs a heart and sends Rodney home, then he is safe for a moment', () => {
     let s = goTo(board({ boardInWorld: 3 }), { c: 2, r: 2 });
     s.critters = [
-      { id: 1, kind: 'crow', pos: { c: 1, r: 2 }, dir: { c: 1, r: 0 }, stepIn: 10, stepMs: 900, steps: 0, leaving: false },
+      {
+        id: 1,
+        kind: 'crow',
+        pos: { c: 1, r: 2 },
+        dir: { c: 1, r: 0 },
+        stepIn: 10,
+        stepMs: 900,
+        steps: 0,
+        leaving: false,
+      },
     ];
     s = tick(s, 20);
     expect(s.hearts).toBe(2);
@@ -190,7 +207,16 @@ describe('critters', () => {
     while (fitsLeft(s) > 1) s = crunch(goTo(s, find(s, true)));
     s.hero.pos = HOME;
     s.critters = [
-      { id: 1, kind: 'ants', pos: { c: 0, r: 1 }, dir: { c: 1, r: 0 }, stepIn: 10, stepMs: 100, steps: 0, leaving: false },
+      {
+        id: 1,
+        kind: 'ants',
+        pos: { c: 0, r: 1 },
+        dir: { c: 1, r: 0 },
+        stepIn: 10,
+        stepMs: 100,
+        steps: 0,
+        leaving: false,
+      },
     ];
     for (let i = 0; i < 8; i++) {
       s = tick(s, 100);
@@ -202,7 +228,16 @@ describe('critters', () => {
   it('a badger heads for Rodney', () => {
     let s = board({ boardInWorld: 3 });
     s.critters = [
-      { id: 1, kind: 'badger', pos: { c: 5, r: 0 }, dir: { c: -1, r: 0 }, stepIn: 100, stepMs: 100, steps: 0, leaving: false },
+      {
+        id: 1,
+        kind: 'badger',
+        pos: { c: 5, r: 0 },
+        dir: { c: -1, r: 0 },
+        stepIn: 100,
+        stepMs: 100,
+        steps: 0,
+        leaving: false,
+      },
     ];
     s = tick(s, 100);
     expect(s.critters[0]?.pos).toEqual({ c: 4, r: 0 });
@@ -212,7 +247,16 @@ describe('critters', () => {
     let s = board({ boardInWorld: 3, seed: 5 });
     s.hero.pos = { c: 5, r: 4 };
     s.critters = [
-      { id: 1, kind: 'skunk', pos: { c: 2, r: 2 }, dir: { c: 1, r: 0 }, stepIn: 100, stepMs: 100, steps: 0, leaving: false },
+      {
+        id: 1,
+        kind: 'skunk',
+        pos: { c: 2, r: 2 },
+        dir: { c: 1, r: 0 },
+        stepIn: 100,
+        stepMs: 100,
+        steps: 0,
+        leaving: false,
+      },
     ];
     s.spawnIn = 1e9;
     s.hero.safeMs = 1e9;

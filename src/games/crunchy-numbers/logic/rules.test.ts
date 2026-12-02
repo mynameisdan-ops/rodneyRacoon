@@ -77,6 +77,13 @@ describe('snacks', () => {
     }
   });
 
+  it('mixes the operations on a board instead of letting one crowd out the rest', () => {
+    const rng = createRng(11);
+    const rule = makeRule('timesDivide', 0.2, rng);
+    const ops = new Set(Array.from({ length: 40 }, () => makeSnack(rule, true, 0.2, rng).expr!.op));
+    expect(ops).toEqual(new Set(['×', '÷']));
+  });
+
   it('starts with bonds to 10 (adding only) at the easy end', () => {
     const rule = makeRule('make', 0, createRng(3));
     expect(rule.kind === 'equals' && rule.ops).toEqual(['+']);
@@ -84,14 +91,31 @@ describe('snacks', () => {
 
   it('lists expressions for a value', () => {
     const lim = { addMax: 20, mulMax: 10, min: 1 };
-    expect(expressionsFor(4, ['+'], lim).map((e) => `${e.a}+${e.b}`)).toEqual(['1+3', '2+2', '3+1']);
-    expect(expressionsFor(12, ['×'], lim).map((e) => `${e.a}×${e.b}`)).toEqual(['2×6', '3×4', '4×3', '6×2']);
+    expect(expressionsFor(4, ['+'], lim).map((e) => `${e.a}+${e.b}`)).toEqual([
+      '1+3',
+      '2+2',
+      '3+1',
+    ]);
+    expect(expressionsFor(12, ['×'], lim).map((e) => `${e.a}×${e.b}`)).toEqual([
+      '2×6',
+      '3×4',
+      '4×3',
+      '6×2',
+    ]);
     expect(expressionsFor(3, ['÷'], lim)[0]).toEqual({ a: 6, op: '÷', b: 2 });
   });
 
   it('knows its primes', () => {
     expect([1, 2, 3, 4, 9, 11, 15, 49, 47].map(isPrime)).toEqual([
-      false, true, true, false, false, true, false, false, true,
+      false,
+      true,
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      true,
     ]);
   });
 });
@@ -100,30 +124,46 @@ describe('why pictures', () => {
   it('explains each kind of wrong crunch', () => {
     const rng = createRng(1);
     expect(
-      explain({ kind: 'equals', family: 'make', n: 7, ops: ['+'] }, makeSnackOf('3+5', { a: 3, op: '+', b: 5 })),
+      explain(
+        { kind: 'equals', family: 'make', n: 7, ops: ['+'] },
+        makeSnackOf('3+5', { a: 3, op: '+', b: 5 }),
+      ),
     ).toEqual({ kind: 'sum', expr: { a: 3, op: '+', b: 5 }, value: 8, target: 7 });
-    expect(explain({ kind: 'multiples', family: 'multiples', m: 3, max: 30 }, { text: '8', value: 8 })).toEqual({
+    expect(
+      explain({ kind: 'multiples', family: 'multiples', m: 3, max: 30 }, { text: '8', value: 8 }),
+    ).toEqual({
       kind: 'track',
       m: 3,
       value: 8,
       below: 6,
       above: 9,
     });
-    expect(explain({ kind: 'factors', family: 'factors', n: 24 }, { text: '5', value: 5 })).toEqual({
-      kind: 'share',
-      n: 24,
-      d: 5,
-      q: 4,
-      r: 4,
-    });
-    expect(explain({ kind: 'primes', family: 'primes', max: 50 }, { text: '15', value: 15 })).toEqual({
+    expect(explain({ kind: 'factors', family: 'factors', n: 24 }, { text: '5', value: 5 })).toEqual(
+      {
+        kind: 'share',
+        n: 24,
+        d: 5,
+        q: 4,
+        r: 4,
+      },
+    );
+    expect(
+      explain({ kind: 'primes', family: 'primes', max: 50 }, { text: '15', value: 15 }),
+    ).toEqual({
       kind: 'product',
       n: 15,
       a: 3,
       b: 5,
     });
-    expect(explain({ kind: 'primes', family: 'primes', max: 50 }, { text: '1', value: 1 })).toEqual({ kind: 'one' });
-    const frac = makeSnack({ kind: 'fraction', family: 'fractions', num: 1, den: 2 }, false, 0, rng);
+    expect(explain({ kind: 'primes', family: 'primes', max: 50 }, { text: '1', value: 1 })).toEqual(
+      { kind: 'one' },
+    );
+    const frac = makeSnack(
+      { kind: 'fraction', family: 'fractions', num: 1, den: 2 },
+      false,
+      0,
+      rng,
+    );
     const why = explain({ kind: 'fraction', family: 'fractions', num: 1, den: 2 }, frac);
     expect(why.kind === 'fraction' && why.want).toBe(frac.frac!.den / 2);
   });

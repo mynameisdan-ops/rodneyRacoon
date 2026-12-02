@@ -25,7 +25,10 @@ are playable with rewards, audio and parent settings.
   learning games behind a main menu (`src/suite/CLAUDE.md`: the game contract and how to add a
   game). Shared: players, one wallet and the shop (moved to the menu), the hero, sound, and math
   stats by family (Settings → a player → Math). Save v10 splits each player from their game
-  save; old saves migrate on first launch. Crunchy Numbers is being built as the second game.
+  save; old saves migrate on first launch.
+- **Crunchy Numbers (on `claude/project-thread-skxxv2`, built on M11, not merged):** the second
+  game, all three age bands, critters, Calm mode, parent tabs (`src/games/crunchy-numbers/CLAUDE.md`).
+  Needs a play-test with the kids: critter speed, how often the why card appears, rule mix.
 
 - **On `main`:** M0–M7b, M9 and most of M10. All 40 levels with cut scenes; adaptive difficulty;
   a danger chasing the hero on each page; the world overview; coins, the 21-item shop and the

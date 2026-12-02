@@ -33,6 +33,13 @@ painted. **No CSS or SVG `filter`**, blur or drop shadows: they are slow on tabl
   `kit.ts`, placement and icon frames in `layout.ts`). Hats are drawn in head units and ride
   inside `Head`; capes, packs and pets are in the hero's view. Pets stay out of cut scenes.
 
+## Rodney (`rodney/`)
+
+- `Rodney.tsx`: Rodney the raccoon, the suite's host and Crunchy Numbers' cruncher. A 120×120
+  view, feet at (60, 114), facing the viewer; `pose` (idle, walk, chew, yuck, tumble, cheer,
+  wave), optional `face` and `scarf` (the player's color). Poses are CSS in `rodney.css`.
+- A game's own creatures live in the game's folder (Crunchy Numbers: `src/games/crunchy-numbers/art/`).
+
 ## World backdrops (`worlds/`)
 
 - `registry.ts` gives each world id its `WorldArt`: theme colors (`themes.ts`), backdrop layers

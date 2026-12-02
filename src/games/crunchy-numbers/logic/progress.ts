@@ -37,7 +37,14 @@ export const SAVE_VERSION = 1;
 export const STAR_BOARDS = CN.boardsPerWorld * CN.worlds;
 
 export function emptySave(): CrunchSave {
-  return { board: 1, stars: [], points: 0, ratings: {}, lastFamily: null, settings: { calm: false, band: 'auto' } };
+  return {
+    board: 1,
+    stars: [],
+    points: 0,
+    ratings: {},
+    lastFamily: null,
+    settings: { calm: false, band: 'auto' },
+  };
 }
 
 export function resetSave(save: CrunchSave): CrunchSave {
@@ -52,9 +59,12 @@ const BANDS = new Set(['young', 'middle', 'older', 'auto']);
 export function migrateSave(raw: unknown): CrunchSave {
   const out = emptySave();
   if (!isObj(raw)) return out;
-  if (typeof raw.board === 'number' && Number.isInteger(raw.board) && raw.board >= 1) out.board = raw.board;
+  if (typeof raw.board === 'number' && Number.isInteger(raw.board) && raw.board >= 1)
+    out.board = raw.board;
   if (Array.isArray(raw.stars)) {
-    out.stars = raw.stars.map((v) => (typeof v === 'number' && v >= 0 && v <= 3 ? Math.round(v) : 0));
+    out.stars = raw.stars.map((v) =>
+      typeof v === 'number' && v >= 0 && v <= 3 ? Math.round(v) : 0,
+    );
   }
   if (typeof raw.points === 'number' && raw.points >= 0) out.points = Math.round(raw.points);
   if (isObj(raw.ratings)) {
@@ -98,7 +108,11 @@ export function rating(save: CrunchSave, family: Family, band: Band, age: number
 }
 
 /** The next board's rule: a family other than the last one, leaning toward the less mastered. */
-export function nextRule(save: CrunchSave, age: number | null, rng: Rng): { rule: Rule; d: number } {
+export function nextRule(
+  save: CrunchSave,
+  age: number | null,
+  rng: Rng,
+): { rule: Rule; d: number } {
   const band = bandFor(save, age);
   const all = BAND_FAMILIES[band];
   const pool = all.length > 1 ? all.filter((f) => f !== save.lastFamily) : all;
@@ -131,7 +145,8 @@ export function boardCoins(stars: number): number {
 /** The save after a cleared board. */
 export function afterBoard(save: CrunchSave, r: BoardResult, age: number | null): CrunchSave {
   const band = bandFor(save, age);
-  const step = r.wrong === 0 ? CN.rating.step.clean : r.wrong === 1 ? CN.rating.step.one : CN.rating.step.more;
+  const step =
+    r.wrong === 0 ? CN.rating.step.clean : r.wrong === 1 ? CN.rating.step.one : CN.rating.step.more;
   const stars = [...save.stars];
   const i = save.board - 1;
   while (stars.length <= i) stars.push(0);

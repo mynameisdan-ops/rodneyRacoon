@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { playSfx, playSting } from '../../../audio/engine';
 import { Rodney, type RodneyPose } from '../../../art/rodney/Rodney';
-import { Backdrop, blanketColor } from '../art/Backdrop';
+import { Backdrop } from '../art/Backdrop';
+import { blanketColor } from '../art/scenes';
 import { Critter } from '../art/Critters';
 import { Crumbs, SnackView } from '../art/Snack';
 import { CN } from '../logic/config';
@@ -25,7 +26,7 @@ import { ruleSign, ruleWords } from '../logic/rules';
 import { WhyCard } from './WhyCard';
 
 /** Board layout on the 1280×800 stage. */
-export const GRID = { x: 130, y: 124, w: 170, h: 114 } as const;
+const GRID = { x: 130, y: 124, w: 170, h: 114 } as const;
 
 const at = (p: Pos) => ({ x: GRID.x + p.c * GRID.w, y: GRID.y + p.r * GRID.h });
 
@@ -78,7 +79,15 @@ function Heart({ full }: { full: boolean }) {
         strokeWidth={3}
         strokeLinejoin="round"
       />
-      {full && <path d="M10 10 q3 -4 7 -3" fill="none" stroke="#ffb0ba" strokeWidth={3} strokeLinecap="round" />}
+      {full && (
+        <path
+          d="M10 10 q3 -4 7 -3"
+          fill="none"
+          stroke="#ffb0ba"
+          strokeWidth={3}
+          strokeLinecap="round"
+        />
+      )}
     </svg>
   );
 }
@@ -94,7 +103,13 @@ function Cloud() {
         strokeWidth={3}
         strokeLinejoin="round"
       />
-      <path d="M48 52 q10 -8 20 0 M86 46 q10 -8 20 0" fill="none" stroke="#6a8a4a" strokeWidth={3} strokeLinecap="round" />
+      <path
+        d="M48 52 q10 -8 20 0 M86 46 q10 -8 20 0"
+        fill="none"
+        stroke="#6a8a4a"
+        strokeWidth={3}
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
@@ -206,6 +221,7 @@ export function BoardScreen({ setup, scene, scarf, label, onCleared, onQuit, onL
   const pose: RodneyPose = h.mood !== 'idle' ? h.mood : h.path.length > 0 ? 'walk' : 'idle';
   const heroAt = at(h.pos);
   const left = fitsLeft(state);
+  const under = state.squares[h.pos.r * CN.cols + h.pos.c]!;
 
   return (
     <div className="cn-board" style={{ ['--cn-check' as string]: blanketColor(scene) }}>
@@ -226,7 +242,15 @@ export function BoardScreen({ setup, scene, scarf, label, onCleared, onQuit, onL
         </div>
       </header>
 
-      <div className="cn-blanket" style={{ left: GRID.x - 14, top: GRID.y - 14, width: GRID.w * CN.cols + 28, height: GRID.h * CN.rows + 28 }} />
+      <div
+        className="cn-blanket"
+        style={{
+          left: GRID.x - 14,
+          top: GRID.y - 14,
+          width: GRID.w * CN.cols + 28,
+          height: GRID.h * CN.rows + 28,
+        }}
+      />
 
       {state.squares.map((q, i) => {
         const p = { c: i % CN.cols, r: Math.floor(i / CN.cols) };
@@ -256,7 +280,11 @@ export function BoardScreen({ setup, scene, scarf, label, onCleared, onQuit, onL
       {state.clouds.map((c, i) => {
         const { x, y } = at(c.pos);
         return (
-          <div key={`${c.pos.c}-${c.pos.r}-${i}`} className="cn-cloud-wrap" style={{ left: x, top: y, width: GRID.w, height: GRID.h }}>
+          <div
+            key={`${c.pos.c}-${c.pos.r}-${i}`}
+            className="cn-cloud-wrap"
+            style={{ left: x, top: y, width: GRID.w, height: GRID.h }}
+          >
             <Cloud />
           </div>
         );
@@ -273,10 +301,23 @@ export function BoardScreen({ setup, scene, scarf, label, onCleared, onQuit, onL
 
       <div
         className={`cn-hero${h.safeMs > 0 ? ' cn-hero--safe' : ''}`}
-        style={{ transform: `translate(${heroAt.x + GRID.w / 2 - 60}px, ${heroAt.y + GRID.h - 118}px)`, transitionDuration: h.mood === 'tumble' ? '450ms' : `${CN.stepMs}ms` }}
+        style={{
+          transform: `translate(${heroAt.x - 6}px, ${heroAt.y + GRID.h - 118}px)`,
+          transitionDuration: h.mood === 'tumble' ? '450ms' : `${CN.stepMs}ms`,
+        }}
       >
         <Rodney pose={pose} scarf={scarf} facing={h.facing > 0 ? 'right' : 'left'} size={120} />
       </div>
+
+      {/* What Rodney stands on, so his body never hides the number. */}
+      {!under.eaten && h.path.length === 0 && (
+        <div
+          className="cn-held"
+          style={{ right: 1280 - (heroAt.x + GRID.w - 4), top: heroAt.y + GRID.h / 2 - 30 }}
+        >
+          {under.snack.text}
+        </div>
+      )}
 
       {state.critters.map((k) => {
         const { x, y } = at(k.pos);
@@ -284,7 +325,10 @@ export function BoardScreen({ setup, scene, scarf, label, onCleared, onQuit, onL
           <div
             key={k.id}
             className="cn-critter"
-            style={{ transform: `translate(${x + GRID.w / 2 - 50}px, ${y + GRID.h - 100}px)`, transitionDuration: `${Math.min(400, k.stepMs * 0.5)}ms` }}
+            style={{
+              transform: `translate(${x + GRID.w / 2 - 50}px, ${y + GRID.h - 100}px)`,
+              transitionDuration: `${Math.min(400, k.stepMs * 0.5)}ms`,
+            }}
           >
             <Critter kind={k.kind} facing={k.dir.c < 0 ? 'left' : 'right'} />
           </div>
@@ -300,7 +344,12 @@ export function BoardScreen({ setup, scene, scarf, label, onCleared, onQuit, onL
           <span className="cn-left__icon" />
           {left}
         </div>
-        <button type="button" data-sound="off" className="cn-btn cn-btn--crunch" onPointerDown={() => dispatch(crunch)}>
+        <button
+          type="button"
+          data-sound="off"
+          className="cn-btn cn-btn--crunch"
+          onPointerDown={() => dispatch(crunch)}
+        >
           Crunch!
         </button>
       </footer>
