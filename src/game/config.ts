@@ -89,7 +89,7 @@ export const CONFIG = {
   /** The suite around the games (main menu, shared wallet, shared math stats). */
   suite: {
     /** Coins a game's `earn()` actually adds, per coin it asks for (keeps the wallet fair). */
-    coinRate: { 'long-way-home': 1, 'crunchy-numbers': 1 } as Record<string, number>,
+    coinRate: { 'long-way-home': 1, 'crunchy-numbers': 1, 'magpie-map': 1 } as Record<string, number>,
     /** Missed facts kept for the parent's Math tab. */
     missedKept: 40,
   },

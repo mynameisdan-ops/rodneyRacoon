@@ -23,6 +23,7 @@ import { DEFAULT_AUDIO, migrate } from '../state/schema';
  *   #demo/worlds/2  #demo/shop  #demo/stickers/2  #demo/page/12  #demo/results/9  #demo/retry/9  #demo/scene/16
  *   #demo/settings  #demo/settings/sam (a player's page)
  *   #demo/crunchy  #demo/crunchy/12  #demo/crunchy/12/primes (Crunchy Numbers: start, a board, a rule family)
+ *   #demo/magpie  #demo/magpie/europe/2 (Magpie on the Map: the Bureau, a region's case)
  *   #demo/page/12/blocks, #demo/page/3/mix, #demo/page/3/mix+blocks (Sam with those settings on)
  */
 
@@ -172,6 +173,13 @@ function screenFor(hash: string, sam: Profile): Screen {
       return n === undefined
         ? { name: 'game', id: 'crunchy-numbers' }
         : { name: 'game', id: 'crunchy-numbers', devStart: { board: n, family, seed: 7 } };
+    }
+    case 'magpie': {
+      // #demo/magpie (the Bureau), #demo/magpie/europe/2 (that region's case 2, a fixed seed).
+      const caseNo = Number(hash.split('/')[3] ?? 1);
+      return arg === undefined
+        ? { name: 'game', id: 'magpie-map' }
+        : { name: 'game', id: 'magpie-map', devStart: { region: arg, caseNo, seed: 7 } };
     }
     default:
       return { name: 'menu' };

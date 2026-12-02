@@ -1,0 +1,813 @@
+/* Magpie on the Map. Everything is laid out in design units on the 1280×800 stage. */
+.mm-root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font-family: var(--font-display);
+  color: var(--ink);
+}
+.mm-backdrop {
+  position: absolute;
+  inset: 0;
+}
+.mm-map {
+  display: block;
+}
+
+/* Buttons: chunky, lit from above, at least 72px. */
+.mm-btn {
+  min-width: 72px;
+  min-height: 72px;
+  border: 4px solid var(--ink);
+  border-radius: 22px;
+  background: linear-gradient(#fff8e8, #f1dcae);
+  box-shadow: 0 6px 0 var(--ink);
+  font-family: var(--font-display);
+  font-size: 34px;
+  color: var(--ink);
+  padding: 0 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.mm-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--ink);
+}
+.mm-btn--small {
+  padding: 0;
+  width: 76px;
+  height: 76px;
+}
+.mm-btn--go {
+  min-width: 240px;
+  height: 92px;
+  font-size: 46px;
+  color: #fff;
+  background: linear-gradient(#5fd08a, #2a9d5c);
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+}
+
+.mm-chip {
+  font-size: 32px;
+  background: #fff8e8;
+  border: 4px solid var(--ink);
+  border-radius: 999px;
+  padding: 6px 26px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+.mm-chip--city {
+  font-size: 40px;
+  padding: 4px 28px 4px 14px;
+}
+
+.mm-topbar {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  z-index: 5;
+}
+.mm-topbar .mm-chip {
+  margin-right: auto;
+}
+.mm-topbar--center {
+  justify-content: center;
+}
+.mm-topbar--center .mm-chip {
+  margin: 0;
+}
+
+/* The week's suns. */
+.mm-suns {
+  display: flex;
+  gap: 2px;
+  background: rgba(26, 18, 32, 0.45);
+  border-radius: 999px;
+  padding: 6px 12px;
+}
+.mm-sun {
+  display: block;
+}
+
+/* Speech bubbles and cards. */
+.mm-bubble,
+.mm-card {
+  background: #fffaf0;
+  border: 5px solid var(--ink);
+  border-radius: 34px;
+  box-shadow: 0 8px 0 var(--ink);
+  padding: 24px 30px;
+}
+.mm-bubble__text {
+  margin: 0;
+  font-size: 38px;
+  line-height: 1.2;
+  text-align: center;
+}
+.mm-bubble__pic {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+.mm-bubble__btns,
+.mm-card__row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-top: 20px;
+}
+.mm-card__title {
+  margin: 0;
+  font-size: 54px;
+  font-weight: 400;
+  text-align: center;
+}
+.mm-card__line {
+  margin: 8px 0 0;
+  font-size: 34px;
+  text-align: center;
+}
+.mm-card__coins {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 44px;
+}
+
+.mm-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: rgba(26, 18, 32, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- The Bureau ---------- */
+.mm-hq__wall {
+  position: absolute;
+  left: 300px;
+  top: 150px;
+  width: 940px;
+  height: 430px;
+  border-radius: 34px;
+  background: #6b4a30;
+  border: 5px solid var(--ink);
+  box-shadow: 0 10px 0 rgba(0, 0, 0, 0.25);
+}
+.mm-hq__map {
+  position: absolute;
+  left: 320px;
+  top: 170px;
+  width: 900px;
+}
+.mm-logo {
+  position: absolute;
+  top: 18px;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-size: 92px;
+  font-weight: 400;
+  line-height: 1;
+  color: #ffd166;
+  -webkit-text-stroke: 6px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0 8px 0 var(--ink);
+  transform: rotate(-2deg);
+}
+.mm-logo small {
+  font-size: 52px;
+  color: #fff8e8;
+}
+.mm-logo span:last-child {
+  color: #3fc8b8;
+}
+.mm-hq__home {
+  position: absolute;
+  left: 24px;
+  top: 24px;
+  font-size: 46px;
+}
+.mm-hq__mute {
+  position: absolute;
+  right: 24px;
+  top: 24px;
+}
+.mm-region {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-width: 150px;
+  min-height: 90px;
+  padding: 6px 14px 8px;
+  border: 4px solid var(--ink);
+  border-radius: 22px;
+  background: var(--mm-region);
+  box-shadow: 0 6px 0 var(--ink);
+  color: #fff;
+  font-family: var(--font-display);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.mm-region:active {
+  transform: translate(-50%, calc(-50% + 4px));
+  box-shadow: 0 2px 0 var(--ink);
+}
+.mm-region__name {
+  font-size: 26px;
+  line-height: 1.05;
+  max-width: 190px;
+  text-align: center;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.4);
+}
+.mm-region__cases {
+  display: flex;
+  gap: 5px;
+}
+.mm-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  background: rgba(255, 255, 255, 0.5);
+}
+.mm-dot--on {
+  background: #ffd84a;
+}
+.mm-region__stars {
+  font-size: 20px;
+  color: #fff6c8;
+}
+.mm-region--done {
+  outline: 5px solid #ffd84a;
+}
+.mm-hq__cast {
+  position: absolute;
+  left: 0;
+  bottom: 70px;
+  width: 300px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.mm-hq__cast > :first-child {
+  margin-right: -90px;
+  z-index: 1;
+}
+.mm-hq__wanted {
+  position: absolute;
+  left: 60px;
+  top: 130px;
+  width: 170px;
+  padding: 8px 8px 0;
+  background: #fff3d6;
+  border: 4px solid var(--ink);
+  border-radius: 8px;
+  transform: rotate(-4deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.mm-hq__wanted-title {
+  font-size: 30px;
+  color: #c8473d;
+}
+.mm-hq__info {
+  position: absolute;
+  left: 320px;
+  right: 40px;
+  bottom: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 18px;
+}
+.mm-hq__info .mm-chip:first-child {
+  margin-right: auto;
+}
+.mm-savefail {
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: var(--font);
+  font-size: 20px;
+  color: #fff;
+}
+
+/* ---------- The briefing ---------- */
+.mm-briefing__rodney {
+  position: absolute;
+  left: 30px;
+  bottom: 40px;
+}
+.mm-briefing__bubble {
+  position: absolute;
+  left: 380px;
+  right: 40px;
+  top: 60px;
+}
+.mm-briefing__facts {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  margin-top: 20px;
+}
+.mm-briefing__facts > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 30px;
+  text-align: center;
+  max-width: 260px;
+}
+.mm-briefing__thief {
+  position: relative;
+}
+.mm-briefing__q {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 90px;
+  color: #ffd84a;
+  -webkit-text-stroke: 4px var(--ink);
+  paint-order: stroke fill;
+}
+/* The thief as a shadow: every shape painted ink (fill override, no SVG filter). */
+.mm-silhouette svg * {
+  fill: #3a2f48 !important;
+  stroke: #3a2f48 !important;
+}
+.mm-briefing__btns {
+  position: absolute;
+  right: 40px;
+  bottom: 40px;
+  display: flex;
+  gap: 20px;
+}
+
+/* ---------- A city ---------- */
+.mm-city__landmark {
+  position: absolute;
+  left: 450px;
+  top: 110px;
+}
+.mm-city__pole {
+  width: 400px;
+  height: 400px;
+}
+.mm-city__flag {
+  position: absolute;
+  left: 108px;
+  top: 44px;
+  display: flex;
+  border: 4px solid var(--ink);
+  border-radius: 4px;
+  animation: mm-wave 2.4s ease-in-out infinite;
+  transform-origin: 0 50%;
+}
+@keyframes mm-wave {
+  50% {
+    transform: skewY(3deg) scaleX(0.96);
+  }
+}
+.mm-city__hero {
+  position: absolute;
+  left: 30px;
+  bottom: 20px;
+}
+.mm-doors {
+  position: absolute;
+  left: 310px;
+  bottom: 24px;
+  display: flex;
+  gap: 18px;
+}
+.mm-door {
+  position: relative;
+  width: 210px;
+  height: 250px;
+  border: 4px solid var(--ink);
+  border-radius: 26px 26px 18px 18px;
+  background: linear-gradient(#fff8e8, #f1dcae);
+  box-shadow: 0 6px 0 var(--ink);
+  font-family: var(--font-display);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 6px 6px 10px;
+}
+.mm-door:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--ink);
+}
+.mm-door__place {
+  font-size: 28px;
+}
+.mm-door--asked {
+  background: linear-gradient(#e9e2d4, #d4c6a8);
+}
+.mm-door__tick {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  background: #5fd08a;
+  color: #fff;
+  font-size: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mm-city__go {
+  position: absolute;
+  right: 28px;
+  bottom: 40px;
+}
+.mm-feather {
+  position: absolute;
+  left: 880px;
+  top: 150px;
+  animation: mm-float 3s ease-in-out infinite;
+}
+@keyframes mm-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(8deg);
+  }
+}
+.mm-hurry {
+  position: absolute;
+  top: 110px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 30px;
+  background: #ffd84a;
+  border: 4px solid var(--ink);
+  border-radius: 999px;
+  padding: 4px 24px;
+  z-index: 4;
+}
+
+/* A witness speaks. */
+.mm-witness {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  max-width: 1200px;
+}
+.mm-witness__who {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.mm-witness__name {
+  font-size: 32px;
+  color: #fff;
+  text-shadow: 0 3px 0 var(--ink);
+}
+.mm-witness .mm-bubble {
+  width: 700px;
+}
+.mm-cluepic__continent {
+  display: inline-block;
+}
+
+/* ---------- The map ---------- */
+.mm-mapview {
+  background: linear-gradient(#24476e, #17304e);
+}
+.mm-mapview__map {
+  position: absolute;
+  left: 20px;
+  top: 130px;
+  width: 1240px;
+}
+.mm-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-width: 100px;
+  min-height: 100px;
+  border: 4px solid var(--ink);
+  border-radius: 20px;
+  background: #fffaf0;
+  box-shadow: 0 5px 0 var(--ink);
+  font-family: var(--font-display);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 8px;
+  z-index: 2;
+}
+.mm-pin:active {
+  transform: translate(-50%, calc(-50% + 4px));
+  box-shadow: 0 1px 0 var(--ink);
+}
+.mm-pin__name {
+  font-size: 22px;
+  white-space: nowrap;
+}
+.mm-pin--here {
+  min-width: 0;
+  min-height: 0;
+  transform: translate(-50%, 18px);
+  font-size: 22px;
+  background: #ffd84a;
+  padding: 2px 12px;
+  border-radius: 999px;
+  border-width: 3px;
+  box-shadow: none;
+  z-index: 1;
+}
+
+/* ---------- The lineup ---------- */
+.mm-lineup__head {
+  position: absolute;
+  top: 24px;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.mm-lineup__head h2 {
+  margin: 0;
+  font-size: 60px;
+  font-weight: 400;
+  color: #fff;
+  -webkit-text-stroke: 5px var(--ink);
+  paint-order: stroke fill;
+}
+.mm-lineup__clues {
+  display: flex;
+  gap: 14px;
+}
+.mm-lineup__clue {
+  background: #fffaf0;
+  border: 4px solid var(--ink);
+  border-radius: 18px;
+  padding: 4px;
+  display: flex;
+}
+.mm-lineup__row {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 40px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.mm-suspect {
+  width: 172px;
+  border: 4px solid var(--ink);
+  border-radius: 22px;
+  background: rgba(255, 250, 240, 0.9);
+  box-shadow: 0 6px 0 var(--ink);
+  font-family: var(--font-display);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 4px;
+}
+.mm-suspect:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--ink);
+}
+.mm-suspect__name {
+  font-size: 20px;
+  line-height: 1.1;
+  text-align: center;
+  min-height: 44px;
+}
+
+/* ---------- The end ---------- */
+.mm-end__stage {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 30px;
+}
+.mm-end__card {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 640px;
+}
+
+/* ---------- The postcard ---------- */
+.mm-postcard__card {
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  top: 60px;
+  bottom: 60px;
+  background: #fffaf0;
+  border: 5px solid var(--ink);
+  border-radius: 30px;
+  box-shadow: 0 10px 0 var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 30px;
+}
+.mm-postcard__side {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.mm-postcard__side h2 {
+  margin: 10px 0 0;
+  font-size: 52px;
+  font-weight: 400;
+}
+.mm-postcard__stamp {
+  border: 6px dashed;
+  border-radius: 12px;
+  padding: 10px;
+  background: #fff;
+  transform: rotate(4deg);
+}
+.mm-postcard__fact {
+  margin: 10px 0 0;
+  font-size: 32px;
+  line-height: 1.25;
+}
+
+/* ---------- Notebook and passport ---------- */
+.mm-notebook,
+.mm-passport {
+  width: 1100px;
+  max-height: 720px;
+  background: #fffaf0;
+  border: 5px solid var(--ink);
+  border-radius: 30px;
+  box-shadow: 0 10px 0 var(--ink);
+  padding: 16px 26px 24px;
+  display: flex;
+  flex-direction: column;
+}
+.mm-notebook__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.mm-notebook__head h2 {
+  margin: 0;
+  font-size: 46px;
+  font-weight: 400;
+}
+.mm-notebook__thief {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 0 12px;
+  border-bottom: 3px dashed #c9b894;
+}
+.mm-notebook__label {
+  font-size: 30px;
+}
+.mm-notebook__empty {
+  font-size: 30px;
+  color: #8a7a68;
+}
+.mm-notebook__list {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 12px;
+}
+.mm-note {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 28px;
+}
+.mm-note__pic {
+  flex: none;
+  width: 150px;
+  display: flex;
+  justify-content: center;
+}
+.mm-note__text {
+  flex: 1;
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 24px;
+}
+.mm-note__where {
+  font-size: 24px;
+  color: #8a7a68;
+}
+.mm-passport__grid {
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 10px;
+  padding-top: 12px;
+}
+.mm-stamp {
+  aspect-ratio: 1;
+  border: 3px dashed #b39a6a;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  text-align: center;
+  background: #fff;
+}
+.mm-stamp--blank {
+  background: #f1e8d4;
+}
+.mm-stamp__q {
+  font-size: 40px;
+  color: #c9b894;
+}
+
+/* The cast: a little life. */
+.mm-cast--talk .mm-cast__head {
+  animation: mm-nod 0.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+}
+.mm-cast--laugh {
+  animation: mm-bounce 0.5s ease-in-out infinite;
+}
+.mm-cast--caught {
+  animation: mm-shake 0.4s ease-in-out 3;
+}
+@keyframes mm-nod {
+  50% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes mm-bounce {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes mm-shake {
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+
+/* The menu tile. */
+.mm-tile {
+  position: relative;
+  border-radius: 18%;
+  overflow: hidden;
+  background: linear-gradient(#7cc4e8, #3f86c2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Parent settings and progress. */
+.mm-parent {
+  font-family: var(--font);
+  font-size: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}

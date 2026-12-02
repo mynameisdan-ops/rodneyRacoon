@@ -29,6 +29,10 @@ are playable with rewards, audio and parent settings.
 - **Crunchy Numbers (on `claude/project-thread-skxxv2`, built on M11, not merged):** the second
   game, all three age bands, critters, Calm mode, parent tabs (`src/games/crunchy-numbers/CLAUDE.md`).
   Needs a play-test with the kids: critter speed, how often the why card appears, rule mix.
+- **Magpie on the Map (on `claude/project-thread-lypi34`, not merged):** the world-geography
+  detective game: 60 sourced places, 6 regions × 5 cases, three age bands, on-device witness
+  voices, notebook, passport, parent tabs (`src/games/magpie-map/CLAUDE.md`). Needs a play-test:
+  clue difficulty per age, the 7-day budget, whether the voices read well on the tablet.
 
 - **On `main`:** M0–M7b, M9 and most of M10. All 40 levels with cut scenes; adaptive difficulty;
   a danger chasing the hero on each page; the world overview; coins, the 21-item shop and the

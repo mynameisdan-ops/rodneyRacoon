@@ -1,5 +1,6 @@
 import { crunchyNumbers } from '../games/crunchy-numbers';
 import { longWayHome } from '../games/long-way-home';
+import { magpieMap } from '../games/magpie-map';
 import type { GameDefinition } from './contract';
 
 // The registry holds games whose save types differ; the shell only passes each game's own save
@@ -8,7 +9,7 @@ import type { GameDefinition } from './contract';
 export type AnyGame = GameDefinition<any>;
 
 /** Every game on the main menu, in tile order. Adding a game is one line here. */
-export const GAMES: readonly AnyGame[] = [longWayHome, crunchyNumbers];
+export const GAMES: readonly AnyGame[] = [longWayHome, crunchyNumbers, magpieMap];
 
 export function getGame(id: string): AnyGame | undefined {
   return GAMES.find((g) => g.id === id);
