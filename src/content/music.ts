@@ -7,7 +7,7 @@ import type { Song } from '../audio/notation';
  * without its tune, so it doesn't pull attention from the math.
  */
 export type SongId =
-  'title' | 'world1' | 'world2' | 'world3' | 'world4' | 'world5' | 'crunchy' | 'wagons';
+  'title' | 'world1' | 'world2' | 'world3' | 'world4' | 'world5' | 'crunchy' | 'wagons' | 'magpie';
 export type StingId = 'win' | 'retry' | 'world' | 'home';
 
 // prettier-ignore
@@ -121,6 +121,20 @@ export const SONGS: Record<SongId, Song> = {
       B: {
         chords: 'C | G | Am D | G',
         lead: 'E5 - G5 - C6 - B5 A5 | B5 - G5 - D5 - - . | E5 . A5 . F#5 . D5 . | G5 - - - - - . .',
+      },
+    },
+  },
+  // Magpie on the Map: a sneaky tiptoe in A minor, a walking bass, then a brighter chase.
+  magpie: {
+    bpm: 108, form: 'AABA', lead: 'flute', bass: 'walk', arp: 'none', drums: 'soft',
+    sections: {
+      A: {
+        chords: 'Am | Dm | E | Am',
+        lead: 'A4 . C5 . E5 . D5 C5 | D5 . F5 . A5 - - . | G#5 . E5 . B4 . D5 . | C5 - A4 - - - . .',
+      },
+      B: {
+        chords: 'F | C | Dm | E',
+        lead: 'A5 - C6 - A5 . F5 . | G5 - E5 - C5 - - . | F5 . A5 . D6 - C6 . | B5 - G#5 - E5 - - .',
       },
     },
   },

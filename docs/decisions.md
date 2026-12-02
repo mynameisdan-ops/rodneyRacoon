@@ -73,3 +73,13 @@ settings). The design is in `docs/PLAN.md`; the current snapshot is in `STATUS.m
     Native trades are drawn as goods, not people; a closing card covers the trail's impact.
   - Added two river stops beyond the doc's 14 (Big Blue, Green River) so crossings recur.
   - The hunt keeps the 100 lb carry limit and thins game per hunt, tied to the buffalo card.
+
+- **2026-12-02: Magpie on the Map, the world-geography detective game** (`claude/project-thread-lypi34`).
+  - Our own cast and names (Countess Magpie, the Glitter Gang, Rodney's Lost and Found Bureau);
+    the child's hero is the detective. The user's answers: skippable voices, the lineup for all
+    ages, a 7-day week, all six regions and three age bands at once.
+  - 60 places with clues from UNESCO and Britannica pages (no Wikipedia; the CIA Factbook is gone).
+    A decoy never shares a clue tag with the right city, so every hop has one answer.
+  - A wrong flight is never a dead end: the witnesses shrug and the only way is back (a lost day).
+  - Witness voices use only on-device speech voices, so the privacy rule holds.
+  - The world map is Natural Earth 110m (public domain), generated once into `worldPaths.ts`.

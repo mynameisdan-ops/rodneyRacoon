@@ -26,6 +26,7 @@ import { DEFAULT_AUDIO, migrate } from '../state/schema';
  *   #demo/wagons  #demo/wagons/store  #demo/wagons/travel  #demo/wagons/stop/7  #demo/wagons/river/11
  *     #demo/wagons/hunt  #demo/wagons/map  #demo/wagons/event  #demo/wagons/end  (Western Wagons; add
  *     /easy, /medium or /hard last to pick the difficulty)
+ *   #demo/magpie  #demo/magpie/europe/2 (Magpie on the Map: the Bureau, a region's case)
  *   #demo/page/12/blocks, #demo/page/3/mix, #demo/page/3/mix+blocks (Sam with those settings on)
  */
 
@@ -189,6 +190,13 @@ function screenFor(hash: string, sam: Profile): Screen {
             devStart: { screen, stop: stop ? Number(stop) : undefined, difficulty },
           }
         : { name: 'game', id: 'western-wagons' };
+    }
+    case 'magpie': {
+      // #demo/magpie (the Bureau), #demo/magpie/europe/2 (that region's case 2, a fixed seed).
+      const caseNo = Number(hash.split('/')[3] ?? 1);
+      return arg === undefined
+        ? { name: 'game', id: 'magpie-map' }
+        : { name: 'game', id: 'magpie-map', devStart: { region: arg, caseNo, seed: 7 } };
     }
     default:
       return { name: 'menu' };

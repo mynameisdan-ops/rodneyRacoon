@@ -198,6 +198,7 @@ branch, ⬜ not started.
 | M11 | The suite: main menu, game contract, shared players, wallet, shop and math stats, save v10 | The Long Way Home opens from a menu tile | 🟡 on `claude/project-thread-fd3ej7` (Dec 2) |
 | M12 | Crunchy Numbers: the grid math game (rules for ages 6–12, critters, why cards, parent tabs) | A child clears boards from the menu's second tile | 🟡 on `claude/project-thread-skxxv2` (Dec 2) |
 | M13 | Western Wagons: the 1849 trail game (store math, rivers, hunting, sourced history) | A child drives the wagon to Oregon from the menu's third tile | 🟡 on `claude/project-thread-mqywm6` (Dec 2) |
+| M14 | Magpie on the Map: the world-geography detective game (60 places, 6 regions × 5 cases, 3 age bands, voices, parent tabs) | A child catches a thief from the menu's Magpie tile | 🟡 on `claude/project-thread-lypi34` (Dec 2) |
 
 **Open gaps:** none for the deploy (live on Pages since Nov 6; every push to `main` deploys). The repainted scenes
 and the new audio haven't been checked on the tablet yet (M10); if the first frame of a scene
