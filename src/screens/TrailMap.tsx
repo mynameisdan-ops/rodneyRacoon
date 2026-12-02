@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useMusic } from '../audio/hooks';
-import { LEVELS, WORLDS, getLevel } from '../content/levels';
+import { LEVELS, TRAILS, WORLDS, getLevel } from '../content/levels';
 import { worldSong } from '../content/music';
 import { currentLevel, isPassed, isUnlocked, totalStars } from '../game/progress';
 import type { Profile } from '../games/long-way-home/save';
@@ -13,6 +13,8 @@ import { Stars } from '../ui/Stars';
 
 interface Props {
   profile: Profile;
+  /** The trail being walked (0, the first trip, shows no badge). */
+  trail?: number;
   /** The world to show first; defaults to the one the player is up to. */
   initialWorld?: number;
   saveFailed: boolean;
@@ -63,6 +65,7 @@ const ALL_IDS = LEVELS.map((l) => l.id);
 
 export function TrailMap({
   profile,
+  trail = 0,
   initialWorld,
   saveFailed,
   muted,
@@ -123,7 +126,14 @@ export function TrailMap({
               ◀
             </button>
           )}
-          <span>{world.name}</span>
+          <span>
+            {trail > 0 && (
+              <span className="map__trail" aria-label={`${TRAILS[trail]?.name} trail`}>
+                {TRAILS[trail]?.icon}
+              </span>
+            )}
+            {world.name}
+          </span>
           {nextWorld && (
             <button
               type="button"

@@ -5,6 +5,7 @@ import { getLevel } from '../content/levels';
 import { planPage, updateWeakFacts, type Answer, type WeakFact } from '../game/adaptive';
 import { CONFIG } from '../game/config';
 import { generatePage } from '../game/problems';
+import { planTrailPage } from '../game/trails';
 import type { ProgressMap } from '../game/progress';
 import { pageCoins } from '../game/rewards';
 import { createRng } from '../game/rng';
@@ -28,6 +29,8 @@ import { DEFAULT_AUDIO, migrate } from '../state/schema';
  *     /easy, /medium or /hard last to pick the difficulty)
  *   #demo/magpie  #demo/magpie/europe/2 (Magpie on the Map: the Bureau, a region's case)
  *   #demo/page/12/blocks, #demo/page/3/mix, #demo/page/3/mix+blocks (Sam with those settings on)
+ *   #demo/page/30/addsub (Sam on "+ and − only"), #demo/worlds/5/home (Sam home, the Harder
+ *     trail open), #demo/map/1/trail1 (Sam on the Harder trail); flags join with +
  */
 
 /** Levels 1..`upTo` passed, with a mix of stars. */
@@ -57,6 +60,9 @@ const base = {
   blocks: false,
   blocksDelay: CONFIG.blocks.delaySeconds,
   stats: emptyStats(),
+  addSubOnly: false,
+  trail: 0,
+  trailProgress: {},
 };
 
 /** Made-up pages on `levels` (a miss now and then), for the stats and the facts to practise. */
@@ -161,7 +167,7 @@ function screenFor(hash: string, sam: Profile): Screen {
         name: 'page',
         levelId: level.id,
         attempt: 1,
-        plan: planPage(level, sam, createRng(1)),
+        plan: planTrailPage(level, sam, createRng(1)).plan,
       });
     }
     case 'results':
@@ -207,7 +213,21 @@ function screenFor(hash: string, sam: Profile): Screen {
 export function startDemo(hash: string): Screen {
   // A fourth part turns settings on for Sam: `blocks`, `mix` or `mix+blocks`.
   const flags = hash.split('/')[3] ?? '';
-  const sam = { ...SAM, blocks: flags.includes('blocks'), mixMulDiv: flags.includes('mix') };
+  const home = flags.includes('home') || flags.includes('trail');
+  const trail = flags.includes('trail2') ? 2 : flags.includes('trail1') ? 1 : 0;
+  const sam = {
+    ...SAM,
+    blocks: flags.includes('blocks'),
+    mixMulDiv: flags.includes('mix'),
+    addSubOnly: flags.includes('addsub'),
+    progress: home ? passed(40) : SAM.progress,
+    trail,
+    trailProgress: (trail === 2
+      ? { 1: passed(40) }
+      : trail === 1
+        ? { 1: passed(4) }
+        : {}) as Record<number, ProgressMap>,
+  };
   const data = migrate({
     version: 9,
     profiles: [sam, AVA],
