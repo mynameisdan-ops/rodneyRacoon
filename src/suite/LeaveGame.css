@@ -1,0 +1,33 @@
+/* "Back to the main menu?" over any game (src/suite/LeaveGame.tsx), on the 1280×800 canvas. */
+.leave-game {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(20, 14, 30, 0.55);
+}
+
+.leave-game__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 40px 56px 48px;
+  border: 5px solid var(--ink);
+  border-radius: 36px;
+  background: var(--chip);
+  box-shadow: 0 8px 0 var(--ink);
+}
+
+.leave-game__title {
+  font-size: 52px;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.leave-game__buttons {
+  display: flex;
+  gap: 32px;
+}

@@ -83,3 +83,12 @@ settings). The design is in `docs/PLAN.md`; the current snapshot is in `STATUS.m
   - A wrong flight is never a dead end: the witnesses shrug and the only way is back (a lost day).
   - Witness voices use only on-device speech voices, so the privacy rule holds.
   - The world map is Natural Earth 110m (public domain), generated once into `worldPaths.ts`.
+
+- **2026-12-02: Main menu fits every game; a way back to the menu from anywhere** (`claude/project-thread-1rtruf`).
+  - Tiles are smaller (190 art) so four fit in two rows above the shop; the tile area scrolls if
+    a fifth game is added.
+  - The shell (not each game) asks "Back to the main menu?" on Esc, the browser back button or
+    the Android back gesture, from any screen of any game. Dan asked for a menu option rather
+    than an on-screen button; a shell-level card keeps game code untouched. A running game holds
+    one history entry, so the back gesture no longer closes the installed app mid-game.
+  - The card does not pause a game's timer (a timed page keeps running under it).
