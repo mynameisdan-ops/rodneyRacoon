@@ -460,4 +460,35 @@ export const SFX: Record<SfxName, Recipe> = {
       filter: { type: 'bandpass', freq: 3000, q: 2 },
     });
   },
+  // Crunchy Numbers: a crunch, a gentle spit-out, Rodney's pads, critter hops and stink puffs.
+  crunch: (out, at, { n = 1 }) => {
+    for (let i = 0; i < 3; i++) {
+      noise(out, {
+        at: at + i * 0.07,
+        dur: 0.06,
+        gain: 0.22 - i * 0.04,
+        filter: { type: 'bandpass', freq: 2200 + i * 500 },
+      });
+    }
+    bell(out, penta(Math.min(n, 8) + 3), at + 0.2, 0.25, 0.12);
+  },
+  spit: (out, at) => {
+    noise(out, { at, dur: 0.12, gain: 0.12, filter: { type: 'bandpass', freq: 1400 } });
+    tone(out, { type: 'triangle', freq: 330, to: 220, at: at + 0.05, dur: 0.2, gain: 0.2 });
+    tone(out, { type: 'triangle', freq: 220, to: 180, at: at + 0.22, dur: 0.22, gain: 0.16 });
+  },
+  pad: (out, at) => {
+    tone(out, { type: 'triangle', freq: 240, to: 160, at, dur: 0.05, gain: 0.08 });
+  },
+  hop: (out, at) => {
+    tone(out, { type: 'triangle', freq: 420, to: 640, at, dur: 0.07, gain: 0.08 });
+  },
+  puff: (out, at) => {
+    noise(out, { at, dur: 0.35, gain: 0.14, attack: 0.05, filter: { type: 'lowpass', freq: 700 } });
+  },
+  scurry: (out, at) => {
+    for (let i = 0; i < 5; i++) {
+      noise(out, { at: at + i * 0.04, dur: 0.02, gain: 0.07, filter: { type: 'highpass', freq: 3500 } });
+    }
+  },
 };

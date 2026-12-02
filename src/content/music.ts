@@ -6,7 +6,7 @@ import type { Song } from '../audio/notation';
  * the bass, arpeggio and drums from each song's styles; on a timed page a world's theme plays
  * without its tune, so it doesn't pull attention from the math.
  */
-export type SongId = 'title' | 'world1' | 'world2' | 'world3' | 'world4' | 'world5';
+export type SongId = 'title' | 'world1' | 'world2' | 'world3' | 'world4' | 'world5' | 'crunchy';
 export type StingId = 'win' | 'retry' | 'world' | 'home';
 
 // prettier-ignore
@@ -92,6 +92,20 @@ export const SONGS: Record<SongId, Song> = {
       B: {
         chords: 'G | D | C | B7',
         lead: 'B5 - - - G5 - B5 - | A5 - - - F#5 - D5 - | E5 - G5 - C6 - B5 A5 | B5 - - - D#5 - F#5 -',
+      },
+    },
+  },
+  // Crunchy Numbers: a bouncy night-picnic tune in F, a skipping bass.
+  crunchy: {
+    bpm: 120, form: 'AABA', lead: 'bell', bass: 'walk', arp: 'none', drums: 'soft',
+    sections: {
+      A: {
+        chords: 'F | Dm | Bb | C',
+        lead: 'F5 . A5 . C6 - A5 . | D5 . F5 . A5 - F5 . | Bb4 . D5 . F5 . G5 . | E5 - - . C5 - - .',
+      },
+      B: {
+        chords: 'Bb | F | G | C',
+        lead: 'D5 - F5 - Bb5 - - . | C5 - F5 - A5 - - . | B4 . D5 . G5 . F5 . | E5 - G5 - C6 - - .',
       },
     },
   },

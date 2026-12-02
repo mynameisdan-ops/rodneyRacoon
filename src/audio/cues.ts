@@ -58,6 +58,13 @@ export const SFX_NAMES = [
   'snort',
   'shatter',
   'zip',
+  // Crunchy Numbers.
+  'crunch',
+  'spit',
+  'pad',
+  'hop',
+  'puff',
+  'scurry',
 ] as const;
 export type SfxName = (typeof SFX_NAMES)[number];
 
