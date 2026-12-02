@@ -1,17 +1,10 @@
 import type { PlayerView } from '../../suite/contract';
 import { Choices, Stat } from '../../ui/SettingsParts';
-import { PLACES, REGIONS, getPlace, type Band } from './content/places';
-import { MM } from './logic/config';
-import { bandFor, rankFor, summary, type MagpieSave } from './logic/progress';
+import { PLACES, REGIONS, getPlace } from './content/places';
+import { DIFFICULTIES, DIFFICULTY_LABEL, MM } from './logic/config';
+import { difficultyFor, rankFor, summary, type MagpieSave } from './logic/progress';
 
 /** The parent's Magpie on the Map tabs in Settings. */
-
-const BAND_LABEL: Record<Band | 'auto', string> = {
-  auto: 'By age',
-  young: '6–7',
-  middle: '8–9',
-  older: '10–12',
-};
 
 interface SettingsProps {
   player: PlayerView;
@@ -23,18 +16,25 @@ export function MagpieSettings({ player, save, update }: SettingsProps) {
   const set = (settings: Partial<MagpieSave['settings']>) =>
     update({ ...save, settings: { ...save.settings, ...settings } });
   const auto =
-    BAND_LABEL[bandFor({ ...save, settings: { ...save.settings, band: 'auto' } }, player.age)];
+    DIFFICULTY_LABEL[
+      difficultyFor({ ...save, settings: { ...save.settings, difficulty: 'auto' } }, player.age)
+    ];
   return (
     <>
       <Choices
-        label="Clues for ages"
-        value={save.settings.band}
-        options={(['auto', 'young', 'middle', 'older'] as const).map((b) => ({
-          value: b,
-          text: b === 'auto' ? `By age (${auto})` : BAND_LABEL[b],
-        }))}
-        onPick={(band) => set({ band })}
+        label="Difficulty"
+        value={save.settings.difficulty}
+        options={[
+          { value: 'auto' as const, text: `By age (${auto})` },
+          ...DIFFICULTIES.map((d) => ({ value: d, text: DIFFICULTY_LABEL[d] })),
+        ]}
+        onPick={(difficulty) => set({ difficulty })}
       />
+      <p className="settings__note">
+        Easy: 4 cities and 3 places to pick from, with famous places on different continents.
+        Medium: 5 cities, 4 places, more countries. Hard: 6 cities and the hardest clues, with
+        dates. A new difficulty starts with the next case.
+      </p>
       <Choices
         label="Witnesses read aloud"
         value={save.settings.voice}
@@ -54,7 +54,7 @@ export function MagpieSettings({ player, save, update }: SettingsProps) {
   );
 }
 
-export function MagpieProgress({ save }: { player: PlayerView; save: MagpieSave }) {
+export function MagpieProgress({ player, save }: { player: PlayerView; save: MagpieSave }) {
   const { stars, maxStars } = summary(save);
   const solved = REGIONS.reduce((n, r) => n + (save.solved[r.id] ?? 0), 0);
   const missed = Object.entries(save.misses)
@@ -68,6 +68,7 @@ export function MagpieProgress({ save }: { player: PlayerView; save: MagpieSave 
         <Stat label="Cases solved" value={`${solved} / ${REGIONS.length * MM.casesPerRegion}`} />
         <Stat label="Stars" value={`${stars} / ${maxStars}`} />
         <Stat label="Places visited" value={`${save.passport.length} / ${PLACES.length}`} />
+        <Stat label="Playing at" value={DIFFICULTY_LABEL[difficultyFor(save, player.age)]} />
       </div>
       <p className="mm-parent">
         {missed.length > 0

@@ -1,5 +1,5 @@
 import { BANDS, PLACE_BY_ID, REGIONS, type Band, type RegionId } from '../content/places';
-import { MM } from './config';
+import { DIFFICULTIES, DIFFICULTY_BAND, MM, type Difficulty } from './config';
 import type { CaseState } from './play';
 import { caseStars } from './play';
 
@@ -17,7 +17,8 @@ export interface MagpieSave {
   known: Record<string, number>;
   catches: number;
   settings: {
-    band: Band | 'auto';
+    /** 'auto' picks by the player's age. */
+    difficulty: Difficulty | 'auto';
     /** Witnesses read their clues aloud. */
     voice: boolean;
     days: number;
@@ -35,7 +36,7 @@ export function emptySave(): MagpieSave {
     misses: {},
     known: {},
     catches: 0,
-    settings: { band: 'auto', voice: true, days: MM.days },
+    settings: { difficulty: 'auto', voice: true, days: MM.days },
   };
 }
 
@@ -73,7 +74,11 @@ export function migrateSave(raw: unknown): MagpieSave {
   if (isCount(raw.catches)) out.catches = raw.catches;
   if (isObj(raw.settings)) {
     const s = raw.settings;
-    if (s.band === 'auto' || BANDS.includes(s.band as Band)) out.settings.band = s.band as Band;
+    if (s.difficulty === 'auto' || DIFFICULTIES.includes(s.difficulty as Difficulty))
+      out.settings.difficulty = s.difficulty as Difficulty | 'auto';
+    else if (BANDS.includes(s.band as Band))
+      // Before Dec 2026 the setting was an age band (6–7, 8–9, 10–12).
+      out.settings.difficulty = BAND_DIFFICULTY[s.band as Band];
     if (typeof s.voice === 'boolean') out.settings.voice = s.voice;
     if ((MM.dayOptions as readonly unknown[]).includes(s.days))
       out.settings.days = s.days as number;
@@ -81,15 +86,27 @@ export function migrateSave(raw: unknown): MagpieSave {
   return out;
 }
 
-export function bandForAge(age: number | null): Band {
-  if (age === null) return 'middle';
-  if (age <= 7) return 'young';
-  if (age <= 9) return 'middle';
-  return 'older';
+const BAND_DIFFICULTY: Record<Band, Difficulty> = {
+  young: 'easy',
+  middle: 'medium',
+  older: 'hard',
+};
+
+/** The difficulty 'auto' picks: Easy for 6–7, Medium for 8–9 (or no age), Hard for 10–12. */
+export function difficultyForAge(age: number | null): Difficulty {
+  if (age === null) return 'medium';
+  if (age <= 7) return 'easy';
+  if (age <= 9) return 'medium';
+  return 'hard';
 }
 
+export function difficultyFor(save: MagpieSave, age: number | null): Difficulty {
+  return save.settings.difficulty === 'auto' ? difficultyForAge(age) : save.settings.difficulty;
+}
+
+/** The clue band a case is planned with. */
 export function bandFor(save: MagpieSave, age: number | null): Band {
-  return save.settings.band === 'auto' ? bandForAge(age) : save.settings.band;
+  return DIFFICULTY_BAND[difficultyFor(save, age)];
 }
 
 /** The case a region plays next: 1..casesPerRegion, or the last again once all are caught. */

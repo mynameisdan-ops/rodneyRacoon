@@ -83,3 +83,10 @@ settings). The design is in `docs/PLAN.md`; the current snapshot is in `STATUS.m
   - A wrong flight is never a dead end: the witnesses shrug and the only way is back (a lost day).
   - Witness voices use only on-device speech voices, so the privacy rule holds.
   - The world map is Natural Earth 110m (public domain), generated once into `worldPaths.ts`.
+
+## 2026-12-02: Magpie on the Map uses Easy / Medium / Hard
+
+- Dan's play-test feedback: the "Clues for ages" setting (6–7, 8–9, 10–12) becomes Difficulty
+  (By age, Easy, Medium, Hard), worded and shown like Western Wagons, with a chip on the Bureau.
+- The places and clues keep their internal bands; Easy/Medium/Hard map to young/middle/older, so
+  no content changed. A saved `band` migrates to the matching difficulty; the save stays v1.
