@@ -196,6 +196,7 @@ branch, ⬜ not started.
 | M9 | Audio: synthesized SFX and music loops, the map's speaker button, save v6 | Sound on | ✅ |
 | M10 | Settings and stats (with the unlock switch), PWA polish (PNG icons 192/512, Pages `base` path), final deploy, tablet testing (including M7b's: scene frame rate and the first-frame hitch) | Installed on PC and tablet | 🟡 Settings, stats and PWA polish merged (Oct 3); deployed to GitHub Pages (public repo, Nov 6); the tablet test is the user's |
 | M11 | The suite: main menu, game contract, shared players, wallet, shop and math stats, save v10 | The Long Way Home opens from a menu tile | 🟡 on `claude/project-thread-fd3ej7` (Dec 2) |
+| M12 | Crunchy Numbers: the grid math game (rules for ages 6–12, critters, why cards, parent tabs) | A child clears boards from the menu's second tile | 🟡 on `claude/project-thread-skxxv2` (Dec 2) |
 
 **Open gaps:** none for the deploy (live on Pages since Nov 6; every push to `main` deploys). The repainted scenes
 and the new audio haven't been checked on the tablet yet (M10); if the first frame of a scene

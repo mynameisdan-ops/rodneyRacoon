@@ -51,3 +51,15 @@ settings). The design is in `docs/PLAN.md`; the current snapshot is in `STATUS.m
     manifest `id`, so installed apps update in place. The shop moved from the trail map to the menu.
   - The game's files stayed where they were (no big move) to keep this change reviewable.
 
+- **2026-12-02: Crunchy Numbers, the suite's second game** (`claude/project-thread-skxxv2`).
+  - A grid-muncher-style math game with our own cast: Rodney the raccoon crunches number snacks
+    on a 6×5 picnic blanket; Pip the Crow, Bramble the Badger, Whiff the Skunk and Dot's ants roam.
+  - The user's answers on the design doc: Rodney crunches (not the child's hero; he wears a scarf
+    in the player's color); a wrong crunch costs a heart; all three age bands now; critters on by
+    default with a Calm mode; tap-to-walk.
+  - No game over: out of hearts is a snack break and a fresh board, points kept. A wrong crunch
+    shows why (times track, number line, pairs of dots, remainders, factor pairs, fraction bars).
+  - Ants don't bump (they swap snacks), a small change from the doc that keeps them silly.
+  - The interlude is a CSS parade, not the cut-scene engine: cheap, and enough for now.
+  - Rodney's art lives in `src/art/rodney/` and also replaces the menu host's stand-in.
+

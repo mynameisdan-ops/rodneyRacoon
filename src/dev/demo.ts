@@ -22,6 +22,7 @@ import { DEFAULT_AUDIO, migrate } from '../state/schema';
  *   #demo (main menu)  #demo/profiles  #demo/editor  #demo/new  #demo/map  #demo/map/3
  *   #demo/worlds/2  #demo/shop  #demo/stickers/2  #demo/page/12  #demo/results/9  #demo/retry/9  #demo/scene/16
  *   #demo/settings  #demo/settings/sam (a player's page)
+ *   #demo/crunchy  #demo/crunchy/12  #demo/crunchy/12/primes (Crunchy Numbers: start, a board, a rule family)
  *   #demo/page/12/blocks, #demo/page/3/mix, #demo/page/3/mix+blocks (Sam with those settings on)
  */
 
@@ -165,6 +166,13 @@ function screenFor(hash: string, sam: Profile): Screen {
       return game(results(levelId, false));
     case 'scene':
       return game({ name: 'scene', levelId });
+    case 'crunchy': {
+      // #demo/crunchy (its start screen), #demo/crunchy/12 (board 12), #demo/crunchy/12/primes.
+      const family = hash.split('/')[3];
+      return n === undefined
+        ? { name: 'game', id: 'crunchy-numbers' }
+        : { name: 'game', id: 'crunchy-numbers', devStart: { board: n, family, seed: 7 } };
+    }
     default:
       return { name: 'menu' };
   }

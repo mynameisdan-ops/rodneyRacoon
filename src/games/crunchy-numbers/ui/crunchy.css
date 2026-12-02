@@ -1,0 +1,589 @@
+/* Crunchy Numbers. Everything is laid out in design units on the 1280×800 stage. */
+.cn-root,
+.cn-board {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font-family: var(--font-display);
+  color: var(--ink);
+}
+.cn-backdrop {
+  position: absolute;
+  inset: 0;
+}
+
+/* Buttons: chunky, lit from above, at least 72px. */
+.cn-btn {
+  min-width: 72px;
+  min-height: 72px;
+  border: 4px solid var(--ink);
+  border-radius: 22px;
+  background: linear-gradient(#fff8e8, #f1dcae);
+  box-shadow: 0 6px 0 var(--ink);
+  font-family: var(--font-display);
+  font-size: 34px;
+  padding: 0 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.cn-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--ink);
+}
+.cn-btn--small {
+  padding: 0;
+  width: 76px;
+  height: 76px;
+}
+.cn-btn--go {
+  min-width: 240px;
+  height: 92px;
+  font-size: 46px;
+  color: #fff;
+  background: linear-gradient(#5fd08a, #2a9d5c);
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+}
+.cn-btn--crunch {
+  width: 280px;
+  height: 80px;
+  font-size: 44px;
+  color: #fff;
+  background: linear-gradient(#ffa25c, #e8743b);
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+}
+
+/* Banner: hearts, the rule, points. */
+.cn-banner {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 8px;
+  height: 104px;
+  display: grid;
+  grid-template-columns: 200px 1fr 200px;
+  align-items: center;
+}
+.cn-hearts {
+  display: flex;
+  gap: 6px;
+}
+.cn-points {
+  justify-self: end;
+  min-width: 150px;
+  text-align: center;
+  font-size: 44px;
+  color: #fff;
+  background: rgba(20, 14, 40, 0.55);
+  border-radius: 24px;
+  padding: 6px 18px;
+}
+.cn-rule {
+  justify-self: center;
+  background: #fff8e8;
+  border: 4px solid var(--ink);
+  border-radius: 26px;
+  box-shadow: 0 6px 0 var(--ink);
+  padding: 4px 40px 8px;
+  text-align: center;
+  min-width: 420px;
+}
+.cn-rule__sign {
+  font-size: 52px;
+  line-height: 1.05;
+}
+.cn-rule__sign--big {
+  font-size: 96px;
+}
+.cn-rule__words {
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--ink-soft);
+}
+
+/* The blanket and its squares. */
+.cn-blanket {
+  position: absolute;
+  border-radius: 18px;
+  background-color: #fbf1dc;
+  background-image:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--cn-check) 55%, transparent) 50%,
+      transparent 50%
+    ),
+    linear-gradient(color-mix(in srgb, var(--cn-check) 55%, transparent) 50%, transparent 50%);
+  background-size: 56px 56px;
+  border: 4px solid var(--ink);
+  box-shadow: 0 10px 0 rgba(0, 0, 0, 0.25);
+}
+.cn-square {
+  position: absolute;
+  border: none;
+  padding: 6px 8px;
+  background: transparent;
+  touch-action: none;
+}
+.cn-square--warn {
+  animation: cn-warn 0.25s steps(2) infinite;
+}
+.cn-snack {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.cn-snack--swapped {
+  animation: cn-pop 0.3s ease-out;
+}
+.cn-cloud-wrap {
+  position: absolute;
+  pointer-events: none;
+  animation: cn-cloud 1.2s ease-in-out infinite alternate;
+}
+.cn-warn {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #ffc53d;
+  border: 4px solid var(--ink);
+  text-align: center;
+  font-size: 38px;
+  line-height: 44px;
+  pointer-events: none;
+  animation: cn-blink 0.25s steps(2) infinite;
+}
+.cn-hero,
+.cn-critter {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  transition-property: transform;
+  transition-timing-function: linear;
+}
+.cn-critter {
+  transition-timing-function: ease-out;
+  animation: cn-arrive 0.3s ease-out;
+}
+.cn-held {
+  position: absolute;
+  pointer-events: none;
+  min-width: 64px;
+  padding: 2px 12px;
+  text-align: center;
+  font-size: 40px;
+  line-height: 52px;
+  background: #fffaf0;
+  border: 4px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 0 4px 0 var(--ink);
+  animation: cn-pop 0.2s ease-out;
+}
+.cn-hero--safe {
+  animation: cn-safe 0.18s steps(2) infinite;
+}
+
+/* Footer. */
+.cn-footer {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 8px;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.cn-footer__label {
+  flex: 1;
+  font-size: 30px;
+  color: #fff;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.45);
+}
+.cn-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 40px;
+  color: #fff;
+  background: rgba(20, 14, 40, 0.55);
+  border-radius: 24px;
+  padding: 4px 18px;
+}
+.cn-left__icon {
+  width: 40px;
+  height: 30px;
+  border-radius: 8px;
+  background: #efc77a;
+  border: 3px solid var(--ink);
+}
+
+/* Cards over the board. */
+.cn-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 10, 35, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: cn-fade 0.2s ease-out;
+}
+.cn-card {
+  background: #fff8e8;
+  border: 5px solid var(--ink);
+  border-radius: 36px;
+  box-shadow: 0 10px 0 var(--ink);
+  padding: 28px 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  min-width: 520px;
+  animation: cn-pop 0.3s ease-out;
+}
+.cn-card--rule {
+  position: relative;
+  padding: 24px 70px 36px;
+}
+.cn-card__title {
+  margin: 0;
+  font-size: 64px;
+  font-weight: 400;
+}
+.cn-card__row {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+.cn-card__points {
+  font-size: 48px;
+}
+.cn-card__coins {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 44px;
+}
+.cn-card__go {
+  position: absolute;
+  right: -40px;
+  bottom: -30px;
+}
+.cn-examples {
+  display: flex;
+  gap: 18px;
+}
+.cn-example {
+  width: 170px;
+  height: 114px;
+}
+
+/* The why card. */
+.cn-why {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 10, 35, 0.45);
+  animation: cn-fade 0.15s ease-out;
+}
+.cn-why__card {
+  position: relative;
+  background: #fff8e8;
+  border: 5px solid var(--ink);
+  border-radius: 36px;
+  box-shadow: 0 10px 0 var(--ink);
+  padding: 30px 60px 30px 170px;
+  min-width: 640px;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  animation: cn-pop 0.25s ease-out;
+}
+.cn-why__rodney {
+  position: absolute;
+  left: 22px;
+  top: 50%;
+  margin-top: -65px;
+}
+.cn-why__col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.cn-why__big {
+  font-size: 60px;
+  line-height: 1.1;
+}
+.cn-why__note {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 24px;
+  color: var(--ink-soft);
+}
+.cn-why__track {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 26px;
+}
+.cn-why__tile {
+  min-width: 110px;
+  padding: 8px 16px;
+  text-align: center;
+  font-size: 60px;
+  border: 4px solid var(--ink);
+  border-radius: 20px;
+}
+.cn-why__tile--good {
+  background: #c9efd6;
+  color: #1f6a3f;
+}
+.cn-why__tile--oops {
+  background: #ffd9d6;
+  color: #b03a35;
+  transform: translateY(18px) rotate(-6deg);
+}
+
+/* The start screen. */
+.cn-logo {
+  position: absolute;
+  top: 40px;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-size: 118px;
+  font-weight: 400;
+  line-height: 1;
+  color: #ffd166;
+  -webkit-text-stroke: 6px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0 10px 0 var(--ink);
+  transform: rotate(-3deg);
+}
+.cn-logo span:last-child {
+  color: #ff8a5c;
+}
+.cn-start__home {
+  position: absolute;
+  left: 24px;
+  top: 24px;
+  font-size: 46px;
+}
+.cn-start__mute {
+  position: absolute;
+  right: 24px;
+  top: 24px;
+}
+.cn-start__cast {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 250px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 18px;
+}
+.cn-start__info {
+  position: absolute;
+  top: 520px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+.cn-chip {
+  font-size: 32px;
+  background: #fff8e8;
+  border: 4px solid var(--ink);
+  border-radius: 999px;
+  padding: 6px 26px;
+}
+.cn-start__play {
+  position: absolute;
+  left: 50%;
+  top: 620px;
+  transform: translateX(-50%);
+  min-width: 340px;
+  height: 110px;
+  font-size: 60px;
+}
+.cn-start__play:active {
+  transform: translate(-50%, 4px);
+}
+.cn-savefail {
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: var(--font);
+  font-size: 20px;
+  color: #fff;
+}
+
+/* The interlude parade. */
+.cn-interlude__parade {
+  position: absolute;
+  left: 0;
+  top: 330px;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-end;
+  gap: 60px;
+  animation: cn-parade 6s linear forwards;
+}
+.cn-interlude__rodney {
+  position: relative;
+}
+.cn-interlude__chasers {
+  display: flex;
+  align-items: flex-end;
+  gap: 30px;
+}
+.cn-interlude__chasers .critter {
+  animation: cn-tiptoe 0.4s ease-in-out infinite alternate;
+}
+.cn-interlude__stack {
+  position: absolute;
+  left: 50px;
+  top: -40px;
+  width: 110px;
+}
+.cn-interlude__snack {
+  position: absolute;
+  left: calc(var(--i) * 3px);
+  top: calc(var(--i) * -18px);
+  width: 100px;
+  height: 22px;
+  border-radius: 8px;
+  background: #efc77a;
+  border: 3px solid var(--ink);
+  animation: cn-wobble 0.34s ease-in-out infinite alternate;
+}
+
+@keyframes cn-parade {
+  from {
+    transform: translateX(-1100px);
+  }
+  to {
+    transform: translateX(1400px);
+  }
+}
+@keyframes cn-tiptoe {
+  to {
+    transform: translateY(-10px);
+  }
+}
+@keyframes cn-wobble {
+  to {
+    transform: rotate(3deg);
+  }
+}
+@keyframes cn-warn {
+  50% {
+    background: rgba(255, 197, 61, 0.5);
+  }
+}
+@keyframes cn-blink {
+  50% {
+    opacity: 0.3;
+  }
+}
+@keyframes cn-pop {
+  from {
+    transform: scale(0.6);
+  }
+  70% {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes cn-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes cn-cloud {
+  to {
+    transform: scale(1.06) translateY(-4px);
+  }
+}
+@keyframes cn-arrive {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes cn-safe {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* Tile on the main menu. */
+.cn-tile {
+  position: relative;
+  border-radius: 18%;
+  overflow: hidden;
+  background: linear-gradient(#23305e, #4a4a7a 60%, #c8473d 60%);
+}
+.cn-tile .rodney {
+  position: absolute;
+  left: 10%;
+  bottom: 4%;
+}
+
+/* Parent settings and progress. */
+.cn-parent {
+  font-family: var(--font);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-size: 24px;
+}
+.cn-parent__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.cn-parent__label {
+  font-weight: 700;
+  min-width: 160px;
+}
+.cn-parent__choice {
+  min-height: 72px;
+  min-width: 110px;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  background: var(--chip);
+  font-size: 22px;
+  font-weight: 700;
+}
+.cn-parent__choice[aria-pressed='true'] {
+  background: var(--accent);
+  color: #fff;
+}
+.cn-parent__bar {
+  width: 260px;
+  height: 18px;
+  border: 2px solid var(--ink);
+  border-radius: 9px;
+  overflow: hidden;
+  background: #fff;
+}
+.cn-parent__bar span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
