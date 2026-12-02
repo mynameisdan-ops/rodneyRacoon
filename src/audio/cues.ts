@@ -65,6 +65,10 @@ export const SFX_NAMES = [
   'hop',
   'puff',
   'scurry',
+  // Western Wagons.
+  'moo',
+  'pop',
+  'whipcrack',
 ] as const;
 export type SfxName = (typeof SFX_NAMES)[number];
 
