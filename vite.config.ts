@@ -15,9 +15,10 @@ export default defineConfig({
       includeManifestIcons: false, // The glob above has them already.
       manifest: {
         id: 'long-way-home',
-        name: 'The Long Way Home',
-        short_name: 'Long Way Home',
-        description: 'A timed mental-math adventure: answer to run home across five worlds.',
+        name: 'Mr. Rodgers’ Neighborhood',
+        short_name: 'Mr. Rodgers',
+        description:
+          'Math games for kids, starting with a timed adventure home across five worlds.',
         lang: 'en',
         categories: ['education', 'games', 'kids'],
         display: 'fullscreen',

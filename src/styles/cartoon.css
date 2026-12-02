@@ -81,6 +81,7 @@
 }
 
 .profiles__title,
+.menu__title,
 .map__world {
   text-shadow: 0 7px 0 var(--ink);
 }

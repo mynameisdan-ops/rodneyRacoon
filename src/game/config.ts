@@ -86,4 +86,11 @@ export const CONFIG = {
   },
   /** The parent's stats: how many recent pages to remember per player. */
   recentPages: 20,
+  /** The suite around the games (main menu, shared wallet, shared math stats). */
+  suite: {
+    /** Coins a game's `earn()` actually adds, per coin it asks for (keeps the wallet fair). */
+    coinRate: { 'long-way-home': 1 } as Record<string, number>,
+    /** Missed facts kept for the parent's Math tab. */
+    missedKept: 40,
+  },
 } as const;

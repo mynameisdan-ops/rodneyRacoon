@@ -35,15 +35,7 @@ export interface PlayerView {
  * free strings so a game can add one; the parent's Math tab labels the known ones.
  */
 export type FactFamily =
-  | 'add'
-  | 'sub'
-  | 'mul'
-  | 'div'
-  | 'multiples'
-  | 'factors'
-  | 'primes'
-  | 'even-odd'
-  | (string & {});
+  'add' | 'sub' | 'mul' | 'div' | 'multiples' | 'factors' | 'primes' | 'even-odd' | (string & {});
 
 /** One answer a child gave, for the shared math stats the parent sees. */
 export interface FactAnswer {

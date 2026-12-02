@@ -16,6 +16,8 @@
 .stop,
 .map__world,
 .profiles__title,
+.menu__title,
+.game-tile__title,
 .editor__title,
 .settings__title,
 .settings__section h2,
@@ -35,7 +37,8 @@
 /* Titles drawn over a world backdrop: light lettering with an ink outline reads on bright
    skies and dark caves alike. */
 .map__world,
-.profiles__title {
+.profiles__title,
+.menu__title {
   color: var(--chip);
   -webkit-text-stroke: 10px var(--ink);
   paint-order: stroke fill;

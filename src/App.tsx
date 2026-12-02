@@ -1,60 +1,45 @@
-import { useCallback, useEffect, useState } from 'react';
-import { avatarForProfile } from './art/hero/avatar';
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  type ComponentType,
+  type LazyExoticComponent,
+} from 'react';
 import { installAudio, setAudioSettings } from './audio/engine';
-import { getCutScene } from './content/cutscenes';
-import { getLevel } from './content/levels';
-import { planPage, type Answer, type PagePlan } from './game/adaptive';
-import { isUnlocked } from './game/progress';
-import { createRng, randomSeed } from './game/rng';
-import type { CoinReward } from './game/rewards';
-import type { PageEvaluation } from './game/scoring';
-import { CutSceneScreen } from './screens/CutSceneScreen';
-import { PageScreen } from './screens/PageScreen';
 import { ProfileEditor } from './screens/ProfileEditor';
 import { ProfileSelect } from './screens/ProfileSelect';
-import { ResultsScreen } from './screens/ResultsScreen';
 import { SettingsScreen } from './screens/SettingsScreen';
 import { ShopScreen } from './screens/ShopScreen';
-import { StickerBook } from './screens/StickerBook';
-import { TrailMap } from './screens/TrailMap';
-import { WorldsMap } from './screens/WorldsMap';
-import { useActiveProfile, useGame } from './state/store';
+import { playerView, type Player } from './state/schema';
+import { useActivePlayer, useSuite } from './state/store';
+import type { FactAnswer, GameProps } from './suite/contract';
+import { MainMenu } from './suite/MainMenu';
+import { GAMES, getGame, type AnyGame } from './suite/registry';
 import { Stage } from './ui/Stage';
 
+/** The suite's screens. A game's own screens live inside the game. */
 export type Screen =
-  | { name: 'profiles' }
-  /** `profileId` undefined = creating a new player; `from` = where to go back to. */
-  | { name: 'editProfile'; profileId?: string; from?: 'settings' }
+  | { name: 'players' }
+  /** `playerId` undefined = creating a new player; `from` = where to go back to. */
+  | { name: 'editPlayer'; playerId?: string; from?: 'settings' }
   /** The parent's settings, open on a player's page if `playerId` is set. */
   | { name: 'settings'; playerId?: string }
-  /** One world's trail; `worldId` undefined = the world the player is up to. */
-  | { name: 'map'; worldId?: number }
-  /** The overview of all worlds; `from` = the world just finished (the hero walks on from it). */
-  | { name: 'worlds'; from?: number }
-  /** `attempt` remounts the page so a retry gets fresh problems. */
-  | { name: 'page'; levelId: number; attempt: number; plan: PagePlan }
-  | {
-      name: 'results';
-      levelId: number;
-      evaluation: PageEvaluation;
-      reward: CoinReward;
-      /** The page was the level's first pass (its sticker is new). */
-      newSticker: boolean;
-    }
-  | { name: 'scene'; levelId: number }
-  /** The shop and the sticker book go back to the trail map of `worldId`. */
-  | { name: 'shop'; worldId: number }
-  | { name: 'stickers'; worldId: number };
+  | { name: 'menu' }
+  | { name: 'shop' }
+  /** A game; `devStart` (dev-only `#demo`) opens one of its screens. */
+  | { name: 'game'; id: string; devStart?: unknown };
 
 /** Screens that work before a player is picked; every other screen needs one. */
-const NO_PLAYER: ReadonlySet<Screen['name']> = new Set(['profiles', 'editProfile', 'settings']);
+const NO_PLAYER: ReadonlySet<Screen['name']> = new Set(['players', 'editPlayer', 'settings']);
 
 /** `start` opens a screen other than player selection (the dev-only #demo links use it). */
 export function App({ start }: { start?: Screen }) {
-  const status = useGame((s) => s.status);
-  const init = useGame((s) => s.init);
-
-  const audio = useGame((s) => s.data.audio);
+  const status = useSuite((s) => s.status);
+  const init = useSuite((s) => s.init);
+  const audio = useSuite((s) => s.data.audio);
 
   useEffect(() => {
     void init();
@@ -70,72 +55,43 @@ export function App({ start }: { start?: Screen }) {
           This game was saved by a newer version. Please reload or update the app.
         </div>
       )}
-      {status === 'ready' && <Game start={start} />}
+      {status === 'ready' && <Suite start={start} />}
     </Stage>
   );
 }
 
-function Game({ start }: { start?: Screen }) {
-  const profiles = useGame((s) => s.data.profiles);
-  const lastProfileId = useGame((s) => s.data.lastProfileId);
-  const saveFailed = useGame((s) => s.saveFailed);
-  const createProfile = useGame((s) => s.createProfile);
-  const updateProfile = useGame((s) => s.updateProfile);
-  const deleteProfile = useGame((s) => s.deleteProfile);
-  const resetProgress = useGame((s) => s.resetProgress);
-  const selectProfile = useGame((s) => s.selectProfile);
-  const recordResult = useGame((s) => s.recordResult);
-  const buyItem = useGame((s) => s.buyItem);
-  const toggleItem = useGame((s) => s.toggleItem);
-  const audio = useGame((s) => s.data.audio);
-  const muted = audio.muted;
-  const setAudio = useGame((s) => s.setAudio);
-  const profile = useActiveProfile();
+function Suite({ start }: { start?: Screen }) {
+  const players = useSuite((s) => s.data.players);
+  const lastPlayerId = useSuite((s) => s.data.lastPlayerId);
+  const facts = useSuite((s) => s.data.facts);
+  const slots = useSuite((s) => s.data.games);
+  const saveFailed = useSuite((s) => s.saveFailed);
+  const muted = useSuite((s) => s.data.audio.muted);
+  const audio = useSuite((s) => s.data.audio);
+  const store = useSuite.getState();
+  const player = useActivePlayer();
 
   const [screen, setScreen] = useState<Screen>(
-    () => start ?? (profiles.length === 0 ? { name: 'editProfile' } : { name: 'profiles' }),
+    () => start ?? (players.length === 0 ? { name: 'editPlayer' } : { name: 'players' }),
   );
-
-  const play = useCallback(
-    (levelId: number) => {
-      const level = getLevel(levelId);
-      if (!level || !profile) return;
-      // The plan is fixed when the page starts, from the player's current ratings.
-      const plan = planPage(level, profile, createRng(randomSeed()));
-      setScreen({ name: 'page', levelId, attempt: Date.now(), plan });
-    },
-    [profile],
-  );
-  const toMap = useCallback(() => setScreen({ name: 'map' }), []);
-
-  const levelId = screen.name === 'page' ? screen.levelId : undefined;
-  const finish = useCallback(
-    (evaluation: PageEvaluation, answers: Answer[]) => {
-      const level = levelId === undefined ? undefined : getLevel(levelId);
-      if (!level || !profile) return;
-      const newSticker = evaluation.passed && (profile.progress[level.id]?.passes ?? 0) === 0;
-      const reward = recordResult(level, evaluation, answers);
-      if (!reward) return;
-      setScreen({ name: 'results', levelId: level.id, evaluation, reward, newSticker });
-    },
-    [levelId, profile, recordResult],
-  );
+  const toMenu = useCallback(() => setScreen({ name: 'menu' }), []);
+  const gameSave = (gameId: string, playerId: string) => slots[gameId]?.players[playerId];
 
   // Everything past player selection needs an active player.
-  const current: Screen = !NO_PLAYER.has(screen.name) && !profile ? { name: 'profiles' } : screen;
+  const current: Screen = !NO_PLAYER.has(screen.name) && !player ? { name: 'players' } : screen;
 
   switch (current.name) {
-    case 'profiles':
+    case 'players':
       return (
         <ProfileSelect
-          profiles={profiles}
-          lastProfileId={lastProfileId}
+          profiles={players}
+          lastProfileId={lastPlayerId}
           onSelect={(id) => {
-            selectProfile(id);
-            toMap();
+            store.selectPlayer(id);
+            toMenu();
           }}
-          onEdit={(id) => setScreen({ name: 'editProfile', profileId: id })}
-          onAdd={() => setScreen({ name: 'editProfile' })}
+          onEdit={(id) => setScreen({ name: 'editPlayer', playerId: id })}
+          onAdd={() => setScreen({ name: 'editPlayer' })}
           onSettings={() => setScreen({ name: 'settings' })}
         />
       );
@@ -143,42 +99,47 @@ function Game({ start }: { start?: Screen }) {
     case 'settings':
       return (
         <SettingsScreen
-          profiles={profiles}
+          players={players}
           audio={audio}
+          games={GAMES}
+          gameSave={gameSave}
+          facts={facts}
           initialPlayer={current.playerId}
-          onAudio={setAudio}
-          onUpdate={updateProfile}
-          onEditLook={(id) => setScreen({ name: 'editProfile', profileId: id, from: 'settings' })}
-          onReset={resetProgress}
+          onAudio={store.setAudio}
+          onUpdatePlayer={store.updatePlayer}
+          onEditLook={(id) => setScreen({ name: 'editPlayer', playerId: id, from: 'settings' })}
+          onUpdateGame={store.updateGameSave}
+          onResetGame={store.resetGame}
+          onResetFacts={store.resetFacts}
           onDelete={(id) => {
-            deleteProfile(id);
-            if (profiles.length <= 1) setScreen({ name: 'editProfile' });
+            store.deletePlayer(id);
+            if (players.length <= 1) setScreen({ name: 'editPlayer' });
           }}
-          onBack={() => setScreen({ name: 'profiles' })}
+          onBack={() => setScreen(player ? { name: 'menu' } : { name: 'players' })}
         />
       );
 
-    case 'editProfile': {
-      const editing = profiles.find((p) => p.id === current.profileId);
+    case 'editPlayer': {
+      const editing = players.find((p) => p.id === current.playerId);
       const back = () =>
         setScreen(
           current.from === 'settings' && editing
             ? { name: 'settings', playerId: editing.id }
-            : { name: 'profiles' },
+            : { name: 'players' },
         );
       return (
         <ProfileEditor
-          key={current.profileId ?? 'new'}
+          key={current.playerId ?? 'new'}
           profile={editing}
-          takenColors={profiles.map((p) => p.color)}
-          canCancel={profiles.length > 0}
+          takenColors={players.map((p) => p.color)}
+          canCancel={players.length > 0}
           onSave={({ name, color, age }) => {
             if (editing) {
-              updateProfile(editing.id, { name, color });
+              store.updatePlayer(editing.id, { name, color });
               back();
             } else {
-              createProfile(name, color, { age: age ?? null });
-              toMap();
+              store.createPlayer({ name, color, age: age ?? null });
+              toMenu();
             }
           }}
           onCancel={back}
@@ -186,111 +147,115 @@ function Game({ start }: { start?: Screen }) {
       );
     }
 
-    case 'map':
+    case 'menu':
       return (
-        <TrailMap
-          profile={profile!}
-          initialWorld={current.worldId}
-          saveFailed={saveFailed}
+        <MainMenu
+          player={player!}
+          games={GAMES}
+          gameSave={(gameId) => gameSave(gameId, player!.id)}
           muted={muted}
-          onToggleSound={() => setAudio({ muted: !muted })}
-          onPlay={play}
-          onWorlds={() => setScreen({ name: 'worlds' })}
-          onShop={(worldId) => setScreen({ name: 'shop', worldId })}
-          onStickers={(worldId) => setScreen({ name: 'stickers', worldId })}
-          onSwitchPlayer={() => setScreen({ name: 'profiles' })}
+          saveFailed={saveFailed}
+          onPlay={(id) => setScreen({ name: 'game', id })}
+          onShop={() => setScreen({ name: 'shop' })}
+          onSwitchPlayer={() => setScreen({ name: 'players' })}
+          onSettings={() => setScreen({ name: 'settings', playerId: player!.id })}
+          onToggleSound={() => store.setAudio({ muted: !muted })}
         />
       );
 
     case 'shop':
       return (
         <ShopScreen
-          profile={profile!}
-          worldId={current.worldId}
-          onBuy={buyItem}
-          onToggle={toggleItem}
-          onBack={() => setScreen({ name: 'map', worldId: current.worldId })}
+          profile={player!}
+          onBuy={store.buyItem}
+          onToggle={store.toggleItem}
+          onBack={toMenu}
         />
       );
 
-    case 'stickers':
+    case 'game': {
+      const game = getGame(current.id);
+      if (!game) return null;
       return (
-        <StickerBook
-          profile={profile!}
-          initialWorld={current.worldId}
-          onBack={() => setScreen({ name: 'map', worldId: current.worldId })}
-        />
-      );
-
-    case 'worlds':
-      return (
-        <WorldsMap
-          profile={profile!}
-          from={current.from}
-          onOpenWorld={(worldId) => setScreen({ name: 'map', worldId })}
-          onSwitchPlayer={() => setScreen({ name: 'profiles' })}
-        />
-      );
-
-    case 'page': {
-      const level = getLevel(current.levelId);
-      if (!level) return null;
-      return (
-        <PageScreen
-          key={current.attempt}
-          level={level}
-          avatar={avatarForProfile(profile!)}
-          autoSubmit={profile!.autoSubmit}
-          blocks={profile!.blocks}
-          blocksDelay={profile!.blocksDelay}
-          pageSeconds={profile!.pageSeconds}
-          plan={current.plan}
-          onFinish={finish}
-          onQuit={toMap}
-        />
-      );
-    }
-
-    case 'results': {
-      const level = getLevel(current.levelId);
-      if (!level) return null;
-      const hasScene = getCutScene(level.id) !== undefined;
-      return (
-        <ResultsScreen
-          level={level}
-          avatar={avatarForProfile(profile!)}
-          evaluation={current.evaluation}
-          reward={current.reward}
-          newSticker={current.newSticker}
-          onContinue={() => (hasScene ? setScreen({ name: 'scene', levelId: level.id }) : toMap())}
-          onRetry={() => play(level.id)}
-          onMap={toMap}
-        />
-      );
-    }
-
-    case 'scene': {
-      const level = getLevel(current.levelId);
-      const scene = getCutScene(current.levelId);
-      if (!level || !scene) return null;
-      const next = getLevel(level.id + 1);
-      const nextOpen =
-        next !== undefined && isUnlocked(profile!.progress, next.id, profile!.unlockAll);
-      // After a world's last level, the overview shows the hero walking on to the next world.
-      const newWorld = next !== undefined && next.world !== level.world;
-      return (
-        <CutSceneScreen
-          level={level}
-          scene={scene}
-          avatar={avatarForProfile(profile!)}
-          hasNext={nextOpen}
-          nextLabel={newWorld ? 'Next world ▶' : 'Next level ▶'}
-          onNext={() =>
-            newWorld ? setScreen({ name: 'worlds', from: level.world }) : next && play(next.id)
-          }
-          onMap={() => setScreen({ name: 'map', worldId: level.world })}
+        <GameHost
+          key={`${game.id}/${player!.id}`}
+          game={game}
+          player={player!}
+          devStart={current.devStart}
+          onExit={toMenu}
         />
       );
     }
   }
+}
+
+/** Each game's component, loaded once (its own JS chunk). */
+const loaded = new Map<string, LazyExoticComponent<ComponentType<GameProps<unknown>>>>();
+
+function gameComponent(game: AnyGame) {
+  let c = loaded.get(game.id);
+  if (!c) {
+    c = lazy(game.load);
+    loaded.set(game.id, c);
+  }
+  return c;
+}
+
+/** Runs a game: hands it the player, its save and the shell's services (the contract). */
+function GameHost({
+  game,
+  player,
+  devStart,
+  onExit,
+}: {
+  game: AnyGame;
+  player: Player;
+  devStart?: unknown;
+  onExit: () => void;
+}) {
+  const save = useSuite((s) => s.data.games[game.id]?.players[player.id]);
+  const saveFailed = useSuite((s) => s.saveFailed);
+  const muted = useSuite((s) => s.data.audio.muted);
+  const view = useMemo(() => playerView(player), [player]);
+
+  const update = useCallback(
+    (next: unknown) => {
+      const { data, updateGameSave } = useSuite.getState();
+      const prev = data.games[game.id]?.players[player.id];
+      updateGameSave(
+        game.id,
+        player.id,
+        typeof next === 'function' ? (next as (p: unknown) => unknown)(prev) : next,
+      );
+    },
+    [game.id, player.id],
+  );
+  const earn = useCallback(
+    (coins: number) => useSuite.getState().earn(game.id, player.id, coins),
+    [game.id, player.id],
+  );
+  const logFacts = useCallback(
+    (answers: readonly FactAnswer[]) => useSuite.getState().logFacts(player.id, answers),
+    [player.id],
+  );
+  const setMuted = useCallback((m: boolean) => useSuite.getState().setAudio({ muted: m }), []);
+
+  if (save === undefined) return null;
+  const Game = gameComponent(game) as ComponentType<GameProps<unknown> & { devStart?: unknown }>;
+  return (
+    <Suspense fallback={<div className="splash">Loading…</div>}>
+      <Game
+        player={view}
+        save={save}
+        update={update}
+        earn={earn}
+        logFacts={logFacts}
+        saveFailed={saveFailed}
+        muted={muted}
+        setMuted={setMuted}
+        exit={onExit}
+        devStart={devStart}
+      />
+    </Suspense>
+  );
 }
