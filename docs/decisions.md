@@ -91,4 +91,7 @@ settings). The design is in `docs/PLAN.md`; the current snapshot is in `STATUS.m
     the Android back gesture, from any screen of any game. Dan asked for a menu option rather
     than an on-screen button; a shell-level card keeps game code untouched. A running game holds
     one history entry, so the back gesture no longer closes the installed app mid-game.
-  - The card does not pause a game's timer (a timed page keeps running under it).
+  - Then a visible way too (iPad has no back gesture; kids won't find Esc): a ☰ `<MenuButton>` on
+    the main play screens (Crunchy board, Wagons stops, Magpie cities; Long Way Home's pause card
+    has "Main menu"). `src/ui/leaveMenu.ts` links games to the card by window events, so no
+    props are threaded; while it is up the page, critters, hunt and wagon clocks pause.

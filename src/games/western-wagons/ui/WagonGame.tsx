@@ -1,3 +1,4 @@
+import { shellPaused } from '../../../ui/leaveMenu';
 import { useCallback, useEffect, useRef, useState, type ReactElement } from 'react';
 import { playSfx, playSting } from '../../../audio/engine';
 import { useMusic } from '../../../audio/hooks';
@@ -116,7 +117,7 @@ export default function WagonGame(props: GameProps<WagonSave> & { devStart?: Wag
     if (!rolling) return;
     const id = window.setInterval(() => {
       const cur = tripRef.current;
-      if (!cur || document.hidden) return;
+      if (!cur || document.hidden || shellPaused()) return;
       const next = travelDay(cur);
       const stopped = next.pending !== null;
       setTrip(next, stopped || next.day % 5 === 0);

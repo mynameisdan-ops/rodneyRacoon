@@ -10,3 +10,6 @@ and starts, which are taken away or lit, group frames), tested in `blockLayout.t
 fixed-size box with CSS keyframes (transform and opacity only), fading in after the player's
 "Blocks after" wait (all CSS delays, no timer). Check it on
 `#demo/page/<level>/blocks`.
+
+`MenuButton` (☰) and `leaveMenu.ts` link a game to the shell's "Back to the main menu?" card
+(`src/suite/LeaveGame.tsx`) through window events; a game's clock checks `shellPaused()`.

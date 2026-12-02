@@ -1,3 +1,4 @@
+import { MenuButton } from '../../../ui/MenuButton';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { avatarForProfile } from '../../../art/hero/avatar';
 import { Hero } from '../../../art/hero/Hero';
@@ -393,6 +394,7 @@ export function CaseRunner({ player, start, voice, onEnd, onLeave, onRetry }: Pr
         >
           ⌂
         </button>
+        <MenuButton className="mm-btn mm-btn--small" />
         <div className="mm-chip mm-chip--city">
           {place.flag && <Flag code={place.flag} width={54} />}
           <span>{place.city}</span>

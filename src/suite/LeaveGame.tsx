@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { onAskToLeave, setShellPaused } from '../ui/leaveMenu';
 import { LeaveGameCard } from './LeaveGameCard';
 
 /** Marks the history entry pushed while a game runs, so the back gesture lands on it. */
@@ -10,9 +11,9 @@ const isGameEntry = (state: unknown) =>
   (state as { suite?: unknown }).suite === GAME_ENTRY;
 
 /**
- * The shell's way back to the main menu from anywhere inside a game, without a button on the
- * game's screens: the Android back gesture, the browser's back button or Esc opens a "Back to
- * the main menu?" card. While a game runs there is one extra history entry, so the back gesture
+ * The shell's way back to the main menu from anywhere inside a game: a game's menu button
+ * (`<MenuButton>`, src/ui), the Android back gesture, the browser's back button or Esc opens a
+ * "Back to the main menu?" card, and games pause their clocks while it is up. While a game runs there is one extra history entry, so the back gesture
  * asks instead of closing the installed app.
  *
  * Returns the card (or null) and `leave`, which the host also hands the game as `exit`.
@@ -40,6 +41,13 @@ export function useLeaveGame(onExit: () => void) {
     if (isGameEntry(history.state)) history.back();
     onExit();
   }, [onExit]);
+
+  // A game's menu button asks too; while the card is up, games pause their clocks.
+  useEffect(() => onAskToLeave(() => setAsking(true)), []);
+  useEffect(() => {
+    setShellPaused(asking);
+  }, [asking]);
+  useEffect(() => () => setShellPaused(false), []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
