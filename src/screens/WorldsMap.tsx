@@ -3,18 +3,20 @@ import { playSfx } from '../audio/engine';
 import { useMusic } from '../audio/hooks';
 import { LEVELS, WORLDS, getLevel } from '../content/levels';
 import { currentLevel, isPassed, isUnlocked, totalStars } from '../game/progress';
-import type { Profile } from '../state/schema';
+import type { Profile } from '../games/long-way-home/save';
 import { avatarForProfile } from '../art/hero/avatar';
 import { Hero } from '../art/hero/Hero';
 import { INK } from '../art/style';
 import { WorldBackdrop } from '../art/worlds/WorldBackdrop';
+import { HomeIcon } from '../ui/icons';
 
 interface Props {
   profile: Profile;
   /** The world the hero just finished: he walks from there to the next one. */
   from?: number;
   onOpenWorld: (worldId: number) => void;
-  onSwitchPlayer: () => void;
+  /** Back to the main menu. */
+  onHome: () => void;
 }
 
 type Point = readonly [number, number];
@@ -43,7 +45,7 @@ function heroSpot(stop: number): Point {
   return stop > CARDS.length ? [x - 150, y - 20] : [x - THUMB_W / 2 - 70, y - 40];
 }
 
-export function WorldsMap({ profile, from, onOpenWorld, onSwitchPlayer }: Props) {
+export function WorldsMap({ profile, from, onOpenWorld, onHome }: Props) {
   const { progress, unlockAll } = profile;
   const home = isPassed(progress, LAST_ID);
   // The hero's stop: the world he is up to, or home (one past the last world) at the end.
@@ -102,10 +104,10 @@ export function WorldsMap({ profile, from, onOpenWorld, onSwitchPlayer }: Props)
       </svg>
 
       <div className="map__hud">
-        <button type="button" className="player-chip" onClick={onSwitchPlayer}>
+        <button type="button" className="player-chip" aria-label="Main menu" onClick={onHome}>
+          <HomeIcon size={40} />
           <span className="player-chip__dot" style={{ background: profile.color }} />
           {profile.name}
-          <span className="player-chip__switch">switch</span>
         </button>
         <div className="map__world">The Long Way Home</div>
         <div className="map__stars">★ {totalStars(progress)}</div>

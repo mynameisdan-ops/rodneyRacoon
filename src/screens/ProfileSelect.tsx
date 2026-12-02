@@ -1,13 +1,12 @@
 import { useMusic } from '../audio/hooks';
-import { totalStars } from '../game/progress';
-import type { Profile } from '../state/schema';
+import type { Player } from '../state/schema';
 import { avatarForProfile } from '../art/hero/avatar';
 import { Hero } from '../art/hero/Hero';
 import { WorldBackdrop } from '../art/worlds/WorldBackdrop';
-import { GearIcon } from '../ui/icons';
+import { Coin, GearIcon } from '../ui/icons';
 
 interface Props {
-  profiles: Profile[];
+  profiles: Player[];
   lastProfileId: string | null;
   onSelect: (id: string) => void;
   onEdit: (id: string) => void;
@@ -53,7 +52,9 @@ export function ProfileSelect({
             >
               <Hero avatar={avatarForProfile(p)} size={160} />
               <span className="profile-card__name">{p.name}</span>
-              <span className="profile-card__stars">★ {totalStars(p.progress)}</span>
+              <span className="profile-card__stars">
+                <Coin size={26} /> {p.coins}
+              </span>
             </button>
             <button
               type="button"

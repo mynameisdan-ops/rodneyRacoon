@@ -1,20 +1,30 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_AUDIO, emptySave, migrate, NewerSaveError, SAVE_VERSION } from './schema';
+import { DEFAULT_AUDIO, migrate, NewerSaveError, SAVE_VERSION, type SaveData } from './schema';
 import { CONFIG } from '../game/config';
+import type { LwhSave } from '../games/long-way-home/save';
+
+/** Each player with their A Long Way Home save: the shape a v9 profile had. */
+const profiles = (out: SaveData) =>
+  out.players.map((p) => ({
+    ...p,
+    ...(out.games['long-way-home']!.players[p.id] as LwhSave),
+  }));
 
 describe('migrate', () => {
   it('returns an empty save for nothing or junk', () => {
-    expect(migrate(undefined)).toEqual(emptySave());
-    expect(migrate('hello')).toEqual(emptySave());
-    expect(migrate([])).toEqual(emptySave());
-    expect(migrate({ version: 0 })).toEqual(emptySave());
+    const empty = migrate(undefined);
+    expect(empty).toMatchObject({ version: SAVE_VERSION, players: [], lastPlayerId: null });
+    expect(empty.games['long-way-home']).toEqual({ version: 1, players: {} });
+    expect(migrate('hello')).toEqual(empty);
+    expect(migrate([])).toEqual(empty);
+    expect(migrate({ version: 0 })).toEqual(empty);
   });
 
   it('refuses saves from a newer app version', () => {
     expect(() => migrate({ version: SAVE_VERSION + 1, profiles: [] })).toThrow(NewerSaveError);
   });
 
-  it('keeps valid data unchanged', () => {
+  it('splits a v9 save into players and their A Long Way Home saves, losing nothing', () => {
     const save = {
       version: 9,
       lastProfileId: 'a',
@@ -63,7 +73,17 @@ describe('migrate', () => {
         },
       ],
     };
-    expect(migrate(structuredClone(save))).toEqual(save);
+    const out = migrate(structuredClone(save));
+    expect(out.lastPlayerId).toBe('a');
+    expect(out.audio).toEqual(save.audio);
+    expect(profiles(out)).toEqual([{ ...save.profiles[0], ratedAge: 9 }]);
+    // The shared math stats start from the old stats and missed facts.
+    expect(out.facts.a).toEqual({
+      families: { add: { answered: 10, right: 9, firstTry: 7, ms: 31000 } },
+      missed: { '7 + 8 = 15': { family: 'add', misses: 2, lastSeen: 50 } },
+    });
+    // Loading the new save again changes nothing.
+    expect(migrate(structuredClone(out))).toEqual(out);
   });
 
   it('migrates a v1 save: players wait for Enter', () => {
@@ -73,8 +93,8 @@ describe('migrate', () => {
       profiles: [{ id: 'a', name: 'Sam', color: '#123456', createdAt: 5, progress: {} }],
     });
     expect(out.version).toBe(SAVE_VERSION);
-    expect(out.lastProfileId).toBe('a');
-    expect(out.profiles[0]).toMatchObject({
+    expect(out.lastPlayerId).toBe('a');
+    expect(profiles(out)[0]).toMatchObject({
       autoSubmit: false,
       unlockAll: false,
       age: null,
@@ -89,7 +109,7 @@ describe('migrate', () => {
       lastProfileId: null,
       profiles: [{ id: 'a', name: 'Sam', autoSubmit: true, progress: {} }],
     });
-    expect(out.profiles[0]).toMatchObject({ autoSubmit: true, age: null, ratings: {} });
+    expect(profiles(out)[0]).toMatchObject({ autoSubmit: true, age: null, ratings: {} });
   });
 
   it('migrates a v3 save: levels still unlock in order', () => {
@@ -99,7 +119,7 @@ describe('migrate', () => {
       profiles: [{ id: 'a', name: 'Sam', autoSubmit: true, age: 6, progress: {} }],
     });
     expect(out.version).toBe(SAVE_VERSION);
-    expect(out.profiles[0]).toMatchObject({ autoSubmit: true, age: 6, unlockAll: false });
+    expect(profiles(out)[0]).toMatchObject({ autoSubmit: true, age: 6, unlockAll: false });
   });
 
   it('migrates a v4 save: no coins, nothing bought or worn', () => {
@@ -108,7 +128,7 @@ describe('migrate', () => {
       lastProfileId: null,
       profiles: [{ id: 'a', name: 'Sam', unlockAll: true, progress: {} }],
     });
-    expect(out.profiles[0]).toMatchObject({ unlockAll: true, coins: 0, owned: [], gear: {} });
+    expect(profiles(out)[0]).toMatchObject({ unlockAll: true, coins: 0, owned: [], gear: {} });
   });
 
   it('migrates a v5 save: the sound starts at the default volumes', () => {
@@ -118,7 +138,7 @@ describe('migrate', () => {
 
   it('migrates a v6 save: the standard timer, adapting, no ceiling, no stats yet', () => {
     const out = migrate({ version: 6, profiles: [{ id: 'a', name: 'Sam', progress: {} }] });
-    expect(out.profiles[0]).toMatchObject({
+    expect(profiles(out)[0]).toMatchObject({
       pageSeconds: 60,
       adapts: true,
       hardest: 1,
@@ -128,12 +148,12 @@ describe('migrate', () => {
 
   it('migrates a v7 save: × and ÷ stay in their levels, no blocks', () => {
     const out = migrate({ version: 7, profiles: [{ id: 'a', name: 'Sam', progress: {} }] });
-    expect(out.profiles[0]).toMatchObject({ mixMulDiv: false, blocks: false });
+    expect(profiles(out)[0]).toMatchObject({ mixMulDiv: false, blocks: false });
   });
 
   it('migrates a v8 save: blocks wait the default time', () => {
     const out = migrate({ version: 8, profiles: [{ id: 'a', name: 'Sam', blocks: true }] });
-    expect(out.profiles[0]).toMatchObject({
+    expect(profiles(out)[0]).toMatchObject({
       blocks: true,
       blocksDelay: CONFIG.blocks.delaySeconds,
     });
@@ -164,7 +184,7 @@ describe('migrate', () => {
         { id: 'b', name: 'Kim', stats: 'junk' },
       ],
     });
-    const [a, b] = out.profiles;
+    const [a, b] = profiles(out);
     expect(a).toMatchObject({
       pageSeconds: 60,
       adapts: true,
@@ -200,7 +220,7 @@ describe('migrate', () => {
         { id: 'b', name: 'Kim', coins: -5, owned: 'bandana', gear: 'x' },
       ],
     });
-    const [a, b] = out.profiles;
+    const [a, b] = profiles(out);
     expect(a).toMatchObject({ coins: 12, owned: ['bandana', 'puppy'], gear: { pet: 'puppy' } });
     expect(b).toMatchObject({ coins: 0, owned: [], gear: {} });
   });
@@ -252,7 +272,7 @@ describe('migrate', () => {
         },
       ],
     });
-    const [p] = out.profiles;
+    const [p] = profiles(out);
     expect(p!.age).toBeNull();
     expect(p!.ratings).toEqual({ doubles: 1, 'add-within-10': 0.25 });
     expect(p!.weakFacts.map((w) => w.problem.key)).toEqual(['2+3', '7×8', '56÷8']);
@@ -276,11 +296,67 @@ describe('migrate', () => {
         },
       ],
     });
-    expect(out.lastProfileId).toBeNull();
-    expect(out.profiles).toHaveLength(1);
-    const [p] = out.profiles;
+    expect(out.lastPlayerId).toBeNull();
+    expect(profiles(out)).toHaveLength(1);
+    const [p] = profiles(out);
     expect(p!.name).toBe('A very long ');
     expect(p!.color).toBe('#e63946');
     expect(p!.progress).toEqual({ 1: { bestStars: 0, plays: 0, passes: 0, lastPlayedAt: 0 } });
+  });
+
+  describe('v10, the suite', () => {
+    const v10 = () =>
+      migrate({
+        version: 9,
+        lastProfileId: 'a',
+        profiles: [{ id: 'a', name: 'Sam', age: 9, coins: 5, progress: {} }],
+      });
+
+    it('gives a game a save for a player who has none', () => {
+      const raw = structuredClone(v10()) as unknown as Record<string, unknown>;
+      raw.games = {};
+      const out = migrate(raw);
+      expect(out.games['long-way-home']!.players.a).toMatchObject({ ratedAge: 9, progress: {} });
+    });
+
+    it('keeps a game this app does not know, minus players who are gone', () => {
+      const raw = structuredClone(v10()) as unknown as Record<string, unknown>;
+      raw.games = {
+        ...(raw.games as object),
+        'future-game': { version: 3, players: { a: { score: 7 }, gone: { score: 1 } } },
+      };
+      expect(migrate(raw).games['future-game']).toEqual({
+        version: 3,
+        players: { a: { score: 7 } },
+      });
+    });
+
+    it("refuses a game's save from a newer version", () => {
+      const raw = structuredClone(v10()) as unknown as {
+        games: Record<string, { version: number }>;
+      };
+      raw.games['long-way-home']!.version = 99;
+      expect(() => migrate(raw)).toThrow(NewerSaveError);
+    });
+
+    it('cleans up damaged players, facts and game slots', () => {
+      const out = migrate({
+        version: 10,
+        lastPlayerId: 'x',
+        players: [{ id: 'a', name: 'Sam', coins: 'lots' }, { id: 'a', name: 'Dup' }, 'junk'],
+        facts: {
+          a: { families: { add: { answered: 2, right: 5 } }, missed: { '1 + 1 = 2': 'x' } },
+        },
+        games: { 'long-way-home': 'broken' },
+      });
+      expect(out.players).toHaveLength(1);
+      expect(out.players[0]).toMatchObject({ name: 'Sam', coins: 0 });
+      expect(out.lastPlayerId).toBeNull();
+      expect(out.facts.a).toEqual({
+        families: { add: { answered: 2, right: 2, firstTry: 0, ms: 0 } },
+        missed: {},
+      });
+      expect(out.games['long-way-home']!.players.a).toMatchObject({ progress: {} });
+    });
   });
 });

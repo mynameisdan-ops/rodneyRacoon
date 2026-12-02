@@ -3,16 +3,13 @@ import { avatarForProfile } from '../art/hero/avatar';
 import { Hero } from '../art/hero/Hero';
 import { ItemIcon } from '../art/hero/ItemIcon';
 import { useMusic } from '../audio/hooks';
-import { worldSong } from '../content/music';
 import { GEAR_SLOTS, SHOP_ITEMS, type GearSlot, type ShopItem } from '../content/shop';
 import { canBuy } from '../game/shop';
-import type { Profile } from '../state/schema';
+import type { Player } from '../state/schema';
 import { Coin } from '../ui/icons';
 
 interface Props {
-  profile: Profile;
-  /** The map's world (its theme plays here too). */
-  worldId: number;
+  profile: Player;
   onBuy: (itemId: string) => void;
   onToggle: (itemId: string) => void;
   onBack: () => void;
@@ -29,8 +26,8 @@ const SLOT_NAMES: Record<GearSlot, string> = {
  * The avatar shop. Tapping an item tries it on the big hero; the button under him buys it
  * (or puts it on / takes it off once it's owned).
  */
-export function ShopScreen({ profile, worldId, onBuy, onToggle, onBack }: Props) {
-  useMusic(worldSong(worldId));
+export function ShopScreen({ profile, onBuy, onToggle, onBack }: Props) {
+  useMusic('title');
   const [slot, setSlot] = useState<GearSlot>('hat');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const selected = SHOP_ITEMS.find((i) => i.id === selectedId);
@@ -43,7 +40,7 @@ export function ShopScreen({ profile, worldId, onBuy, onToggle, onBack }: Props)
   return (
     <div className="shop">
       <div className="shop__hud">
-        <button type="button" className="icon-button" aria-label="Back to the map" onClick={onBack}>
+        <button type="button" className="icon-button" aria-label="Back" onClick={onBack}>
           ◀
         </button>
         <h1 className="shop__title">Shop</h1>
@@ -119,7 +116,7 @@ function ItemCard({
   onSelect,
 }: {
   item: ShopItem;
-  profile: Profile;
+  profile: Player;
   selected: boolean;
   onSelect: () => void;
 }) {
@@ -154,7 +151,7 @@ function ShopAction({
   onToggle,
 }: {
   item: ShopItem;
-  profile: Profile;
+  profile: Player;
   onBuy: () => void;
   onToggle: () => void;
 }) {

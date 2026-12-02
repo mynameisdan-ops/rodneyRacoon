@@ -1,7 +1,7 @@
 # Project Plan: "The Long Way Home" (working title)
 
-Last updated Oct 3, 2026 (M9, audio, and M10's settings and PWA polish merged; the deploy waits
-on turning GitHub Pages on, the tablet test on the user; M8 waits for the photos). The forward plan: design, milestones with their status, and open
+Last updated Dec 2, 2026 (M11: the game became the first of a suite, behind a main menu;
+the suite's shell is `src/suite/CLAUDE.md`). The forward plan: design, milestones with their status, and open
 questions. Update it when a design decision changes or a milestone moves. Current state:
 `STATUS.md`. History: `docs/decisions.md` (older entries in `docs/archive/`). Where code lives
 and how to extend it: `CLAUDE.md` and the area guides it lists.
@@ -195,6 +195,7 @@ branch, ⬜ not started.
 | M8 | Avatars drawn from the parent's photos, a Look picker, a new save version | Kids play as themselves | ⬜ (waits for the photos; M9 and M10 went first, Oct 3) |
 | M9 | Audio: synthesized SFX and music loops, the map's speaker button, save v6 | Sound on | ✅ |
 | M10 | Settings and stats (with the unlock switch), PWA polish (PNG icons 192/512, Pages `base` path), final deploy, tablet testing (including M7b's: scene frame rate and the first-frame hitch) | Installed on PC and tablet | 🟡 Settings, stats and PWA polish merged (Oct 3); deployed to GitHub Pages (public repo, Nov 6); the tablet test is the user's |
+| M11 | The suite: main menu, game contract, shared players, wallet, shop and math stats, save v10 | The Long Way Home opens from a menu tile | 🟡 on `claude/project-thread-fd3ej7` (Dec 2) |
 
 **Open gaps:** none for the deploy (live on Pages since Nov 6; every push to `main` deploys). The repainted scenes
 and the new audio haven't been checked on the tablet yet (M10); if the first frame of a scene
@@ -202,6 +203,6 @@ hitches there, warm its backdrop images during the results screen.
 
 ## 10. Open items
 
-- The game title (placeholder: "The Long Way Home") and the hero's story opening (for example, a
+- The suite is "Mr. Rodgers' Neighborhood" (decided Dec 2, 2026); the game keeps "The Long Way Home". Still open: the hero's story opening (for example, a
   balloon ride carries him far from home).
 - After level 40: fractions, money, time, bigger numbers, an "endless" mode.
