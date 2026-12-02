@@ -30,6 +30,11 @@ are playable with rewards, audio and parent settings.
   game, all three age bands, critters, Calm mode, parent tabs (`src/games/crunchy-numbers/CLAUDE.md`).
   Needs a play-test with the kids: critter speed, how often the why card appears, rule mix.
 
+- **Western Wagons (on `claude/project-thread-mqywm6`):** the third game, a 1849 wagon trip
+  from Missouri to Oregon with sourced fact cards, river crossings, hunting and store math
+  (`src/games/western-wagons/CLAUDE.md`). Needs a play-test with the kids: trip length, how
+  often events come, store math difficulty.
+
 - **On `main`:** M0–M7b, M9 and most of M10. All 40 levels with cut scenes; adaptive difficulty;
   a danger chasing the hero on each page; the world overview; coins, the 21-item shop and the
   40-sticker book; the Saturday-morning cartoon look (M7b) in all five worlds and the UI.

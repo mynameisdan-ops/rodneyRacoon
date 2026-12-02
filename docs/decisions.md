@@ -63,3 +63,13 @@ settings). The design is in `docs/PLAN.md`; the current snapshot is in `STATUS.m
   - The interlude is a CSS parade, not the cut-scene engine: cheap, and enough for now.
   - Rodney's art lives in `src/art/rodney/` and also replaces the menu host's stand-in.
 
+
+- **2026-12-02: Western Wagons, the suite's third game** (`claude/project-thread-mqywm6`).
+  - A journey-west game in the trail genre with our own cast: the child's hero drives, Grandma
+    June, Uncle Abe and Tess walk, Rodney hides in the flour barrel. 17 real stops, 1849.
+  - The user's answers on the design doc: name "Western Wagons"; own hero; include hunting;
+    store math only; named Native nations; silent; Rodney in; difficulty easy/medium/hard.
+  - Every fact card cites NPS, BLM, state or emigrant sources (research done in the thread).
+    Native trades are drawn as goods, not people; a closing card covers the trail's impact.
+  - Added two river stops beyond the doc's 14 (Big Blue, Green River) so crossings recur.
+  - The hunt keeps the 100 lb carry limit and thins game per hunt, tied to the buffalo card.
