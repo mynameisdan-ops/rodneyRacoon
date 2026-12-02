@@ -5,7 +5,7 @@ import { LEVELS, WORLDS } from '../content/levels';
 import { worldSong } from '../content/music';
 import { getSticker, STICKERS } from '../content/stickers';
 import { isPassed } from '../game/progress';
-import type { Profile } from '../state/schema';
+import type { Profile } from '../games/long-way-home/save';
 import { Sticker } from '../ui/Sticker';
 
 interface Props {

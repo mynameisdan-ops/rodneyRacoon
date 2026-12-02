@@ -1,6 +1,6 @@
-# Status: The Long Way Home (rodneyRacoon)
+# Status: Mr. Rodgers' Neighborhood (rodneyRacoon)
 
-Last updated: Nov 13, 2026 (feedback: the blocks wait 5 s and draw − × ÷ more clearly).
+Last updated: Dec 2, 2026 (M11: the suite's main menu; The Long Way Home is its first game).
 History: `docs/decisions.md`.
 
 ## Goals
@@ -21,6 +21,12 @@ are playable with rewards, audio and parent settings.
 
 ## Current state
 
+- **M11, the suite (on `claude/project-thread-fd3ej7`, not merged):** the app is now a suite of
+  learning games behind a main menu (`src/suite/CLAUDE.md`: the game contract and how to add a
+  game). Shared: players, one wallet and the shop (moved to the menu), the hero, sound, and math
+  stats by family (Settings → a player → Math). Save v10 splits each player from their game
+  save; old saves migrate on first launch. Crunchy Numbers is being built as the second game.
+
 - **On `main`:** M0–M7b, M9 and most of M10. All 40 levels with cut scenes; adaptive difficulty;
   a danger chasing the hero on each page; the world overview; coins, the 21-item shop and the
   40-sticker book; the Saturday-morning cartoon look (M7b) in all five worlds and the UI.
@@ -39,8 +45,8 @@ are playable with rewards, audio and parent settings.
 - **Nov 13 feedback (save v9):** the blocks fade in after a per-player wait ("Blocks after",
   default 5 s, so the problem is tried first); − grays out the taken blocks in place, × is
   framed groups in one color arriving one at a time, ÷ lights up the answer's plate.
-- **M8 (avatars from the user's photos)** waits for the photos; it will be save v10.
-- **Checks:** 521 unit tests, lint and build pass; CI runs them on every push.
+- **M8 (avatars from the user's photos)** waits for the photos; it will be save v11 (`Player.avatar`).
+- **Checks:** 531 unit tests, lint and build pass; CI runs them on every push.
 - **Live:** https://mynameisdan-ops.github.io/rodneyRacoon/ (public repo, Pages Source: GitHub
   Actions, since Nov 6). Every push to `main` deploys. The game, manifest, service worker and
   icons load there with no console errors.
@@ -52,6 +58,8 @@ are playable with rewards, audio and parent settings.
 
 ## Next steps
 
+0. Review and merge M11, then plug in Crunchy Numbers and swap the menu's raccoon stand-in for
+   Rodney's art.
 1. Install on the PC and the tablet from the Pages URL and play: scene frame rate and the
    first-frame hitch, sound levels, Settings at tablet size. Notes go in `docs/feedback.md`.
 2. Try the new settings with the kids: is 30% × ÷ the right amount, does the 5 s wait stop

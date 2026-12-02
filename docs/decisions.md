@@ -37,3 +37,17 @@ settings). The design is in `docs/PLAN.md`; the current snapshot is in `STATUS.m
     arriving a group at a time (M2), replacing the both-ways view whose four alternating colors
     confused; ÷ deals one color onto framed plates, then the first plate lights up (D1).
   - Gray and lit are an `::after` layer fading in (opacity only). M8's avatar moves to save v10.
+
+- **2026-12-02: The suite: a main menu every game plugs into** (`claude/project-thread-fd3ej7`, save v10).
+  - The app becomes "Mr. Rodgers' Neighborhood", a suite of 1990s-style learning games; The Long
+    Way Home is its first game and Crunchy Numbers (a grid math game, another thread) its second.
+  - A small contract (`src/suite/contract.ts`): a game exports a `GameDefinition` and gets
+    `GameProps` (player, its own save, `update`, `earn`, `logFacts`, `exit`). Games load lazily.
+  - Shared (the user's answers in the plan doc): players, one wallet and shop, the hero, device
+    sound, and math stats by family (the parent's Math tab). Per game: stars, levels, difficulty,
+    settings. Every tile shows for every child. A raccoon host greets on the menu (a stand-in
+    until Rodney's art, which Crunchy Numbers owns).
+  - Save v10 splits each v9 profile into a `Player` and the game's save; same IndexedDB, same
+    manifest `id`, so installed apps update in place. The shop moved from the trail map to the menu.
+  - The game's files stayed where they were (no big move) to keep this change reviewable.
+

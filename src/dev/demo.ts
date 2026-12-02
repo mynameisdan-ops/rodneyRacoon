@@ -1,4 +1,6 @@
 import type { Screen } from '../App';
+import type { LwhScreen } from '../games/long-way-home/LongWayHome';
+import type { Profile } from '../games/long-way-home/save';
 import { getLevel } from '../content/levels';
 import { planPage, updateWeakFacts, type Answer, type WeakFact } from '../game/adaptive';
 import { CONFIG } from '../game/config';
@@ -8,8 +10,8 @@ import { pageCoins } from '../game/rewards';
 import { createRng } from '../game/rng';
 import { evaluatePage } from '../game/scoring';
 import { emptyStats, recordStats, type PlayerStats } from '../game/stats';
-import { useGame } from '../state/store';
-import { DEFAULT_AUDIO, SAVE_VERSION, type Profile, type SaveData } from '../state/schema';
+import { useSuite } from '../state/store';
+import { DEFAULT_AUDIO, migrate } from '../state/schema';
 
 /*
  * Dev-only shortcuts for checking screens (never in a production build). `#demo` opens the
@@ -17,8 +19,8 @@ import { DEFAULT_AUDIO, SAVE_VERSION, type Profile, type SaveData } from '../sta
  * browser is untouched); `#demo/<screen>/<n>` opens a screen directly. Reload after changing
  * the hash.
  *
- *   #demo  #demo/profiles  #demo/editor  #demo/new  #demo/map/3  #demo/worlds/2
- *   #demo/shop  #demo/stickers/2  #demo/page/12  #demo/results/9  #demo/retry/9  #demo/scene/16
+ *   #demo (main menu)  #demo/profiles  #demo/editor  #demo/new  #demo/map  #demo/map/3
+ *   #demo/worlds/2  #demo/shop  #demo/stickers/2  #demo/page/12  #demo/results/9  #demo/retry/9  #demo/scene/16
  *   #demo/settings  #demo/settings/sam (a player's page)
  *   #demo/page/12/blocks, #demo/page/3/mix, #demo/page/3/mix+blocks (Sam with those settings on)
  */
@@ -78,8 +80,12 @@ function history(levels: number[], age: number): { stats: PlayerStats; weakFacts
   return { stats, weakFacts };
 }
 
-const SAM: Profile = {
+/** A player as a v9 save stored them (the demo save goes through the real migration). */
+type DemoProfile = Profile & { createdAt: number; owned: string[] };
+
+const SAM: DemoProfile = {
   ...base,
+  ratedAge: 9,
   id: 'demo-sam',
   name: 'Sam',
   color: '#3a86ff',
@@ -91,8 +97,9 @@ const SAM: Profile = {
   gear: { hat: 'explorer-hat', cape: 'star-cape', pet: 'fox' },
 };
 
-const AVA: Profile = {
+const AVA: DemoProfile = {
   ...base,
+  ratedAge: 6,
   id: 'demo-ava',
   name: 'Ava',
   color: '#ff70a6',
@@ -104,7 +111,7 @@ const AVA: Profile = {
 };
 
 /** A finished page of `levelId` for Sam: a clean pass, or a page that needs a retry. */
-function results(levelId: number, pass: boolean): Screen {
+function results(levelId: number, pass: boolean): LwhScreen {
   const level = getLevel(levelId) ?? getLevel(1)!;
   const rng = createRng(levelId);
   const plan = planPage(level, SAM, rng);
@@ -122,41 +129,44 @@ function results(levelId: number, pass: boolean): Screen {
 
 /** The screen a `#demo/...` hash asks for. */
 function screenFor(hash: string, sam: Profile): Screen {
-  const [, name = 'map', arg] = hash.split('/');
+  const [, name = 'menu', arg] = hash.split('/');
+  const game = (devStart: LwhScreen): Screen => ({ name: 'game', id: 'long-way-home', devStart });
   const n = arg === undefined ? undefined : Number(arg);
   const levelId = n ?? 1;
   switch (name) {
     case 'profiles':
-      return { name: 'profiles' };
+      return { name: 'players' };
     case 'editor':
-      return { name: 'editProfile', profileId: SAM.id };
+      return { name: 'editPlayer', playerId: SAM.id };
     case 'new':
-      return { name: 'editProfile' };
-    case 'worlds':
-      return { name: 'worlds', from: n };
+      return { name: 'editPlayer' };
     case 'shop':
-      return { name: 'shop', worldId: n ?? 1 };
+      return { name: 'shop' };
+    case 'settings':
+      return { name: 'settings', playerId: arg ? `demo-${arg}` : undefined };
+    case 'map':
+      return game({ name: 'map', worldId: n });
+    case 'worlds':
+      return game({ name: 'worlds', from: n });
     case 'stickers':
-      return { name: 'stickers', worldId: n ?? 1 };
+      return game({ name: 'stickers', worldId: n ?? 1 });
     case 'page': {
       const level = getLevel(levelId) ?? getLevel(1)!;
-      return {
+      return game({
         name: 'page',
         levelId: level.id,
         attempt: 1,
         plan: planPage(level, sam, createRng(1)),
-      };
+      });
     }
     case 'results':
-      return results(levelId, true);
+      return game(results(levelId, true));
     case 'retry':
-      return results(levelId, false);
+      return game(results(levelId, false));
     case 'scene':
-      return { name: 'scene', levelId };
-    case 'settings':
-      return { name: 'settings', playerId: arg ? `demo-${arg}` : undefined };
+      return game({ name: 'scene', levelId });
     default:
-      return { name: 'map', worldId: n };
+      return { name: 'menu' };
   }
 }
 
@@ -165,12 +175,12 @@ export function startDemo(hash: string): Screen {
   // A fourth part turns settings on for Sam: `blocks`, `mix` or `mix+blocks`.
   const flags = hash.split('/')[3] ?? '';
   const sam = { ...SAM, blocks: flags.includes('blocks'), mixMulDiv: flags.includes('mix') };
-  const data: SaveData = {
-    version: SAVE_VERSION,
+  const data = migrate({
+    version: 9,
     profiles: [sam, AVA],
     lastProfileId: SAM.id,
     audio: DEFAULT_AUDIO,
-  };
-  useGame.setState({ status: 'ready', persist: false, data, activeProfileId: SAM.id });
+  });
+  useSuite.setState({ status: 'ready', persist: false, data, activePlayerId: SAM.id });
   return screenFor(hash, sam);
 }

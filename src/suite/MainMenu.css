@@ -1,0 +1,117 @@
+/* The main menu (src/suite/MainMenu.tsx), on the 1280×800 design canvas. */
+.menu {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+
+.menu__hud {
+  position: absolute;
+  top: 24px;
+  left: 28px;
+  right: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.menu__title {
+  margin: 0;
+  font-size: 54px;
+  text-align: center;
+}
+
+.menu__corner {
+  display: flex;
+  gap: 16px;
+}
+
+.menu__friends {
+  position: absolute;
+  left: 40px;
+  bottom: 40px;
+  width: 400px;
+  height: 330px;
+}
+
+.menu__host {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+}
+
+.menu__hero {
+  position: absolute;
+  left: 150px;
+  bottom: 10px;
+}
+
+.menu__tiles {
+  position: absolute;
+  top: 140px;
+  left: 470px;
+  right: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  align-content: flex-start;
+}
+
+.game-tile {
+  position: relative;
+  width: 300px;
+  padding: 16px 16px 14px;
+  border: 4px solid var(--ink);
+  border-radius: 30px;
+  background: var(--chip);
+  box-shadow: 0 6px 0 var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.game-tile:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+.game-tile__art {
+  display: block;
+  width: 260px;
+  height: 260px;
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.game-tile__art svg {
+  display: block;
+}
+
+.game-tile__title {
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.game-tile__stars {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px 4px 6px;
+  border: 3px solid var(--ink);
+  border-radius: 22px;
+  background: #fff8e8;
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.menu__shop {
+  position: absolute;
+  right: 28px;
+  bottom: 24px;
+}

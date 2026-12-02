@@ -12,7 +12,7 @@ each right answer moves the hero along the trail, and each passed page ends in a
   Older entries are in `docs/archive/` (grep it for the history of a decision).
 - `docs/feedback.md`: play-test notes waiting to be handled.
 - Area guides: `src/game/`, `src/content/`, `src/content/cutscenes/`, `src/art/`,
-  `src/art/obstacles/`, `src/audio/`, `src/screens/` and `src/state/` each have a `CLAUDE.md`
+  `src/art/obstacles/`, `src/audio/`, `src/screens/`, `src/state/` and `src/suite/` each have a `CLAUDE.md`
   with that area's rules and step-by-step recipes (add a skill, level, world, obstacle, shop item,
   sound, screen, save field). They load when you read files there; read one directly when planning work in an area.
 - Skip `package-lock.json` (use `npm ls <pkg>`), `dist/` and `node_modules/`.
@@ -52,7 +52,9 @@ strip by itself; `#moments-1-4` is the sticker contact sheet (details in `src/ar
 
 | Path | What |
 | --- | --- |
-| `src/App.tsx`, `src/main.tsx` | Screen router (a `Screen` union, no URL routing); entry and dev pages |
+| `src/App.tsx`, `src/main.tsx` | The suite's router (a `Screen` union, no URL routing) and `GameHost`; entry and dev pages |
+| `src/suite/` | The suite shell: the game contract and registry, main menu, shared math stats (add a game: its `CLAUDE.md`) |
+| `src/games/<id>/` | One folder per game: its definition, root component, save and parent tabs. A Long Way Home's screens, logic and art still live in the folders below |
 | `src/pwa.ts`, `vite.config.ts`, `public/` | Install prompt, the PWA manifest and service worker, icons |
 | `src/game/` | Pure logic: problems, adaptive difficulty, scoring, coins, shop, progress, stats, `config.ts` |
 | `src/content/` | Data: levels, skills, stickers, shop items, music, scene sounds; `cutscenes/` has a script file per world |
@@ -61,7 +63,7 @@ strip by itself; `#moments-1-4` is the sticker contact sheet (details in `src/ar
 | `src/art/obstacles/` | Obstacle art: a folder per world, one file per obstacle |
 | `src/audio/` | Synthesized sound effects and music: pure notation and scene cues, the Web Audio engine |
 | `src/screens/`, `src/ui/` | Screens and shared UI, each with its own CSS file (order: `src/styles.css`) |
-| `src/state/` | zustand store, save schema and migrations, IndexedDB |
+| `src/state/` | zustand store (`useSuite`), save schema (v10: players, facts, a slot per game) and migrations, IndexedDB |
 | `src/dev/`, `scripts/` | Dev-only helpers (`#demo`), the icon renderer |
 
 ## Rules that always apply

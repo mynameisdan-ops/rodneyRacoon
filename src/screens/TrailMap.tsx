@@ -3,12 +3,12 @@ import { useMusic } from '../audio/hooks';
 import { LEVELS, WORLDS, getLevel } from '../content/levels';
 import { worldSong } from '../content/music';
 import { currentLevel, isPassed, isUnlocked, totalStars } from '../game/progress';
-import type { Profile } from '../state/schema';
+import type { Profile } from '../games/long-way-home/save';
 import { avatarForProfile } from '../art/hero/avatar';
 import { Hero } from '../art/hero/Hero';
 import { getWorldArt } from '../art/worlds/registry';
 import { WorldBackdrop } from '../art/worlds/WorldBackdrop';
-import { BagIcon, BookIcon, Coin, SpeakerIcon } from '../ui/icons';
+import { BookIcon, Coin, HomeIcon, SpeakerIcon } from '../ui/icons';
 import { Stars } from '../ui/Stars';
 
 interface Props {
@@ -23,9 +23,9 @@ interface Props {
   /** Open the overview of all the worlds. */
   onWorlds: () => void;
   /** Open the shop or the sticker book (they come back to this world). */
-  onShop: (worldId: number) => void;
   onStickers: (worldId: number) => void;
-  onSwitchPlayer: () => void;
+  /** Back to the main menu. */
+  onHome: () => void;
 }
 
 type Point = readonly [number, number];
@@ -69,9 +69,8 @@ export function TrailMap({
   onToggleSound,
   onPlay,
   onWorlds,
-  onShop,
   onStickers,
-  onSwitchPlayer,
+  onHome,
 }: Props) {
   const here = currentLevel(profile.progress, ALL_IDS);
   const [worldId, setWorldId] = useState(() => initialWorld ?? getLevel(here)?.world ?? 1);
@@ -108,10 +107,10 @@ export function TrailMap({
       </WorldBackdrop>
 
       <div className="map__hud">
-        <button type="button" className="player-chip" onClick={onSwitchPlayer}>
+        <button type="button" className="player-chip" aria-label="Main menu" onClick={onHome}>
+          <HomeIcon size={40} />
           <span className="player-chip__dot" style={{ background: profile.color }} />
           {profile.name}
-          <span className="player-chip__switch">switch</span>
         </button>
         <div className="map__world">
           {prevWorld && (
@@ -202,16 +201,10 @@ export function TrailMap({
         >
           <BookIcon size={56} />
         </button>
-        <button
-          type="button"
-          className="dock-button"
-          aria-label={`Shop, ${profile.coins} coins`}
-          onClick={() => onShop(world.id)}
-        >
-          <BagIcon size={56} />
+        <div className="dock-button dock-button--coins" aria-label={`${profile.coins} coins`}>
           <Coin size={40} />
           {profile.coins}
-        </button>
+        </div>
       </div>
 
       {saveFailed && (

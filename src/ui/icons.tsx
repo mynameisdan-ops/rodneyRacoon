@@ -181,3 +181,23 @@ export function GearIcon({ size = 40 }: IconProps) {
     </svg>
   );
 }
+
+/** A little house: back to the main menu. */
+export function HomeIcon({ size = 40 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden>
+      <path d="M6 20 L20 7 L34 20" fill="none" {...stroke} strokeWidth={4} />
+      <path d="M10 18 V34 H30 V18 L20 9 Z" fill="#ffc53d" {...stroke} />
+      <rect
+        x={17}
+        y={24}
+        width={7}
+        height={10}
+        rx={1.5}
+        fill="#e8743b"
+        {...stroke}
+        strokeWidth={2.5}
+      />
+    </svg>
+  );
+}

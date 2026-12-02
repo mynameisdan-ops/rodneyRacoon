@@ -2,17 +2,17 @@ import { useState } from 'react';
 import { useMusic } from '../audio/hooks';
 import { PROFILE_COLORS } from '../content/profiles';
 import { AGES, DEFAULT_AGE } from '../content/skills';
-import { MAX_NAME_LENGTH, type Profile } from '../state/schema';
-import { cleanName, type ProfileFields } from '../state/store';
+import { MAX_NAME_LENGTH, type Player } from '../state/schema';
+import { cleanName, type PlayerFields } from '../state/store';
 import { avatarForProfile } from '../art/hero/avatar';
 import { Hero } from '../art/hero/Hero';
 
 /** What the editor sets: name and color, and the age for a new player. */
-export type EditorFields = Pick<ProfileFields, 'name' | 'color'> & { age?: number | null };
+export type EditorFields = Pick<PlayerFields, 'name' | 'color'> & { age?: number | null };
 
 interface Props {
   /** Undefined when creating a new player. */
-  profile?: Profile;
+  profile?: Player;
   /** Colors already used by other players, so a new player gets a different default. */
   takenColors: string[];
   /** Hide Cancel when this is the very first player. */

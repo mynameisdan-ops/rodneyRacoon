@@ -213,3 +213,8 @@
   transform: translateY(4px);
   box-shadow: 0 1px 0 var(--ink);
 }
+
+/* The coins on the map are shown, not a button: the shop is on the main menu. */
+.dock-button--coins {
+  pointer-events: none;
+}
