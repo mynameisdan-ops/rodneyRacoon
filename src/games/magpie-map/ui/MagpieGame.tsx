@@ -11,12 +11,13 @@ import { Backdrop } from '../art/Backdrop';
 import { SuspectArt } from '../art/Cast';
 import { WorldMap, project } from '../art/WorldMap';
 import { getSuspect, MAGPIE_ID } from '../content/gang';
-import { MM } from '../logic/config';
+import { DIFFICULTY_LABEL, MM } from '../logic/config';
 import { planCase } from '../logic/plan';
 import { caseCoins, caseStars, startCase, type CaseState } from '../logic/play';
 import {
   afterCase,
   bandFor,
+  difficultyFor,
   nextCase,
   rankFor,
   regionDone,
@@ -180,6 +181,7 @@ function Bureau({
       </div>
       <div className="mm-hq__info">
         <div className="mm-chip">{rankFor(save.catches)}</div>
+        <div className="mm-chip">{DIFFICULTY_LABEL[difficultyFor(save, player.age)]}</div>
         <div className="mm-chip">
           ★ {stars} / {maxStars}
         </div>

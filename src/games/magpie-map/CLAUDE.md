@@ -12,14 +12,14 @@ An original game in the chase-a-thief-around-the-world genre: our own cast, name
 | `content/places.ts` | The 60 places: region, continent, lat/lon, age band, flag, landmark, a postcard fact, clues, and the sources for each |
 | `content/flags.ts`, `content/gang.ts` | Words for each flag; the gang, their looks (traits), witnesses, treasures, shrugs |
 | `content/worldPaths.ts` | Generated continent outlines (Natural Earth 110m via `scripts/world-map.cjs`) |
-| `logic/config.ts` | `MM`: every tunable number (trail lengths, choices, hours, days, coins, ranks, misses) |
+| `logic/config.ts` | `MM`: every tunable number (trail lengths, choices, hours, days, coins, ranks, misses); Easy / Medium / Hard and the band each plays |
 | `logic/plan.ts` | `planCase`: trail, decoys with no shared clue tag, witness lines, the thief |
 | `logic/play.ts` | The case reducer: `ask`, `fly`, `accuse`, hours, stars, coins |
-| `logic/progress.ts` | The save (`MagpieSave`, v1), `migrateSave`, `afterCase`, bands, ranks |
+| `logic/progress.ts` | The save (`MagpieSave`, v1), `migrateSave`, `afterCase`, difficulty by age, ranks |
 | `ui/MagpieGame.tsx`, `ui/CaseRunner.tsx` | The Bureau (region picker); a case: briefing, city, witness, map, flight, lineup, catch, postcard |
 | `ui/parts.tsx`, `ui/voice.ts` | Clue pictures, the suns, notebook, passport; on-device speech for the witnesses |
 | `art/` | World map, flags, the cast, clue pictures and landmarks, painted backdrops |
-| `parent.tsx`, `Tile.tsx` | The parent's Settings (band, voice, days) and Progress tabs; the menu tile |
+| `parent.tsx`, `Tile.tsx` | The parent's Settings (difficulty, voice, days) and Progress tabs; the menu tile |
 
 ## Rules for this game
 
@@ -32,6 +32,9 @@ An original game in the chase-a-thief-around-the-world genre: our own cast, name
 - **Pictures carry the clue:** every clue has a picture (flag, landmark, animal, continent map,
   or the kind's icon), so a pre-reader can play with the voice on. Captions stay under 110 chars.
 - **Voice:** only `localService` voices (on the device), so nothing goes over the network.
+- **Difficulty:** the parent picks By age, Easy, Medium or Hard (as in Western Wagons). Inside,
+  each maps to a clue band (Easy → `young`, Medium → `middle`, Hard → `older`) that places, clues,
+  trail length and choices are tagged with. Old saves with an age `band` migrate to the matching one.
 - Case 5 of each region is Countess Magpie herself; the gang take cases 1–4 by turns.
 
 ## Add a place

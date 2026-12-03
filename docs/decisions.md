@@ -92,3 +92,10 @@ settings). The design is in `docs/PLAN.md`; the current snapshot is in `STATUS.m
     "Harder problems" alone barely changes world 1 (its skills top out), hence the look-ahead mix.
   - Each trail keeps its own progress (`trailProgress`) and pays first-pass coins again; stickers
     and the menu's stars count the first trip only. No save version bump: new fields default.
+
+## 2026-12-02: Magpie on the Map uses Easy / Medium / Hard
+
+- Dan's play-test feedback: the "Clues for ages" setting (6–7, 8–9, 10–12) becomes Difficulty
+  (By age, Easy, Medium, Hard), worded and shown like Western Wagons, with a chip on the Bureau.
+- The places and clues keep their internal bands; Easy/Medium/Hard map to young/middle/older, so
+  no content changed. A saved `band` migrates to the matching difficulty; the save stays v1.
