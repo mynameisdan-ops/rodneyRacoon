@@ -1,6 +1,6 @@
 # Status: Mr. Rodgers' Neighborhood (rodneyRacoon)
 
-Last updated: Dec 2, 2026 (M11: the suite's main menu; The Long Way Home is its first game).
+Last updated: Dec 2, 2026 (+ and − only, and the Harder and Faster trails).
 History: `docs/decisions.md`.
 
 ## Goals
@@ -57,6 +57,10 @@ are playable with rewards, audio and parent settings.
 - **Nov 13 feedback (save v9):** the blocks fade in after a per-player wait ("Blocks after",
   default 5 s, so the problem is tried first); − grays out the taken blocks in place, × is
   framed groups in one color arriving one at a time, ÷ lights up the answer's plate.
+- **Dec 2 feedback (on `claude/project-thread-6nbmtd`):** A Long Way Home's **Math: + and −
+  only** setting (worlds 4–5 play making 100 and 3-digit + and − instead of × ÷) and, after the
+  trip home, a **Harder** then a **Faster** trail picked on the world map
+  (`#demo/worlds/5/home`, `#demo/page/30/addsub`). Needs a play-test: is Harder hard enough early on?
 - **M8 (avatars from the user's photos)** waits for the photos; it will be save v11 (`Player.avatar`).
 - **Checks:** 531 unit tests, lint and build pass; CI runs them on every push.
 - **Live:** https://mynameisdan-ops.github.io/rodneyRacoon/ (public repo, Pages Source: GitHub

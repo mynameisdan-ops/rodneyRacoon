@@ -103,6 +103,8 @@ const size = (cells: readonly Cell[]) => ({
 const usesTens = (p: Problem) => Math.max(p.a, p.b, p.result) > 20;
 
 export function blockPicture(p: Problem): BlockPicture | null {
+  // Hundreds (the "+ and − only" worlds 4 and 5) would need too many rods to read.
+  if (Math.max(p.a, p.b, p.result) > 100) return null;
   switch (p.op) {
     case '+':
       if (p.unknown === 'b') return usesTens(p) ? null : missingAddend(p.a, p.result);

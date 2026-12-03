@@ -79,6 +79,16 @@ mental math). Typical ages per skill run from 5 to 10 (`src/content/skills.ts`).
 | 4. Misty Mountains | 25–32 | × 0/1/2/10 → × 5 → × 3/4 → × 6–9 → mixed tables | Up the peak in a storm, then down on a sled |
 | 5. Canyon to Home | 33–40 | ÷ by 1/2/5/10 → ÷ 3/4 → ÷ 6–9 → mixed × and ÷ → all four operations | Home: a twister clears, family, porch light, fireworks |
 
+**+ and − only** (Dec 2026 feedback, a per-player setting): the × and ÷ levels play bigger adding
+and taking away instead (each row's `addSub` in `levels.ts`), so a child can walk all 40 levels
+without them. World 4: making 100 (`35 + _ = 100`) → 3-digit + (hundreds, then no carrying, then
+one carry) → 3-digit − → review. World 5: the same skills further up their bands → all + and −.
+
+**Trails** (Dec 2026 feedback): reaching home opens a **Harder** trail, a replay of all 40 levels
+with each band raised 0.3, 2 more problems a page and 30% of a page from the level a world ahead;
+home on that opens **Faster** (the same, with 75% of the time). Each trail keeps its own level
+progress and first-pass coins; stickers come from the first trip. Numbers: `CONFIG.trails`.
+
 Every level's scene is described in its script (`src/content/cutscenes/`) and its obstacle's
 layout comments (`src/art/obstacles/<world>/layout.ts`).
 
@@ -198,6 +208,7 @@ branch, ⬜ not started.
 | M11 | The suite: main menu, game contract, shared players, wallet, shop and math stats, save v10 | The Long Way Home opens from a menu tile | 🟡 on `claude/project-thread-fd3ej7` (Dec 2) |
 | M12 | Crunchy Numbers: the grid math game (rules for ages 6–12, critters, why cards, parent tabs) | A child clears boards from the menu's second tile | 🟡 on `claude/project-thread-skxxv2` (Dec 2) |
 | M13 | Western Wagons: the 1849 trail game (store math, rivers, hunting, sourced history) | A child drives the wagon to Oregon from the menu's third tile | 🟡 on `claude/project-thread-mqywm6` (Dec 2) |
+| — | Dec 2 feedback: "+ and − only" and the Harder/Faster trails (A Long Way Home) | A child walks home without × and ÷, then replays harder | 🟡 on `claude/project-thread-6nbmtd` (Dec 2) |
 | M14 | Magpie on the Map: the world-geography detective game (60 places, 6 regions × 5 cases, 3 age bands, voices, parent tabs) | A child catches a thief from the menu's Magpie tile | 🟡 on `claude/project-thread-lypi34` (Dec 2) |
 
 **Open gaps:** none for the deploy (live on Pages since Nov 6; every push to `main` deploys). The repainted scenes
@@ -208,4 +219,4 @@ hitches there, warm its backdrop images during the results screen.
 
 - The suite is "Mr. Rodgers' Neighborhood" (decided Dec 2, 2026); the game keeps "The Long Way Home". Still open: the hero's story opening (for example, a
   balloon ride carries him far from home).
-- After level 40: fractions, money, time, bigger numbers, an "endless" mode.
+- After level 40: the Harder and Faster trails (Dec 2026); still open: fractions, money, time.

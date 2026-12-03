@@ -22,6 +22,11 @@ export interface LevelDef {
   /** Short cut-scene caption (kept short: gameplay must not depend on reading). */
   caption: string;
   boss?: boolean;
+  /**
+   * What the level plays instead when a parent picks "+ and − only" (levels with × or ÷):
+   * bigger adding and taking away, so the whole trail can be walked without them.
+   */
+  addSub?: Pick<LevelDef, 'skill' | 'problems' | 'band'>;
 }
 
 export const WORLDS: WorldDef[] = [
@@ -31,6 +36,16 @@ export const WORLDS: WorldDef[] = [
   { id: 4, name: 'Misty Mountains' },
   { id: 5, name: 'Canyon to Home' },
 ];
+
+/**
+ * The trails home, one per `CONFIG.trails.list` row: the first trip, then replays that open
+ * one by one (harder problems, then less time too). A short name and an icon for the picker.
+ */
+export const TRAILS = [
+  { name: 'First trip', icon: '🥾' },
+  { name: 'Harder', icon: '🔥' },
+  { name: 'Faster', icon: '⚡' },
+] as const;
 
 /** One row per level, in play order (a world's last level is its boss). */
 // prettier-ignore
@@ -66,24 +81,24 @@ export const LEVELS: LevelDef[] = [
   { id: 24, world: 3, skill: 'world3-review', problems: [9, 14], band: [0.3, 1], obstacle: 'Cross the river', caption: 'Raft away!', boss: true },
 
   // World 4: Misty Mountains.
-  { id: 25, world: 4, skill: 'mul-0-1-2-10', problems: [12, 17], band: [0, 1], obstacle: 'Rock slide', caption: 'Dive!' },
-  { id: 26, world: 4, skill: 'mul-5', problems: [12, 17], band: [0, 1], obstacle: 'Crumbling ledge', caption: 'Leap!' },
-  { id: 27, world: 4, skill: 'mul-3-4', problems: [10, 15], band: [0, 0.5], obstacle: 'Avalanche', caption: 'Grab the branch!' },
-  { id: 28, world: 4, skill: 'mul-3-4', problems: [12, 16], band: [0.4, 1], obstacle: 'Goat ride', caption: 'Ride the goat!' },
-  { id: 29, world: 4, skill: 'mul-6-9', problems: [10, 14], band: [0, 0.5], obstacle: 'Ice bridge', caption: 'Slide across!' },
-  { id: 30, world: 4, skill: 'mul-6-9', problems: [11, 15], band: [0.4, 1], obstacle: 'Icicle cave', caption: 'Dash!' },
-  { id: 31, world: 4, skill: 'mul-review', problems: [12, 16], band: [0, 0.6], obstacle: 'Ice wall', caption: 'Climb!' },
-  { id: 32, world: 4, skill: 'mul-review', problems: [13, 18], band: [0.4, 1], obstacle: 'Over the peak', caption: 'Sled down!', boss: true },
+  { id: 25, world: 4, skill: 'mul-0-1-2-10', problems: [12, 17], band: [0, 1], obstacle: 'Rock slide', caption: 'Dive!', addSub: { skill: 'add-to-100', problems: [10, 15], band: [0, 0.5] } },
+  { id: 26, world: 4, skill: 'mul-5', problems: [12, 17], band: [0, 1], obstacle: 'Crumbling ledge', caption: 'Leap!', addSub: { skill: 'add-to-100', problems: [12, 16], band: [0.4, 1] } },
+  { id: 27, world: 4, skill: 'mul-3-4', problems: [10, 15], band: [0, 0.5], obstacle: 'Avalanche', caption: 'Grab the branch!', addSub: { skill: 'add-3digit', problems: [8, 12], band: [0, 0.5] } },
+  { id: 28, world: 4, skill: 'mul-3-4', problems: [12, 16], band: [0.4, 1], obstacle: 'Goat ride', caption: 'Ride the goat!', addSub: { skill: 'add-3digit', problems: [9, 13], band: [0.4, 1] } },
+  { id: 29, world: 4, skill: 'mul-6-9', problems: [10, 14], band: [0, 0.5], obstacle: 'Ice bridge', caption: 'Slide across!', addSub: { skill: 'sub-3digit', problems: [8, 12], band: [0, 0.5] } },
+  { id: 30, world: 4, skill: 'mul-6-9', problems: [11, 15], band: [0.4, 1], obstacle: 'Icicle cave', caption: 'Dash!', addSub: { skill: 'sub-3digit', problems: [9, 13], band: [0.4, 1] } },
+  { id: 31, world: 4, skill: 'mul-review', problems: [12, 16], band: [0, 0.6], obstacle: 'Ice wall', caption: 'Climb!', addSub: { skill: 'big-add-sub-review', problems: [9, 13], band: [0, 0.6] } },
+  { id: 32, world: 4, skill: 'mul-review', problems: [13, 18], band: [0.4, 1], obstacle: 'Over the peak', caption: 'Sled down!', boss: true, addSub: { skill: 'big-add-sub-review', problems: [10, 14], band: [0.4, 1] } },
 
   // World 5: Canyon to Home.
-  { id: 33, world: 5, skill: 'div-1-2-5-10', problems: [11, 16], band: [0, 1], obstacle: 'Flash flood', caption: 'Up high!' },
-  { id: 34, world: 5, skill: 'div-3-4', problems: [10, 15], band: [0, 1], obstacle: 'Zip line', caption: 'Zip!' },
-  { id: 35, world: 5, skill: 'div-6-9', problems: [10, 14], band: [0, 0.5], obstacle: 'Dune surf', caption: 'Surf the dune!' },
-  { id: 36, world: 5, skill: 'div-6-9', problems: [10, 15], band: [0.4, 1], obstacle: 'Tumbleweeds', caption: 'Jump!' },
-  { id: 37, world: 5, skill: 'mul-div-review', problems: [11, 16], band: [0, 1], obstacle: 'Crumbling arch', caption: 'Run across!' },
-  { id: 38, world: 5, skill: 'all-four', problems: [10, 14], band: [0, 0.5], obstacle: 'Canyon train', caption: 'Hop the train!' },
-  { id: 39, world: 5, skill: 'all-four', problems: [11, 15], band: [0.3, 0.8], obstacle: 'The last hill', caption: 'Almost home!' },
-  { id: 40, world: 5, skill: 'all-four', problems: [12, 16], band: [0.4, 1], obstacle: 'Home', caption: 'Home!', boss: true },
+  { id: 33, world: 5, skill: 'div-1-2-5-10', problems: [11, 16], band: [0, 1], obstacle: 'Flash flood', caption: 'Up high!', addSub: { skill: 'world3-review', problems: [10, 14], band: [0.6, 1] } },
+  { id: 34, world: 5, skill: 'div-3-4', problems: [10, 15], band: [0, 1], obstacle: 'Zip line', caption: 'Zip!', addSub: { skill: 'add-to-100', problems: [12, 16], band: [0.6, 1] } },
+  { id: 35, world: 5, skill: 'div-6-9', problems: [10, 14], band: [0, 0.5], obstacle: 'Dune surf', caption: 'Surf the dune!', addSub: { skill: 'add-3digit', problems: [9, 13], band: [0.7, 1] } },
+  { id: 36, world: 5, skill: 'div-6-9', problems: [10, 15], band: [0.4, 1], obstacle: 'Tumbleweeds', caption: 'Jump!', addSub: { skill: 'sub-3digit', problems: [9, 13], band: [0.7, 1] } },
+  { id: 37, world: 5, skill: 'mul-div-review', problems: [11, 16], band: [0, 1], obstacle: 'Crumbling arch', caption: 'Run across!', addSub: { skill: 'big-add-sub-review', problems: [10, 14], band: [0.6, 1] } },
+  { id: 38, world: 5, skill: 'all-four', problems: [10, 14], band: [0, 0.5], obstacle: 'Canyon train', caption: 'Hop the train!', addSub: { skill: 'add-sub-all', problems: [10, 14], band: [0, 0.5] } },
+  { id: 39, world: 5, skill: 'all-four', problems: [11, 15], band: [0.3, 0.8], obstacle: 'The last hill', caption: 'Almost home!', addSub: { skill: 'add-sub-all', problems: [11, 15], band: [0.3, 0.8] } },
+  { id: 40, world: 5, skill: 'all-four', problems: [12, 16], band: [0.4, 1], obstacle: 'Home', caption: 'Home!', boss: true, addSub: { skill: 'add-sub-all', problems: [12, 16], band: [0.4, 1] } },
 ];
 
 export function getLevel(id: number): LevelDef | undefined {

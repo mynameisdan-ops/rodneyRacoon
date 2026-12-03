@@ -289,6 +289,63 @@ describe('World 4 and 5 generators', () => {
   });
 });
 
+describe('"+ and − only" generators', () => {
+  const tens = (n: number) => Math.floor(n / 10) % 10;
+
+  it.each(DIFFICULTIES)('add-to-100 (d=%s): a missing addend that makes 100', (d) => {
+    for (const p of sample('add-to-100', d)) {
+      expectWellFormed(p);
+      expect(p.unknown).toBe('b');
+      expect(p.result).toBe(100);
+      expect(p.a).toBeGreaterThanOrEqual(10);
+      expect(p.a).toBeLessThan(100);
+    }
+  });
+
+  it('add-to-100 uses whole tens more often when easy', () => {
+    const round = (d: number) => sample('add-to-100', d).filter((p) => ones(p.a) === 0).length;
+    expect(round(0)).toBeGreaterThan(round(1) * 3);
+  });
+
+  it.each(DIFFICULTIES)(
+    'add-3digit (d=%s): three-digit sums under 1000, at most one carry',
+    (d) => {
+      for (const p of sample('add-3digit', d)) {
+        expectWellFormed(p);
+        expect(p.a).toBeGreaterThanOrEqual(100);
+        expect(p.b).toBeGreaterThanOrEqual(100);
+        expect(p.result).toBeLessThan(1000);
+        const carries = [ones(p.a) + ones(p.b) >= 10, tens(p.a) + tens(p.b) >= 10].filter(Boolean);
+        expect(carries.length).toBeLessThanOrEqual(1);
+      }
+    },
+  );
+
+  it.each(DIFFICULTIES)('sub-3digit (d=%s): never below zero, at most one borrow', (d) => {
+    for (const p of sample('sub-3digit', d)) {
+      expectWellFormed(p, '−');
+      expect(p.a).toBeGreaterThanOrEqual(200);
+      expect(p.b).toBeGreaterThanOrEqual(10);
+      expect(p.result).toBeGreaterThanOrEqual(1);
+      const borrows = [ones(p.b) > ones(p.a), tens(p.b) > tens(p.a)].filter(Boolean);
+      expect(borrows.length).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it.each(['add-3digit', 'sub-3digit'] as const)(
+    '%s: whole hundreds when easiest, carrying or borrowing only when harder',
+    (skill) => {
+      const regroups = (p: Problem) =>
+        p.op === '+'
+          ? ones(p.a) + ones(p.b) >= 10 || tens(p.a) + tens(p.b) >= 10
+          : ones(p.b) > ones(p.a) || tens(p.b) > tens(p.a);
+      expect(sample(skill, 0).every((p) => ones(p.a) === 0 && ones(p.b) === 0)).toBe(true);
+      expect(sample(skill, 0).some(regroups)).toBe(false);
+      expect(sample(skill, 1).filter(regroups).length).toBeGreaterThan(SAMPLES * 0.6);
+    },
+  );
+});
+
 describe('mixes', () => {
   it.each(Object.keys(MIXES) as (keyof typeof MIXES)[])(
     '%s: every fact is well formed and covered by the mix',

@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { OBSTACLES } from '../art/obstacles/registry';
 import { WORLD_ART } from '../art/worlds/registry';
 import { getCutScene } from './cutscenes';
-import { LEVELS, WORLDS } from './levels';
+import { CONFIG } from '../game/config';
+import { LEVELS, TRAILS, WORLDS } from './levels';
 import { SHOP_ITEMS } from './shop';
 import { SKILL_AGE } from './skills';
 import { getSticker } from './stickers';
@@ -45,6 +46,10 @@ describe('content', () => {
       expect(level.caption.length).toBeLessThanOrEqual(24);
     },
   );
+
+  it('has a name and icon for every trail', () => {
+    expect(TRAILS).toHaveLength(CONFIG.trails.list.length);
+  });
 
   it('has shop items with unique ids and a price', () => {
     expect(new Set(SHOP_ITEMS.map((i) => i.id)).size).toBe(SHOP_ITEMS.length);

@@ -38,6 +38,12 @@ export const SKILL_AGE: Record<SkillId, number> = {
   'div-6-9': 10,
   'mul-div-review': 10,
   'all-four': 10,
+  // Worlds 4 and 5 with "+ and − only".
+  'add-to-100': 8,
+  'add-3digit': 9,
+  'sub-3digit': 9,
+  'big-add-sub-review': 9,
+  'add-sub-all': 9,
 };
 
 /** Ages a parent can pick in the player editor. The last one means "this age or older". */
@@ -68,4 +74,7 @@ export const SKILL_LABEL: Record<BaseSkillId, string> = {
   'div-1-2-5-10': 'Dividing by 1, 2, 5, 10',
   'div-3-4': 'Dividing by 3 and 4',
   'div-6-9': 'Dividing by 6 to 9',
+  'add-to-100': 'Making 100',
+  'add-3digit': '3-digit adding',
+  'sub-3digit': '3-digit taking away',
 };
