@@ -16,6 +16,7 @@ import { ShopScreen } from './screens/ShopScreen';
 import { playerView, type Player } from './state/schema';
 import { useActivePlayer, useSuite } from './state/store';
 import type { FactAnswer, GameProps } from './suite/contract';
+import { useLeaveGame } from './suite/LeaveGame';
 import { MainMenu } from './suite/MainMenu';
 import { GAMES, getGame, type AnyGame } from './suite/registry';
 import { Stage } from './ui/Stage';
@@ -239,6 +240,8 @@ function GameHost({
     [player.id],
   );
   const setMuted = useCallback((m: boolean) => useSuite.getState().setAudio({ muted: m }), []);
+  // Back gesture or Esc anywhere in the game: "Back to the main menu?"
+  const { card: leaveCard, leave } = useLeaveGame(onExit);
 
   if (save === undefined) return null;
   const Game = gameComponent(game) as ComponentType<GameProps<unknown> & { devStart?: unknown }>;
@@ -253,9 +256,10 @@ function GameHost({
         saveFailed={saveFailed}
         muted={muted}
         setMuted={setMuted}
-        exit={onExit}
+        exit={leave}
         devStart={devStart}
       />
+      {leaveCard}
     </Suspense>
   );
 }

@@ -70,6 +70,9 @@ are playable with rewards, audio and parent settings.
   the dev build at 5× CPU throttle and their first frame hitches 0.5–0.8 s; the audio is
   untested on a real tablet speaker. The main JS chunk is 760 kB (about 210 kB gzipped), fine
   for a precached PWA.
+- **Menu and leaving a game (on `claude/project-thread-1rtruf`):** the menu fits all four tiles
+  (scrolls past four); a ☰ menu button (or Esc, or the back gesture) in every game asks "Back to the
+  main menu?" and pauses the game's clock.
 - **Still open:** the final title and story opening; what comes after level 40.
 
 ## Next steps

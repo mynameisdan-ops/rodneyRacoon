@@ -1,3 +1,4 @@
+import { shellPaused } from '../../../ui/leaveMenu';
 import { useEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
 import { playSfx } from '../../../audio/engine';
 import { randomSeed } from '../../../game/rng';
@@ -42,7 +43,7 @@ export function Hunt({ trip, onDone }: { trip: Trip; onDone(t: Trip): void }) {
     const frame = (now: number) => {
       const dt = Math.min(100, now - last);
       last = now;
-      if (!document.hidden) setT((v) => v + dt);
+      if (!document.hidden && !shellPaused()) setT((v) => v + dt);
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);

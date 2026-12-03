@@ -1,3 +1,4 @@
+import { askToLeave, onShellPause } from '../ui/leaveMenu';
 import { useCallback, useEffect, useReducer, useRef, useState, type ReactNode } from 'react';
 import { playSfx } from '../audio/engine';
 import { useMusic } from '../audio/hooks';
@@ -111,6 +112,9 @@ function TimedPage(props: Props) {
     dispatch({ type: 'pausedFor', ms });
     setPausedSince(null);
   }, [pausedSince]);
+
+  // The shell's "Back to the main menu?" card pauses the page too.
+  useEffect(() => (done ? undefined : onShellPause((p) => p && pause())), [done, pause]);
 
   useEffect(() => {
     if (done) return;
@@ -246,9 +250,14 @@ function TimedPage(props: Props) {
       {paused ? (
         <div className="paused">
           <div className="paused__title">Paused</div>
-          <button type="button" className="big-button" onClick={resume}>
-            Continue ▶
-          </button>
+          <div className="paused__buttons">
+            <button type="button" className="big-button big-button--quiet" onClick={askToLeave}>
+              Main menu
+            </button>
+            <button type="button" className="big-button" onClick={resume}>
+              Continue ▶
+            </button>
+          </div>
         </div>
       ) : done ? (
         <div className="page-over">{state.timedOut ? "Time's up!" : 'Page done!'}</div>

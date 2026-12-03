@@ -1,3 +1,5 @@
+import { shellPaused } from '../../../ui/leaveMenu';
+import { MenuButton } from '../../../ui/MenuButton';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { playSfx, playSting } from '../../../audio/engine';
 import { Rodney, type RodneyPose } from '../../../art/rodney/Rodney';
@@ -166,7 +168,7 @@ export function BoardScreen({ setup, scene, scarf, label, onCleared, onQuit, onL
     const frame = (now: number) => {
       const dt = Math.min(100, now - last);
       last = now;
-      if (!document.hidden) dispatch((s) => tick(s, dt));
+      if (!document.hidden && !shellPaused()) dispatch((s) => tick(s, dt));
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
@@ -339,6 +341,7 @@ export function BoardScreen({ setup, scene, scarf, label, onCleared, onQuit, onL
         <button type="button" className="cn-btn cn-btn--small" onClick={onQuit} aria-label="Back">
           ◀
         </button>
+        <MenuButton className="cn-btn cn-btn--small" />
         <div className="cn-footer__label">{label}</div>
         <div className="cn-left" aria-label={`${left} left`}>
           <span className="cn-left__icon" />

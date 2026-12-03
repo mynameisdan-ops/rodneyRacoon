@@ -304,3 +304,8 @@
   top: 12px;
   bottom: auto;
 }
+
+.paused__buttons {
+  display: flex;
+  gap: 28px;
+}

@@ -89,7 +89,7 @@ export function MainMenu({
               onClick={() => onPlay(game.id)}
             >
               <span className="game-tile__art">
-                <Tile size={260} />
+                <Tile size={190} />
               </span>
               <span className="game-tile__title">{game.title}</span>
               {maxStars > 0 && (

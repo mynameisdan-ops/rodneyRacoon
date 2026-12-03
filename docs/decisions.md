@@ -99,3 +99,14 @@ settings). The design is in `docs/PLAN.md`; the current snapshot is in `STATUS.m
   (By age, Easy, Medium, Hard), worded and shown like Western Wagons, with a chip on the Bureau.
 - The places and clues keep their internal bands; Easy/Medium/Hard map to young/middle/older, so
   no content changed. A saved `band` migrates to the matching difficulty; the save stays v1.
+- **2026-12-02: Main menu fits every game; a way back to the menu from anywhere** (`claude/project-thread-1rtruf`).
+  - Tiles are smaller (190 art) so four fit in two rows above the shop; the tile area scrolls if
+    a fifth game is added.
+  - The shell (not each game) asks "Back to the main menu?" on Esc, the browser back button or
+    the Android back gesture, from any screen of any game. Dan asked for a menu option rather
+    than an on-screen button; a shell-level card keeps game code untouched. A running game holds
+    one history entry, so the back gesture no longer closes the installed app mid-game.
+  - Then a visible way too (iPad has no back gesture; kids won't find Esc): a ☰ `<MenuButton>` on
+    the main play screens (Crunchy board, Wagons stops, Magpie cities; Long Way Home's pause card
+    has "Main menu"). `src/ui/leaveMenu.ts` links games to the card by window events, so no
+    props are threaded; while it is up the page, critters, hunt and wagon clocks pause.

@@ -1,3 +1,4 @@
+import { MenuButton } from '../../../ui/MenuButton';
 import { useMemo, useState } from 'react';
 import { playSfx } from '../../../audio/engine';
 import { createRng, randomSeed } from '../../../game/rng';
@@ -46,6 +47,9 @@ export function StopScreen({ trip, stop, player, onTrip, onLeave, onShop }: Prop
           <small>1849</small>
         </div>
       )}
+      <div className="ww-stop__menu">
+        <MenuButton className="ww-btn ww-btn--small" />
+      </div>
       <div className="ww-stop__head">
         <h1 className="ww-stop__name">{s.name}</h1>
         <span className="ww-chip">{dateText(trip.day)}</span>
