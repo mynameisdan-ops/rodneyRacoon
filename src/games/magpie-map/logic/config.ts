@@ -25,6 +25,11 @@ export const MM = {
   choices: { young: 3, middle: 4, older: 4 } satisfies Record<Band, number>,
   /** Daytime hours in a day of the week (one sun each). */
   hoursPerDay: 12,
+  /** Facts shown in a place's overview when the detective lands. */
+  overviewFacts: 4,
+  /** The map: how far a child can zoom in, and how close the first view may start. */
+  maxZoom: 4,
+  startZoom: 2.2,
   /** The week's length in days, and what a parent can pick. */
   days: 7,
   dayOptions: [5, 7, 10] as const,
