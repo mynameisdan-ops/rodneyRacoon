@@ -6,7 +6,16 @@ import { BANDS, PLACES, REGIONS, getPlace } from '../content/places';
 import { MM } from './config';
 import { accuse, ask, atHideout, caseStars, currentPlace, fly, startCase } from './play';
 import { cluesFor, planCase, placesFor } from './plan';
-import { afterCase, emptySave, migrateSave, nextCase, rankFor, summary } from './progress';
+import {
+  afterCase,
+  bandFor,
+  difficultyFor,
+  emptySave,
+  migrateSave,
+  nextCase,
+  rankFor,
+  summary,
+} from './progress';
 
 describe('places', () => {
   it('has 60 places with unique ids, 15 or more for the youngest', () => {
@@ -208,13 +217,36 @@ describe('the save', () => {
       passport: ['tokyo', 'atlantis'],
       misses: { cairo: 2, nowhere: 1 },
       catches: 4,
-      settings: { band: 'young', voice: false, days: 10 },
+      settings: { difficulty: 'hard', voice: false, days: 10 },
     });
     expect(m.solved).toEqual({ asia: 3 });
     expect(m.stars).toEqual({ 'asia-1': 3 });
     expect(m.passport).toEqual(['tokyo']);
     expect(m.misses).toEqual({ cairo: 2 });
-    expect(m.settings).toEqual({ band: 'young', voice: false, days: 10 });
+    expect(m.settings).toEqual({ difficulty: 'hard', voice: false, days: 10 });
+  });
+
+  it('turns an old age-band setting into a difficulty', () => {
+    const d = (band: unknown) => migrateSave({ settings: { band } }).settings.difficulty;
+    expect(d('young')).toBe('easy');
+    expect(d('middle')).toBe('medium');
+    expect(d('older')).toBe('hard');
+    expect(d('auto')).toBe('auto');
+    expect(d('bogus')).toBe('auto');
+    expect(migrateSave({ settings: { difficulty: 'nope' } }).settings.difficulty).toBe('auto');
+  });
+
+  it('picks a difficulty by age, or the one the parent set, and plans its band', () => {
+    expect(difficultyFor(emptySave(), 6)).toBe('easy');
+    expect(difficultyFor(emptySave(), 9)).toBe('medium');
+    expect(difficultyFor(emptySave(), 11)).toBe('hard');
+    expect(difficultyFor(emptySave(), null)).toBe('medium');
+    const hard = {
+      ...emptySave(),
+      settings: { ...emptySave().settings, difficulty: 'hard' as const },
+    };
+    expect(difficultyFor(hard, 6)).toBe('hard');
+    expect(bandFor(hard, 6)).toBe('older');
   });
 
   it('names ranks by catches', () => {

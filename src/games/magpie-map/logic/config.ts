@@ -1,5 +1,20 @@
 import type { Band } from '../content/places';
 
+/** The parent's choice: Easy, Medium or Hard (as in Western Wagons). */
+export type Difficulty = 'easy' | 'medium' | 'hard';
+export const DIFFICULTIES: readonly Difficulty[] = ['easy', 'medium', 'hard'];
+export const DIFFICULTY_LABEL: Record<Difficulty, string> = {
+  easy: 'Easy',
+  medium: 'Medium',
+  hard: 'Hard',
+};
+/** Which clue band each difficulty plays: places, clues, trail length and choices follow it. */
+export const DIFFICULTY_BAND: Record<Difficulty, Band> = {
+  easy: 'young',
+  medium: 'middle',
+  hard: 'older',
+};
+
 /** Every tunable number in Magpie on the Map. */
 export const MM = {
   /** Cases per region; the last one is Countess Magpie herself. */
