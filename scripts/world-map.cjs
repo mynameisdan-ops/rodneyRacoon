@@ -61,35 +61,49 @@ const OC = new Set([
   'New Caledonia',
   'Australia',
 ]);
+const EU = new Set(['Cyprus', 'N. Cyprus']);
 const fc = topo.feature(t, t.objects.countries);
-function centroid(g) {
+/** A ring's average point (lon, lat). */
+function centroid(ring) {
   let sx = 0,
-    sy = 0,
-    n = 0;
-  const polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
-  for (const p of polys)
-    for (const [x, y] of p[0]) {
-      sx += x;
-      sy += y;
-      n++;
-    }
-  return [sx / n, sy / n];
+    sy = 0;
+  for (const [x, y] of ring) {
+    sx += x;
+    sy += y;
+  }
+  return [sx / ring.length, sy / ring.length];
 }
+function continentAt(name, lon, lat) {
+  if (lat < -60 || name === 'Fr. S. Antarctic Lands') return 'antarctica';
+  if (OC.has(name)) return 'oceania';
+  if (EU.has(name)) return 'europe';
+  if (CA.has(name) || name === 'Greenland') return 'northAmerica';
+  if (lon < -30) return lat > 13 ? 'northAmerica' : 'southAmerica';
+  if (ME.has(name) || name === 'Russia') return 'asia';
+  if (lon >= -20 && lon <= 52 && lat < 37) return 'africa';
+  if (lat > 35 && lon > -30 && lon < 45) return 'europe';
+  return 'asia';
+}
+/*
+ * Each country goes to the continent of its biggest part. A part far from that (more than 30°,
+ * like French Guiana for France or Alaska for the United States) goes by where it is itself.
+ */
 const groups = {};
 fc.features.forEach((f, i) => {
   const name = f.properties.name;
-  const [lon, lat] = centroid(f.geometry);
-  let c;
-  if (lat < -60) c = 'antarctica';
-  else if (OC.has(name)) c = 'oceania';
-  else if (CA.has(name) || name === 'Greenland') c = 'northAmerica';
-  else if (lon < -30) c = lat > 13 ? 'northAmerica' : 'southAmerica';
-  else if (ME.has(name)) c = 'asia';
-  else if (lon >= -20 && lon <= 52 && lat < 37) c = 'africa';
-  else if (lat > 35 && lon > -30 && lon < 45) c = 'europe';
-  else if (name === 'Russia') c = 'asia';
-  else c = 'asia';
-  (groups[c] ??= []).push(t.objects.countries.geometries[i]);
+  const geom = t.objects.countries.geometries[i];
+  const parts = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
+  const arcs = geom.type === 'Polygon' ? [geom.arcs] : geom.arcs;
+  const size = (p) => p[0].length;
+  const main = parts.reduce((m, p, j) => (size(p) > size(parts[m]) ? j : m), 0);
+  const [mlon, mlat] = centroid(parts[main][0]);
+  const home = continentAt(name, mlon, mlat);
+  parts.forEach((p, j) => {
+    const [lon, lat] = centroid(p[0]);
+    const far = Math.hypot(lon - mlon, lat - mlat) > 30;
+    const c = far && name !== 'Russia' ? continentAt(name, lon, lat) : home;
+    (groups[c] ??= []).push({ type: 'Polygon', arcs: arcs[j] });
+  });
 });
 const proj = ([lon, lat]) => [((lon + 180) / 360) * W, ((TOP - lat) / (TOP - BOT)) * H];
 const area = (r) => {
