@@ -11,7 +11,7 @@ export default defineConfig({
       // the middle of a page).
       registerType: 'autoUpdate',
       // Precache everything, including the bundled font and the icons, so it all works offline.
-      workbox: { globPatterns: ['**/*.{js,css,html,svg,png,woff2}'] },
+      workbox: { globPatterns: ['**/*.{js,css,html,svg,png,webp,woff2}'] },
       includeManifestIcons: false, // The glob above has them already.
       manifest: {
         id: 'long-way-home',

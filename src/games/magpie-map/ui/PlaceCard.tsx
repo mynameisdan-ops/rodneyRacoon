@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { CONTINENT_NAMES, type Band, type Place } from '../content/places';
 import { Flag } from '../art/Flags';
 import { Picture } from '../art/Pictures';
+import { photoFor, type Photo } from '../art/photos';
 import { countryName, placeFacts, placeIntro, sourceName, type PlaceFact } from '../logic/learn';
 import { CluePic } from './parts';
 
@@ -26,6 +27,7 @@ export function PlaceCard({
   const facts = useMemo(() => placeFacts(place, band), [place, band]);
   const intro = placeIntro(place);
   const [open, setOpen] = useState<PlaceFact | null>(null);
+  const placePhoto = photoFor(`place:${place.id}`);
   useEffect(() => {
     if (open) speak(`${open.fact} ${open.more}`);
     else speak(intro);
@@ -37,7 +39,11 @@ export function PlaceCard({
         {open ? (
           <div className="mm-place__more">
             <div className="mm-place__morepic">
-              <CluePic pic={open.pic} size={230} />
+              {photoFor(open.key) ? (
+                <PhotoView photo={photoFor(open.key)!} big />
+              ) : (
+                <CluePic pic={open.pic} size={230} />
+              )}
             </div>
             <div className="mm-place__moretext">
               <p className="mm-place__fact mm-place__fact--big">{open.fact}</p>
@@ -70,7 +76,9 @@ export function PlaceCard({
           <>
             <div className="mm-place__head">
               <span className="mm-place__badge">
-                {place.landmark ? (
+                {placePhoto ? (
+                  <PhotoView photo={placePhoto} />
+                ) : place.landmark ? (
                   <Picture id={place.landmark} size={120} />
                 ) : (
                   <CluePic pic={{ type: 'continent', id: place.continent }} size={90} />
@@ -104,7 +112,11 @@ export function PlaceCard({
               {facts.map((f) => (
                 <li key={f.tag} className="mm-place__row">
                   <span className="mm-place__pic">
-                    <CluePic pic={f.pic} size={78} />
+                    {photoFor(f.key) ? (
+                      <img className="mm-photo__thumb" src={photoFor(f.key)!.src} alt="" />
+                    ) : (
+                      <CluePic pic={f.pic} size={78} />
+                    )}
                   </span>
                   <span className="mm-place__fact">{f.fact}</span>
                   <button
@@ -126,5 +138,17 @@ export function PlaceCard({
         )}
       </div>
     </div>
+  );
+}
+
+/** A real photo with its credit underneath (the author and license the photo's terms ask for). */
+function PhotoView({ photo, big = false }: { photo: Photo; big?: boolean }) {
+  return (
+    <figure className={big ? 'mm-photo mm-photo--big' : 'mm-photo'}>
+      <img src={photo.src} alt={photo.alt} />
+      <figcaption>
+        {photo.author} · {photo.license}
+      </figcaption>
+    </figure>
   );
 }

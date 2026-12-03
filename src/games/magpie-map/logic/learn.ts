@@ -11,6 +11,8 @@ import { cluesFor, picFor, type Pic } from './plan';
 
 /** A fact about a place, ready to show: the plain fact, the "Learn more" text and its source. */
 export interface PlaceFact {
+  /** The lesson's key in `LESSONS` (and in the photo credits). */
+  key: string;
   tag: string;
   kind: ClueKind;
   pic: Pic;
@@ -40,7 +42,8 @@ const fill = (text: string, place: Place) =>
 
 /** The lesson for one of a place's own clues, or null if there is none. */
 export function lessonFor(place: Place, clue: Clue): PlaceFact | null {
-  const l = LESSONS[`${place.id}:${clue.tag}`] ?? LESSONS[clue.tag];
+  const key = LESSONS[`${place.id}:${clue.tag}`] ? `${place.id}:${clue.tag}` : clue.tag;
+  const l = LESSONS[key];
   if (!l) return null;
   const src =
     l.src ??
@@ -50,6 +53,7 @@ export function lessonFor(place: Place, clue: Clue): PlaceFact | null {
         ? place.sources.country
         : clue.src);
   return {
+    key,
     tag: clue.tag,
     kind: clue.kind,
     pic: picFor(place, clue),

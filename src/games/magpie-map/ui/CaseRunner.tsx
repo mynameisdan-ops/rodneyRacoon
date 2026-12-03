@@ -30,6 +30,7 @@ import type { Said } from '../logic/plan';
 import { CluePic, Notebook, Suns, uniqueTraits } from './parts';
 import { hush, say } from './voice';
 import { PlaceCard } from './PlaceCard';
+import { photoFor } from '../art/photos';
 import { ZoomMap } from './ZoomMap';
 
 const WITNESS_KIND: WitnessKind[] = ['goat', 'owl', 'pelican'];
@@ -803,6 +804,7 @@ function Postcard({
     return project(q.lat, q.lon);
   });
   const region = REGIONS.find((r) => r.id === p.region)!;
+  const photo = photoFor(`place:${p.id}`);
   const last = i === trail.length - 1;
   return (
     <div className="mm-root mm-postcard">
@@ -832,12 +834,19 @@ function Postcard({
         </div>
         <div className="mm-postcard__side">
           <div className="mm-postcard__stamp" style={{ borderColor: region.color }}>
-            {p.landmark ? (
+            {photo ? (
+              <img className="mm-postcard__photo" src={photo.src} alt={photo.alt} />
+            ) : p.landmark ? (
               <Picture id={p.landmark} size={130} />
             ) : p.flag ? (
               <Flag code={p.flag} width={130} />
             ) : null}
           </div>
+          {photo && (
+            <p className="mm-postcard__credit">
+              Photo: {photo.author} · {photo.license}
+            </p>
+          )}
           <h2>{p.city}</h2>
           <p className="mm-postcard__fact">{p.fact}</p>
           <div className="mm-card__row">

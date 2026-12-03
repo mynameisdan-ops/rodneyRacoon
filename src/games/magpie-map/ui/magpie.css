@@ -693,6 +693,18 @@
   background: #fff;
   transform: rotate(4deg);
 }
+.mm-postcard__photo {
+  display: block;
+  width: 300px;
+  height: 200px;
+  object-fit: cover;
+}
+.mm-postcard__credit {
+  margin: 8px 0 0;
+  font-family: var(--font);
+  font-size: 13px;
+  color: #8a7a68;
+}
 .mm-postcard__fact {
   margin: 10px 0 0;
   font-size: 32px;
@@ -972,7 +984,7 @@
 }
 .mm-place__morepic {
   flex: none;
-  width: 340px;
+  width: 380px;
   display: flex;
   justify-content: center;
 }
@@ -996,4 +1008,49 @@
 }
 .mm-place__more .mm-place__btns {
   justify-content: flex-start;
+}
+
+/* Real photos (credited under each). */
+.mm-photo {
+  margin: 0;
+  width: 230px;
+}
+.mm-photo img {
+  display: block;
+  width: 230px;
+  height: 150px;
+  object-fit: cover;
+  border: 4px solid var(--ink);
+  border-radius: 14px;
+  background: #ddd;
+}
+.mm-photo figcaption {
+  margin-top: 4px;
+  font-family: var(--font);
+  font-size: 13px;
+  line-height: 1.2;
+  color: #8a7a68;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mm-photo--big {
+  width: 380px;
+}
+.mm-photo--big img {
+  width: 380px;
+  height: 290px;
+  object-fit: contain;
+  background: #2b2433;
+}
+.mm-photo--big figcaption {
+  white-space: normal;
+  font-size: 15px;
+}
+.mm-photo__thumb {
+  width: 120px;
+  height: 84px;
+  object-fit: cover;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
 }

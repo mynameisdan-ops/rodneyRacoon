@@ -22,6 +22,7 @@ An original game in the chase-a-thief-around-the-world genre: our own cast, name
 | `ui/PlaceCard.tsx`, `ui/ZoomMap.tsx` | The place overview on landing (tap the city's name to see it again); the zoomable map with continent names |
 | `ui/parts.tsx`, `ui/voice.ts` | Clue pictures, the suns, notebook, passport; on-device speech for the witnesses |
 | `art/` | World map, flags, the cast, clue pictures and landmarks, painted backdrops |
+| `photos/`, `art/photos.ts`, `content/photoCredits.ts` | Real photos (WebP), `photoFor(key)`, and each photo's author, license and Commons page (generated) |
 | `parent.tsx`, `Tile.tsx` | The parent's Settings (difficulty, voice, days) and Progress tabs; the menu tile |
 
 ## Rules for this game
@@ -37,6 +38,11 @@ An original game in the chase-a-thief-around-the-world genre: our own cast, name
 - **Every clue has a lesson** in `content/lessons.ts` (a test checks): `fact` under 110 chars,
   `more` under 280, from the clue's own source unless the lesson names one. The overview shows up
   to `MM.overviewFacts` of the player's band, landmarks first, money last.
+- **Photos:** a photo is keyed `place:<id>` or by a lesson key (`khufu`, `capetown:animal:penguin`)
+  and replaces the drawn picture where it exists. Only Wikimedia Commons files under CC0, public
+  domain, CC BY or CC BY-SA (never NC, ND, GFDL-only or GPL), shrunk to fit 760×570 as WebP, with
+  the author and license shown under the photo and in the Progress tab (`art.test.ts` checks).
+  Check each photo by eye for the right subject. Never hotlink: the app makes no network calls.
 - **Voice:** only `localService` voices (on the device), so nothing goes over the network.
 - **Difficulty:** the parent picks By age, Easy, Medium or Hard (as in Western Wagons). Inside,
   each maps to a clue band (Easy → `young`, Medium → `middle`, Hard → `older`) that places, clues,

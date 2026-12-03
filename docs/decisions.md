@@ -124,3 +124,14 @@ settings). The design is in `docs/PLAN.md`; the current snapshot is in `STATUS.m
 - Dec 3 fix: the map gave each country one continent by the average of all its parts, so France
   (with French Guiana) was painted as Africa. Now each country goes by its biggest part, and a
   far part (French Guiana, Alaska) by where it is. The Bureau's ⌂ was under the title; fixed.
+
+## 2026-12-03: Magpie on the Map gets real photos
+
+- Dan asked for real-life photos of the places and facts. 161 photos from Wikimedia Commons (one
+  per place and lesson key, each picked by eye for the right subject), all CC0, public domain,
+  CC BY or CC BY-SA; NC, ND, GFDL-only and GPL files were left out. Shrunk to 760x570 WebP (8.6 MB)
+  and stored in `src/games/magpie-map/photos/`, so the app stays offline.
+- Each photo shows its author and license under it, and Settings, a player, Magpie, Progress lists
+  every credit with its Commons page. A test checks every credit's license and file.
+- Where no good photo was found, the drawn picture stays.
+

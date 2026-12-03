@@ -1,6 +1,6 @@
 # Status: Mr. Rodgers' Neighborhood (rodneyRacoon)
 
-Last updated: Dec 2, 2026 (+ and − only, and the Harder and Faster trails).
+Last updated: Dec 3, 2026 (Magpie on the Map photos).
 History: `docs/decisions.md`.
 
 ## Goals
@@ -32,8 +32,8 @@ are playable with rewards, audio and parent settings.
 - **Magpie on the Map (on `main`):** the world-geography detective game: 60 sourced places,
   6 regions × 5 cases, Easy / Medium / Hard, on-device witness voices, notebook, passport, parent
   tabs (`src/games/magpie-map/CLAUDE.md`). Landing shows a place overview with "Learn more" on each
-  fact; the map zooms and pans and names the continents. Next: real photos from Wikimedia Commons
-  (needs a session on the "rodneyRacoon" cloud environment, which allows those hosts). Needs a
+  fact; the map zooms and pans and names the continents. 161 credited Wikimedia Commons photos
+  show in the overview, Learn more and the postcard (credits in its Progress tab). Needs a
   play-test: clue difficulty, the 7-day budget, the voices on the tablet.
 
 - **Western Wagons (on `claude/project-thread-mqywm6`):** the third game, a 1849 wagon trip
