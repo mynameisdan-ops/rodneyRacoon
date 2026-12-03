@@ -3,7 +3,11 @@ import { createRng } from '../../../game/rng';
 import { FLAG_WORDS } from '../content/flags';
 import { GANG, SUSPECTS, TRAIT_WORDS, type TraitKind } from '../content/gang';
 import { BANDS, PLACES, REGIONS, getPlace } from '../content/places';
+import { LESSONS } from '../content/lessons';
 import { MM } from './config';
+import { lessonFor, placeFacts, placeIntro } from './learn';
+import { clampView, fitView, zoomAt } from './mapView';
+import { project } from '../art/WorldMap';
 import { accuse, ask, atHideout, caseStars, currentPlace, fly, startCase } from './play';
 import { cluesFor, planCase, placesFor } from './plan';
 import {
@@ -253,5 +257,57 @@ describe('the save', () => {
     expect(rankFor(0)).toBe('Rookie');
     expect(rankFor(5)).toBe('Sleuth');
     expect(rankFor(30)).toBe('Chief Inspector');
+  });
+});
+
+describe('place facts', () => {
+  it('has a plain fact and a "learn more" for every clue of every place', () => {
+    for (const p of PLACES)
+      for (const c of p.clues) {
+        const f = lessonFor(p, c);
+        expect(f, `${p.id} ${c.tag}`).not.toBeNull();
+        expect(f!.fact.length, `${p.id} ${c.tag}`).toBeLessThanOrEqual(110);
+        expect(f!.more.length, `${p.id} ${c.tag}`).toBeLessThanOrEqual(280);
+        expect(f!.fact + f!.more).not.toMatch(/[{}]/);
+        expect(f!.src).toMatch(/^https:\/\//);
+        expect(f!.src).not.toMatch(/wikipedia/i);
+      }
+  });
+
+  it('has no lesson left over that no clue uses', () => {
+    const used = new Set<string>();
+    for (const p of PLACES)
+      for (const c of p.clues) used.add(LESSONS[`${p.id}:${c.tag}`] ? `${p.id}:${c.tag}` : c.tag);
+    expect(Object.keys(LESSONS).filter((k) => !used.has(k))).toEqual([]);
+  });
+
+  it('gives every place at least one fact for every band, landmarks first', () => {
+    for (const p of PLACES)
+      for (const b of BANDS) {
+        if (BANDS.indexOf(p.band) > BANDS.indexOf(b)) continue;
+        const facts = placeFacts(p, b);
+        expect(facts.length, `${p.id} ${b}`).toBeGreaterThan(0);
+        expect(facts.length).toBeLessThanOrEqual(MM.overviewFacts);
+      }
+    expect(placeFacts(getPlace('cairo'), 'young')[0]!.tag).toBe('pyramids');
+    expect(placeIntro(getPlace('newyork'))).toBe(
+      'Welcome to New York, in the United States, in North America!',
+    );
+  });
+});
+
+describe('map view', () => {
+  it('fits the trail, stays on the map and zooms around a point', () => {
+    const near = fitView([project(48.9, 2.35), project(48.2, 4)]);
+    expect(near.w).toBeCloseTo(1200 / MM.startZoom);
+    const far = fitView([project(48.9, 2.35), project(-33.9, 151.2)]);
+    expect(far.w).toBeGreaterThan(near.w);
+    const v = clampView({ x: -50, y: 9999, w: 10 });
+    expect(v.x).toBe(0);
+    expect(v.w).toBe(1200 / MM.maxZoom);
+    expect(v.y + v.w * (520 / 1200)).toBeCloseTo(520);
+    const z = zoomAt({ x: 0, y: 0, w: 1200 }, 2, 620, 268, 1240);
+    expect(z.w).toBe(600);
+    expect(z.x + (620 * 600) / 1240).toBeCloseTo((620 * 1200) / 1240);
   });
 });

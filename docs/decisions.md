@@ -110,3 +110,14 @@ settings). The design is in `docs/PLAN.md`; the current snapshot is in `STATUS.m
     the main play screens (Crunchy board, Wagons stops, Magpie cities; Long Way Home's pause card
     has "Main menu"). `src/ui/leaveMenu.ts` links games to the card by window events, so no
     props are threaded; while it is up the page, critters, hunt and wagon clocks pause.
+
+## 2026-12-03: Magpie on the Map: place overviews, Learn more, a zoomable map
+
+- Dan's feedback: landing in a city (right or wrong) shows an overview: where it is and up to four
+  facts it is known for, each with "Learn more". The facts are the place's clues told plainly, so
+  the child learns what the witnesses will later hint at. 266 clues, one lesson each, sourced like
+  the clues (the clue's UNESCO or Britannica page, or a named primary source).
+- The flight map has small city tags on dots, continent names, and drag / pinch / scroll zoom with
+  + / − / world buttons below it. It opens fitted to the trail (at most 2.2× in).
+- Photos from Wikimedia Commons: not reachable from this session's network; a "rodneyRacoon"
+  cloud environment allowing commons and upload.wikimedia.org was created for a later session.

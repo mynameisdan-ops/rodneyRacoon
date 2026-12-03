@@ -1,6 +1,7 @@
 import { memo } from 'react';
 import { tint, shade } from '../../../art/style';
-import { REGIONS, type Continent } from '../content/places';
+import { CONTINENT_NAMES, REGIONS, type Continent } from '../content/places';
+import type { MapView } from '../logic/mapView';
 import { CONTINENT_PATHS, MAP_BOT, MAP_H, MAP_TOP, MAP_W } from '../content/worldPaths';
 
 /*
@@ -25,23 +26,47 @@ const COLOR: Record<Continent, string> = {
 
 export const continentColor = (c: Continent) => COLOR[c];
 
+/** Where each continent's name is written (lat, lon), over open land or the sea beside it. */
+const LABEL_AT: Record<Continent, [number, number]> = {
+  northAmerica: [47, -103],
+  southAmerica: [-12, -60],
+  europe: [60, 22],
+  africa: [12, 18],
+  asia: [52, 92],
+  oceania: [-24, 134],
+  antarctica: [-67, 20],
+};
+
 interface Props {
   width: number;
   /** Only this continent in color (a continent clue); the rest gray. */
   only?: Continent;
   /** Draw the faint latitude lines and the equator. */
   grid?: boolean;
+  /** Write the continents' names on the map. */
+  labels?: boolean;
+  /** Show only this part of the map, scaled up to fill `width` (zoom). */
+  view?: MapView;
   children?: React.ReactNode;
 }
 
 /** The map in an SVG `width` wide; `children` draw on top in map units (1200×520). */
-export const WorldMap = memo(function WorldMap({ width, only, grid = true, children }: Props) {
+export const WorldMap = memo(function WorldMap({
+  width,
+  only,
+  grid = true,
+  labels = false,
+  view,
+  children,
+}: Props) {
   const eq = project(0, 0).y;
+  const v = view ?? { x: 0, y: 0, w: MAP_W };
+  const zoom = MAP_W / v.w;
   return (
     <svg
       width={width}
       height={(width * MAP_H) / MAP_W}
-      viewBox={`0 0 ${MAP_W} ${MAP_H}`}
+      viewBox={`${v.x} ${v.y} ${v.w} ${(v.w * MAP_H) / MAP_W}`}
       className="mm-map"
       aria-hidden
     >
@@ -67,6 +92,7 @@ export const WorldMap = memo(function WorldMap({ width, only, grid = true, child
           d={`M0 ${eq}H${MAP_W}`}
           stroke="#fff6c8"
           strokeWidth={2.5}
+          vectorEffect="non-scaling-stroke"
           strokeDasharray="10 8"
           opacity={0.7}
         />
@@ -77,7 +103,7 @@ export const WorldMap = memo(function WorldMap({ width, only, grid = true, child
           d={CONTINENT_PATHS[c]}
           fill={shade('#3f86c2', 0.35)}
           opacity={0.5}
-          transform="translate(3 5)"
+          transform={`translate(${3 / zoom} ${5 / zoom})`}
         />
       ))}
       {(Object.keys(CONTINENT_PATHS) as Continent[]).map((c) => {
@@ -89,9 +115,26 @@ export const WorldMap = memo(function WorldMap({ width, only, grid = true, child
             fill={tint(base, 0.12)}
             stroke={shade(base, 0.2)}
             strokeWidth={1.2}
+            vectorEffect="non-scaling-stroke"
           />
         );
       })}
+      {labels && (
+        <g
+          className="mm-map__labels"
+          fontSize={24 / Math.sqrt(zoom)}
+          strokeWidth={6 / Math.sqrt(zoom)}
+        >
+          {(Object.keys(LABEL_AT) as Continent[]).map((c) => {
+            const q = project(...LABEL_AT[c]);
+            return (
+              <text key={c} x={q.x} y={q.y} textAnchor="middle" dominantBaseline="middle">
+                {CONTINENT_NAMES[c].toUpperCase()}
+              </text>
+            );
+          })}
+        </g>
+      )}
       {children}
     </svg>
   );

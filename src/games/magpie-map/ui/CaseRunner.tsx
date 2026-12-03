@@ -13,7 +13,7 @@ import { Backdrop } from '../art/Backdrop';
 import { SuspectArt, WitnessArt, type WitnessKind } from '../art/Cast';
 import { Flag } from '../art/Flags';
 import { Picture } from '../art/Pictures';
-import { MAP_W, WorldMap, project } from '../art/WorldMap';
+import { MAP_H, MAP_W, WorldMap, project } from '../art/WorldMap';
 import {
   accuse,
   ask,
@@ -29,6 +29,8 @@ import {
 import type { Said } from '../logic/plan';
 import { CluePic, Notebook, Suns, uniqueTraits } from './parts';
 import { hush, say } from './voice';
+import { PlaceCard } from './PlaceCard';
+import { ZoomMap } from './ZoomMap';
 
 const WITNESS_KIND: WitnessKind[] = ['goat', 'owl', 'pelican'];
 const WITNESS_PITCH = [1.35, 0.75, 1.0];
@@ -59,6 +61,8 @@ export function CaseRunner({ player, start, voice, onEnd, onLeave, onRetry }: Pr
   const [s, setS] = useState(start);
   const [view, setView] = useState<View>({ kind: 'briefing' });
   const [notebook, setNotebook] = useState(false);
+  /** The place overview: shown on landing, and again from the city's name. */
+  const [about, setAbout] = useState(false);
   const [coins, setCoins] = useState(0);
   const speak = useCallback(
     (text: string, pitch = 1) => {
@@ -99,6 +103,7 @@ export function CaseRunner({ player, start, voice, onEnd, onLeave, onRetry }: Pr
         onGo={() => {
           hush();
           setView({ kind: 'city' });
+          setAbout(true);
         }}
         onLeave={onLeave}
       />
@@ -116,6 +121,7 @@ export function CaseRunner({ player, start, voice, onEnd, onLeave, onRetry }: Pr
           else {
             setS(view.next);
             setView({ kind: 'city' });
+            setAbout(true);
           }
         }}
       />
@@ -231,76 +237,110 @@ export function CaseRunner({ player, start, voice, onEnd, onLeave, onRetry }: Pr
   if (view.kind === 'map') {
     const choices = flightChoices(s);
     const here = currentPlace(s);
-    const hereP = project(place.lat, place.lon);
-    const scale = 1240 / MAP_W;
-    const spots = spreadPins(
-      choices.map((c) => {
-        const q = project(getPlace(c).lat, getPlace(c).lon);
-        return { x: q.x * scale, y: q.y * scale };
-      }),
-      { x: hereP.x * scale, y: hereP.y * scale },
-    );
+    const hereM = project(place.lat, place.lon);
+    const pick = (c: string) => {
+      const next = fly(s, c);
+      playSfx('whoosh');
+      setView({ kind: 'flying', from: here, to: c, next });
+    };
     return (
       <div className="mm-root mm-mapview">
         <div className="mm-mapview__map">
-          <WorldMap width={1240}>
-            {choices.map((c) => {
-              const p = getPlace(c);
-              const q = project(p.lat, p.lon);
-              return (
-                <path
-                  key={c}
-                  d={`M${hereP.x} ${hereP.y}Q${(hereP.x + q.x) / 2} ${Math.min(hereP.y, q.y) - 60} ${q.x} ${q.y}`}
-                  fill="none"
-                  stroke="#fff"
-                  strokeWidth={3}
-                  strokeDasharray="8 8"
-                  opacity={0.7}
-                />
+          <ZoomMap
+            width={MAP_PX}
+            labels
+            focus={[hereM, ...choices.map((c) => project(getPlace(c).lat, getPlace(c).lon))]}
+            overlay={(toScreen) => {
+              const h = toScreen(hereM.x, hereM.y);
+              const pts = choices.map((c) => {
+                const m = project(getPlace(c).lat, getPlace(c).lon);
+                return toScreen(m.x, m.y);
+              });
+              const tags = spreadPins(
+                choices.map((c, k) => ({
+                  x: pts[k]!.x,
+                  y: pts[k]!.y - PIN_LIFT,
+                  w: pinWidth(getPlace(c).city),
+                })),
+                [
+                  { x: h.x, y: h.y + 30, w: pinWidth(place.city) - 40 },
+                  ...pts.map((q) => ({ x: q.x, y: q.y, w: 24 })),
+                ],
               );
-            })}
-            <circle
-              cx={hereP.x}
-              cy={hereP.y}
-              r={10}
-              fill="#e0433a"
-              stroke="#1a1220"
-              strokeWidth={3}
-            />
-          </WorldMap>
-          <div
-            className="mm-pin mm-pin--here"
-            style={{ left: hereP.x * scale, top: hereP.y * scale }}
-          >
-            <span>{place.city}</span>
-          </div>
-          {choices.map((c, k) => {
-            const p = getPlace(c);
-            return (
-              <button
-                key={c}
-                type="button"
-                className="mm-pin"
-                style={{ left: spots[k]!.x, top: spots[k]!.y }}
-                onClick={() => {
-                  const next = fly(s, c);
-                  playSfx('whoosh');
-                  setView({ kind: 'flying', from: here, to: c, next });
-                }}
-              >
-                <span className="mm-pin__pic">
-                  {p.landmark ? (
-                    <Picture id={p.landmark} size={64} />
-                  ) : p.flag ? (
-                    <Flag code={p.flag} width={64} />
-                  ) : (
-                    <Picture id="falls" size={64} />
-                  )}
-                </span>
-                <span className="mm-pin__name">{p.city}</span>
-              </button>
-            );
-          })}
+              return (
+                <>
+                  <svg className="mm-mapview__lines" width={MAP_PX} height={MAP_PX_H} aria-hidden>
+                    {pts.map((q, k) => (
+                      <path
+                        key={choices[k]}
+                        d={`M${h.x} ${h.y}Q${(h.x + q.x) / 2} ${Math.min(h.y, q.y) - 50} ${q.x} ${q.y}`}
+                        fill="none"
+                        stroke="#fff"
+                        strokeWidth={3}
+                        strokeDasharray="8 8"
+                        opacity={0.7}
+                      />
+                    ))}
+                    {pts.map((q, k) => (
+                      <path
+                        key={`l${choices[k]}`}
+                        d={`M${q.x} ${q.y}L${tags[k]!.x} ${tags[k]!.y + 22}`}
+                        stroke="#1a1220"
+                        strokeWidth={3}
+                      />
+                    ))}
+                    {pts.map((q, k) => (
+                      <circle
+                        key={`d${choices[k]}`}
+                        cx={q.x}
+                        cy={q.y}
+                        r={8}
+                        fill="#fffaf0"
+                        stroke="#1a1220"
+                        strokeWidth={3}
+                      />
+                    ))}
+                    <circle
+                      cx={h.x}
+                      cy={h.y}
+                      r={10}
+                      fill="#e0433a"
+                      stroke="#1a1220"
+                      strokeWidth={3}
+                    />
+                  </svg>
+                  <div className="mm-pin mm-pin--here" style={{ left: h.x, top: h.y }}>
+                    <span>{place.city}</span>
+                  </div>
+                  {choices.map((c, k) => {
+                    const p = getPlace(c);
+                    return (
+                      <button
+                        key={c}
+                        type="button"
+                        className="mm-pin"
+                        style={{ left: tags[k]!.x, top: tags[k]!.y }}
+                        onClick={() => pick(c)}
+                      >
+                        <span className="mm-pin__tag">
+                          <span className="mm-pin__pic">
+                            {p.landmark ? (
+                              <Picture id={p.landmark} size={40} />
+                            ) : p.flag ? (
+                              <Flag code={p.flag} width={40} />
+                            ) : (
+                              <Picture id="falls" size={40} />
+                            )}
+                          </span>
+                          <span className="mm-pin__name">{p.city}</span>
+                        </span>
+                      </button>
+                    );
+                  })}
+                </>
+              );
+            }}
+          />
         </div>
         <div className="mm-topbar">
           <button
@@ -395,10 +435,18 @@ export function CaseRunner({ player, start, voice, onEnd, onLeave, onRetry }: Pr
           ⌂
         </button>
         <MenuButton className="mm-btn mm-btn--small" />
-        <div className="mm-chip mm-chip--city">
+        <button
+          type="button"
+          className="mm-chip mm-chip--city"
+          onClick={() => setAbout(true)}
+          aria-label={`About ${place.city}`}
+        >
           {place.flag && <Flag code={place.flag} width={54} />}
           <span>{place.city}</span>
-        </div>
+          <span className="mm-chip__info" aria-hidden>
+            i
+          </span>
+        </button>
         <Suns hours={s.hours} budget={s.budget} />
         <button
           type="button"
@@ -457,34 +505,63 @@ export function CaseRunner({ player, start, voice, onEnd, onLeave, onRetry }: Pr
         />
       )}
       {notebook && <Notebook notes={s.notes} onClose={() => setNotebook(false)} />}
+      {about && witness === null && (
+        <PlaceCard
+          place={place}
+          band={s.plan.band}
+          voice={voice}
+          speak={speak}
+          onClose={() => {
+            hush();
+            setAbout(false);
+          }}
+        />
+      )}
       {hoursLeft(s) <= 12 && <div className="mm-hurry">Hurry! The week is almost over.</div>}
     </div>
   );
 }
 
-/** Nudges the map's city buttons apart (and off the current city) so none hides another. */
-function spreadPins(pts: { x: number; y: number }[], here: { x: number; y: number }) {
-  const W = 132;
-  const H = 122;
-  const out = pts.map((p) => ({ ...p }));
+const MAP_PX = 1240;
+const MAP_PX_H = (MAP_PX * MAP_H) / MAP_W;
+/** How far above its dot a city's tag sits. */
+const PIN_LIFT = 46;
+/** A city tag's width in design px (a picture and the name). */
+const pinWidth = (city: string) => 70 + city.length * 13;
+
+type Box = { x: number; y: number; w: number };
+
+/**
+ * Nudges the map's city tags apart, and off the current city's tag and the dots, so none hides
+ * another. Tags whose dot is off the map (panned away) are left where they are, out of sight.
+ */
+function spreadPins(tags: Box[], fixed: Box[]) {
+  const H = 76;
+  const out = tags.map((p) => ({ ...p }));
+  const onMap = tags.map(
+    (t) => t.x >= 0 && t.x <= MAP_PX && t.y + PIN_LIFT >= 0 && t.y <= MAP_PX_H,
+  );
   for (let round = 0; round < 60; round++) {
     let moved = false;
     for (let i = 0; i < out.length; i++) {
+      if (!onMap[i]) continue;
       const a = out[i]!;
-      const others = [...out.filter((_, j) => j !== i), { ...here, fixed: true }];
+      const others = [
+        ...out.filter((_, j) => j !== i && onMap[j]).map((b) => ({ ...b, h: H, share: 0.5 })),
+        ...fixed.map((b) => ({ ...b, h: b.w < 40 ? 24 : 46, share: 1 })),
+      ];
       for (const b of others) {
         const dx = a.x - b.x;
         const dy = a.y - b.y;
-        const ox = W - Math.abs(dx);
-        const oy = H - Math.abs(dy);
+        const ox = (a.w + b.w) / 2 + 6 - Math.abs(dx);
+        const oy = (H + b.h) / 2 - Math.abs(dy);
         if (ox <= 0 || oy <= 0) continue;
         moved = true;
-        const share = 'fixed' in b ? 1 : 0.5;
-        if (ox < oy) a.x += Math.sign(dx || 1) * ox * share;
-        else a.y += Math.sign(dy || 1) * oy * share;
+        if (ox < oy) a.x += Math.sign(dx || 1) * ox * b.share;
+        else a.y += Math.sign(dy || -1) * oy * b.share;
       }
-      a.x = Math.max(W / 2, Math.min(1240 - W / 2, a.x));
-      a.y = Math.max(H / 2, Math.min(537 - H / 2, a.y));
+      a.x = Math.max(a.w / 2, Math.min(MAP_PX - a.w / 2, a.x));
+      a.y = Math.max(H / 2, Math.min(MAP_PX_H - H / 2, a.y));
     }
     if (!moved) break;
   }
@@ -650,7 +727,7 @@ function Flight({ from, to, onDone }: { from: string; to: string; onDone(): void
   return (
     <div className="mm-root mm-mapview" onPointerDown={onDone}>
       <div className="mm-mapview__map">
-        <WorldMap width={1240}>
+        <WorldMap width={MAP_PX} labels>
           <path
             d={`M${p.x} ${p.y}Q${mid.x} ${mid.y} ${q.x} ${q.y}`}
             fill="none"
