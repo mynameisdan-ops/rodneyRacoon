@@ -121,3 +121,6 @@ settings). The design is in `docs/PLAN.md`; the current snapshot is in `STATUS.m
   + / − / world buttons below it. It opens fitted to the trail (at most 2.2× in).
 - Photos from Wikimedia Commons: not reachable from this session's network; a "rodneyRacoon"
   cloud environment allowing commons and upload.wikimedia.org was created for a later session.
+- Dec 3 fix: the map gave each country one continent by the average of all its parts, so France
+  (with French Guiana) was painted as Africa. Now each country goes by its biggest part, and a
+  far part (French Guiana, Alaska) by where it is. The Bureau's ⌂ was under the title; fixed.
