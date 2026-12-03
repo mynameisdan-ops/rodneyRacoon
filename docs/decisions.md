@@ -84,6 +84,15 @@ settings). The design is in `docs/PLAN.md`; the current snapshot is in `STATUS.m
   - Witness voices use only on-device speech voices, so the privacy rule holds.
   - The world map is Natural Earth 110m (public domain), generated once into `worldPaths.ts`.
 
+- **2026-12-02: "+ and − only" and harder trails in A Long Way Home** (`claude/project-thread-6nbmtd`).
+  - The user's feedback: progress without × and ÷, and replay harder after beating the game.
+  - "+ and − only" swaps levels 25–40 for new skills (making 100, 3-digit + and −, two mixes)
+    instead of skipping them, so the trail and its scenes stay whole. Blocks skip numbers past 100.
+  - Trails: Harder (band +0.3, +2 problems, 30% from a world ahead), then Faster (also 75% time).
+    "Harder problems" alone barely changes world 1 (its skills top out), hence the look-ahead mix.
+  - Each trail keeps its own progress (`trailProgress`) and pays first-pass coins again; stickers
+    and the menu's stars count the first trip only. No save version bump: new fields default.
+
 ## 2026-12-02: Magpie on the Map uses Easy / Medium / Hard
 
 - Dan's play-test feedback: the "Clues for ages" setting (6–7, 8–9, 10–12) becomes Difficulty

@@ -218,3 +218,9 @@
 .dock-button--coins {
   pointer-events: none;
 }
+
+/* The trail badge (a harder trail) before the world's name. */
+.map__trail {
+  margin-right: 12px;
+  -webkit-text-stroke: 0;
+}

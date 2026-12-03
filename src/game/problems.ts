@@ -46,6 +46,10 @@ export const BASE_SKILL_IDS = [
   'div-1-2-5-10',
   'div-3-4',
   'div-6-9',
+  // Worlds 4 and 5 for "+ and − only": bigger adding and taking away instead of × and ÷.
+  'add-to-100',
+  'add-3digit',
+  'sub-3digit',
 ] as const;
 export type BaseSkillId = (typeof BASE_SKILL_IDS)[number];
 
@@ -90,6 +94,26 @@ export const MIXES = {
     'mul-6-9',
     'div-3-4',
     'div-6-9',
+  ],
+  // "+ and − only" (worlds 4 and 5 without × and ÷).
+  'big-add-sub-review': [
+    'add-to-100',
+    'add-3digit',
+    'add-3digit',
+    'sub-3digit',
+    'sub-3digit',
+    'add-2digit-regroup',
+    'sub-2digit-regroup',
+  ],
+  'add-sub-all': [
+    'add-within-20',
+    'sub-within-20',
+    'missing-addend',
+    'add-2digit-regroup',
+    'sub-2digit-regroup',
+    'add-to-100',
+    'add-3digit',
+    'sub-3digit',
   ],
 } as const satisfies Record<string, readonly BaseSkillId[]>;
 export type MixId = keyof typeof MIXES;
@@ -243,7 +267,88 @@ const GENERATORS: Record<BaseSkillId, Generator> = {
   'div-1-2-5-10': (rng, d) => divTable('div-1-2-5-10', d < 0.4 ? [2, 10] : [1, 2, 5, 10], rng, d),
   'div-3-4': (rng, d) => divTable('div-3-4', [3, 4], rng, d),
   'div-6-9': (rng, d) => divTable('div-6-9', d < 0.4 ? [6, 7] : [6, 7, 8, 9], rng, d),
+
+  // ---- "+ and − only": worlds 4 and 5 ----
+  // Make 100: 30 + _ = 100 when easy; 64 + _ = 100 more often as it gets harder.
+  'add-to-100': (rng, d) => {
+    const ones = rng.next() < 0.2 + 0.8 * d ? rng.int(1, 9) : 0;
+    const tens = rng.int(1, ones ? 8 : 9);
+    return missingAddend('add-to-100', tens * 10 + ones, 100);
+  },
+  // Hundreds: 300 + 400 when easy, 324 + 152 (no carrying) next, then one carry (348 + 135).
+  'add-3digit': (rng, d) => {
+    const stage = threeDigitStage(rng, d);
+    if (stage === 0) {
+      const aH = rng.int(1, 8);
+      const aT = rng.next() < 0.5 ? rng.int(1, 9) : 0;
+      return add('add-3digit', aH * 100 + aT * 10, rng.int(1, 9 - aH) * 100);
+    }
+    const aH = rng.int(1, 7);
+    const bH = rng.int(1, 8 - aH);
+    let aT: number, bT: number, aO: number, bO: number;
+    if (stage === 1) {
+      [aT, bT] = noCarry(rng);
+      [aO, bO] = noCarry(rng);
+    } else if (rng.next() < 0.5) {
+      // Carry from the ones; the tens then stay under 10 with it.
+      aO = rng.int(2, 9);
+      bO = rng.int(11 - aO, 9);
+      aT = rng.int(0, 8);
+      bT = rng.int(0, 8 - aT);
+    } else {
+      // Carry from the tens.
+      aT = rng.int(2, 9);
+      bT = rng.int(11 - aT, 9);
+      [aO, bO] = noCarry(rng);
+    }
+    return add('add-3digit', aH * 100 + aT * 10 + aO, bH * 100 + bT * 10 + bO);
+  },
+  // Hundreds: 700 − 300 when easy, 586 − 243 (no borrowing) next, then one borrow (562 − 237).
+  'sub-3digit': (rng, d) => {
+    const stage = threeDigitStage(rng, d);
+    const aH = rng.int(2, 9);
+    if (stage === 0) {
+      const aT = rng.next() < 0.5 ? rng.int(1, 9) : 0;
+      return sub('sub-3digit', aH * 100 + aT * 10, rng.int(1, aH - 1) * 100);
+    }
+    const bH = rng.int(1, aH - 1);
+    let aT: number, bT: number, aO: number, bO: number;
+    if (stage === 1) {
+      aT = rng.int(1, 9);
+      bT = rng.int(0, aT);
+      aO = rng.int(1, 9);
+      bO = rng.int(0, aO);
+    } else if (rng.next() < 0.5) {
+      // Borrow from the tens (which has one to give).
+      aO = rng.int(0, 8);
+      bO = rng.int(aO + 1, 9);
+      aT = rng.int(1, 9);
+      bT = rng.int(0, aT - 1);
+    } else {
+      // Borrow from the hundreds (bH < aH, so there is one to give).
+      aT = rng.int(0, 8);
+      bT = rng.int(aT + 1, 9);
+      aO = rng.int(1, 9);
+      bO = rng.int(0, aO);
+    }
+    return sub('sub-3digit', aH * 100 + aT * 10 + aO, bH * 100 + bT * 10 + bO);
+  },
 };
+
+/**
+ * Which kind of three-digit problem: 0 whole hundreds and tens, 1 no carrying, 2 one carry.
+ * Each stage starts showing up a little before its third of the difficulty.
+ */
+function threeDigitStage(rng: Rng, d: number): 0 | 1 | 2 {
+  const r = d + (rng.next() - 0.5) * 0.3;
+  return r < 0.34 ? 0 : r < 0.67 ? 1 : 2;
+}
+
+/** Two digits that add to 9 or less. */
+function noCarry(rng: Rng): [number, number] {
+  const a = rng.int(0, 8);
+  return [a, rng.int(0, 9 - a)];
+}
 
 /** Whether a page of `pageSkill` may include a fact made by `factSkill` (a mix covers its parts). */
 export function skillCovers(pageSkill: SkillId, factSkill: BaseSkillId): boolean {

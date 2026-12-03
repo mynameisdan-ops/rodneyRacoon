@@ -103,10 +103,36 @@ export function mulDivMix(level: LevelDef, state: AdaptiveState): PageMix['skill
     }));
 }
 
-/** The page a player gets on a level: size and difficulty from their rating, plus weak facts. */
-export function planPage(level: LevelDef, state: AdaptiveState, rng: Rng): PagePlan {
+/** Harder skills mixed into a page (a harder trail's problems from one world ahead). */
+export interface Stretch {
+  skills: readonly BaseSkillId[];
+  /** The share of the page they take. */
+  share: number;
+}
+
+/**
+ * The page a player gets on a level: size and difficulty from their rating, plus weak facts,
+ * × and ÷ (the parent's setting) and `stretch` problems mixed in.
+ */
+export function planPage(
+  level: LevelDef,
+  state: AdaptiveState,
+  rng: Rng,
+  stretch?: Stretch,
+): PagePlan {
   const rating = Math.min(state.hardest ?? 1, skillRating(state, level.skill));
-  const mixSkills = mulDivMix(level, state);
+  const mulDiv = mulDivMix(level, state);
+  const stretchSkills = (stretch?.skills ?? [])
+    .filter((s) => !skillCovers(level.skill, s) && !mulDiv.some((m) => m.skill === s))
+    .map((skill) => ({
+      skill,
+      difficulty: Math.min(state.hardest ?? 1, skillRating(state, skill)),
+    }));
+  const mixSkills = [...mulDiv, ...stretchSkills];
+  const share = Math.min(
+    CONFIG.trails.maxMixShare,
+    (mulDiv.length ? CONFIG.mulDiv.share : 0) + (stretchSkills.length ? (stretch?.share ?? 0) : 0),
+  );
   // The rating runs from the level's easy end to its top, raised for older players.
   const reach = olderReach(level.skill, state.age);
   const count = Math.round(lerp(level.problems[0], level.problems[1] + reach.problems, rating));
@@ -129,7 +155,7 @@ export function planPage(level: LevelDef, state: AdaptiveState, rng: Rng): PageP
     count,
     difficulty,
     weak,
-    mix: { count: Math.round(count * CONFIG.mulDiv.share), skills: mixSkills },
+    mix: { count: Math.round(count * share), skills: mixSkills },
   };
 }
 

@@ -76,7 +76,9 @@ describe('migrate', () => {
     const out = migrate(structuredClone(save));
     expect(out.lastPlayerId).toBe('a');
     expect(out.audio).toEqual(save.audio);
-    expect(profiles(out)).toEqual([{ ...save.profiles[0], ratedAge: 9 }]);
+    expect(profiles(out)).toEqual([
+      { ...save.profiles[0], ratedAge: 9, addSubOnly: false, trail: 0, trailProgress: {} },
+    ]);
     // The shared math stats start from the old stats and missed facts.
     expect(out.facts.a).toEqual({
       families: { add: { answered: 10, right: 9, firstTry: 7, ms: 31000 } },
@@ -329,6 +331,40 @@ describe('migrate', () => {
         version: 3,
         players: { a: { score: 7 } },
       });
+    });
+
+    it('an older Long Way Home save gets all four operations and the first trail', () => {
+      const raw = structuredClone(v10()) as unknown as {
+        games: Record<string, { players: Record<string, Record<string, unknown>> }>;
+      };
+      const lwh = raw.games['long-way-home']!.players.a!;
+      delete lwh.addSubOnly;
+      delete lwh.trail;
+      delete lwh.trailProgress;
+      expect(migrate(raw).games['long-way-home']!.players.a).toMatchObject({
+        addSubOnly: false,
+        trail: 0,
+        trailProgress: {},
+      });
+    });
+
+    it('keeps the trails and cleans up damaged ones', () => {
+      const raw = structuredClone(v10()) as unknown as {
+        games: Record<string, { players: Record<string, Record<string, unknown>> }>;
+      };
+      const good = { 3: { bestStars: 2, plays: 1, passes: 1, lastPlayedAt: 4 } };
+      Object.assign(raw.games['long-way-home']!.players.a!, {
+        addSubOnly: true,
+        trail: 2,
+        trailProgress: { 1: good, 2: 'junk', 7: good },
+      });
+      expect(migrate(raw).games['long-way-home']!.players.a).toMatchObject({
+        addSubOnly: true,
+        trail: 2,
+        trailProgress: { 1: good },
+      });
+      raw.games['long-way-home']!.players.a!.trail = 9;
+      expect(migrate(raw).games['long-way-home']!.players.a).toMatchObject({ trail: 0 });
     });
 
     it("refuses a game's save from a newer version", () => {

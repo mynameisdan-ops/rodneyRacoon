@@ -11,6 +11,7 @@ it. Randomness comes from the seeded RNG in `rng.ts` (`createRng(seed)`), so tes
 | `session.ts` | The page reducer: answers, second tries, reveals, pause time |
 | `scoring.ts` | `evaluatePage`: pass and stars |
 | `rewards.ts` | Coins for a page (`pageCoins`), combo bursts |
+| `trails.ts` | How a level is played: "+ and − only" swaps, the harder trails (`CONFIG.trails`), trail unlocks |
 | `progress.ts` | Unlocks (strictly in order, or all open), best stars, current level |
 | `shop.ts` | Buying and wearing items |
 | `stats.ts` | The parent's stats: answers by fact family, recent pages, the facts to practise |
@@ -23,7 +24,7 @@ for de-duping and weak-fact tracking; `skill` is the base skill that made it.
 
 1. `problems.ts`: add the id to `BASE_SKILL_IDS` (in its world's group) and a generator to
    `GENERATORS`. `difficulty` runs 0..1 inside the skill: widen ranges as it rises. Answers are
-   whole numbers, never negative, at most 100 so far. A review level is a mix instead: add it to
+   whole numbers, never negative, under 1000 (the pad takes 4 digits). A review level is a mix instead: add it to
    `MIXES` as a list of base skills (list one twice to weight it).
 2. `content/skills.ts`: the age the skill is typically mastered at, and its name in the parent's
    stats (`SKILL_LABEL`); TypeScript requires both.

@@ -2,12 +2,19 @@ import { useCallback, useMemo, useState } from 'react';
 import { avatarForProfile } from '../../art/hero/avatar';
 import { getCutScene } from '../../content/cutscenes';
 import { getLevel } from '../../content/levels';
-import { applyPage, planPage, type Answer, type PagePlan } from '../../game/adaptive';
+import { applyPage, type Answer, type PagePlan } from '../../game/adaptive';
 import { isUnlocked, recordPlay } from '../../game/progress';
 import { pageCoins, type CoinReward } from '../../game/rewards';
 import { createRng, randomSeed } from '../../game/rng';
 import type { PageEvaluation } from '../../game/scoring';
 import { recordStats } from '../../game/stats';
+import {
+  isTrailOpen,
+  planTrailPage,
+  playedLevel,
+  TRAIL_COUNT,
+  trailSeconds,
+} from '../../game/trails';
 import { CutSceneScreen } from '../../screens/CutSceneScreen';
 import { PageScreen } from '../../screens/PageScreen';
 import { ResultsScreen } from '../../screens/ResultsScreen';
@@ -15,7 +22,7 @@ import { StickerBook } from '../../screens/StickerBook';
 import { TrailMap } from '../../screens/TrailMap';
 import { WorldsMap } from '../../screens/WorldsMap';
 import type { GameProps } from '../../suite/contract';
-import { asProfile, factAnswers, type LwhSave } from './save';
+import { asProfile, factAnswers, progressOn, withProgressOn, type LwhSave } from './save';
 
 /** A Long Way Home's own screens (the suite's main menu is outside). */
 export type LwhScreen =
@@ -55,6 +62,18 @@ export default function LongWayHome({
   devStart,
 }: Props) {
   const profile = useMemo(() => asProfile(player, save), [player, save]);
+  const { trail } = profile;
+  // The maps show the trail being walked; stickers come from the first trip home.
+  const trailProfile = useMemo(
+    () => ({ ...profile, progress: progressOn(profile, trail) }),
+    [profile, trail],
+  );
+  const openTrails = useMemo(
+    () =>
+      Array.from({ length: TRAIL_COUNT }, (_, t) => isTrailOpen(t, (n) => progressOn(profile, n))),
+    [profile],
+  );
+  const pickTrail = useCallback((next: number) => update((s) => ({ ...s, trail: next })), [update]);
   const [screen, setScreen] = useState<LwhScreen>(() => devStart ?? { name: 'map' });
 
   const play = useCallback(
@@ -62,7 +81,7 @@ export default function LongWayHome({
       const level = getLevel(levelId);
       if (!level) return;
       // The plan is fixed when the page starts, from the player's current ratings.
-      const plan = planPage(level, profile, createRng(randomSeed()));
+      const { plan } = planTrailPage(level, profile, createRng(randomSeed()));
       setScreen({ name: 'page', levelId, attempt: Date.now(), plan });
     },
     [profile],
@@ -72,32 +91,35 @@ export default function LongWayHome({
   const levelId = screen.name === 'page' ? screen.levelId : undefined;
   const finish = useCallback(
     (evaluation: PageEvaluation, answers: Answer[]) => {
-      const level = levelId === undefined ? undefined : getLevel(levelId);
-      if (!level) return;
+      const written = levelId === undefined ? undefined : getLevel(levelId);
+      if (!written) return;
+      const level = playedLevel(written, profile);
       const now = Date.now();
+      const onTrail = progressOn(profile, trail);
+      // Stickers come from the first trip home; a harder trail pays its own first-pass coins.
       const newSticker = evaluation.passed && (profile.progress[level.id]?.passes ?? 0) === 0;
-      const reward = pageCoins(answers, evaluation, profile.progress[level.id], level.boss);
+      const reward = pageCoins(answers, evaluation, onTrail[level.id], level.boss);
       const adaptive = applyPage(profile, level, evaluation, answers, now);
       update((s) => ({
-        ...s,
+        ...withProgressOn(s, trail, recordPlay(progressOn(s, trail), level.id, evaluation, now)),
         ratedAge: player.age,
         ratings: adaptive.ratings,
         weakFacts: adaptive.weakFacts,
-        progress: recordPlay(s.progress, level.id, evaluation, now),
         stats: recordStats(s.stats, level.id, evaluation, answers, now),
       }));
       earn(reward.total);
       logFacts(factAnswers(answers));
       setScreen({ name: 'results', levelId: level.id, evaluation, reward, newSticker });
     },
-    [levelId, profile, player.age, update, earn, logFacts],
+    [levelId, profile, trail, player.age, update, earn, logFacts],
   );
 
   switch (screen.name) {
     case 'map':
       return (
         <TrailMap
-          profile={profile}
+          profile={trailProfile}
+          trail={trail}
           initialWorld={screen.worldId}
           saveFailed={saveFailed}
           muted={muted}
@@ -121,16 +143,20 @@ export default function LongWayHome({
     case 'worlds':
       return (
         <WorldsMap
-          profile={profile}
+          profile={trailProfile}
           from={screen.from}
+          trail={trail}
+          openTrails={openTrails}
+          onTrail={pickTrail}
           onOpenWorld={(worldId) => setScreen({ name: 'map', worldId })}
           onHome={exit}
         />
       );
 
     case 'page': {
-      const level = getLevel(screen.levelId);
-      if (!level) return null;
+      const written = getLevel(screen.levelId);
+      if (!written) return null;
+      const level = playedLevel(written, profile);
       return (
         <PageScreen
           key={screen.attempt}
@@ -139,7 +165,7 @@ export default function LongWayHome({
           autoSubmit={profile.autoSubmit}
           blocks={profile.blocks}
           blocksDelay={profile.blocksDelay}
-          pageSeconds={profile.pageSeconds}
+          pageSeconds={trailSeconds(profile.pageSeconds, trail)}
           plan={screen.plan}
           onFinish={finish}
           onQuit={toMap}
@@ -171,19 +197,27 @@ export default function LongWayHome({
       if (!level || !scene) return null;
       const next = getLevel(level.id + 1);
       const nextOpen =
-        next !== undefined && isUnlocked(profile.progress, next.id, profile.unlockAll);
+        next !== undefined && isUnlocked(trailProfile.progress, next.id, profile.unlockAll);
       // After a world's last level, the overview shows the hero walking on to the next world.
       const newWorld = next !== undefined && next.world !== level.world;
+      // Home at the end of a trail: the next, harder trail opens.
+      const nextTrail = next === undefined && openTrails[trail + 1] === true ? trail + 1 : null;
       return (
         <CutSceneScreen
           level={level}
           scene={scene}
           avatar={avatarForProfile(profile)}
-          hasNext={nextOpen}
-          nextLabel={newWorld ? 'Next world ▶' : 'Next level ▶'}
-          onNext={() =>
-            newWorld ? setScreen({ name: 'worlds', from: level.world }) : next && play(next.id)
+          hasNext={nextOpen || nextTrail !== null}
+          nextLabel={
+            nextTrail !== null ? 'Harder trail ▶' : newWorld ? 'Next world ▶' : 'Next level ▶'
           }
+          onNext={() => {
+            if (nextTrail !== null) {
+              pickTrail(nextTrail);
+              setScreen({ name: 'worlds' });
+            } else if (newWorld) setScreen({ name: 'worlds', from: level.world });
+            else if (next) play(next.id);
+          }}
           onMap={() => setScreen({ name: 'map', worldId: level.world })}
         />
       );

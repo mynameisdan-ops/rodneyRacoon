@@ -2,6 +2,8 @@ import { LEVELS } from '../../content/levels';
 import { SKILL_LABEL } from '../../content/skills';
 import { CONFIG } from '../../game/config';
 import { isPassed, totalStars } from '../../game/progress';
+import { TRAIL_COUNT } from '../../game/trails';
+import { TRAILS } from '../../content/levels';
 import { overall, skillRows, weakestFacts } from '../../game/stats';
 import type { PlayerView } from '../../suite/contract';
 import { percent, seconds, when } from '../../ui/format';
@@ -60,14 +62,25 @@ export function LwhSettings({ save, update }: { save: LwhSave; update(next: LwhS
         onPick={(hardest) => set({ hardest })}
       />
       <Choices
-        label="× and ÷"
-        value={save.mixMulDiv}
+        label="Math"
+        value={save.addSubOnly}
         options={[
-          { value: false, text: 'In their levels' },
-          { value: true, text: 'In every page' },
+          { value: false, text: '+ − × ÷' },
+          { value: true, text: '+ and − only' },
         ]}
-        onPick={(mixMulDiv) => set({ mixMulDiv })}
+        onPick={(addSubOnly) => set({ addSubOnly })}
       />
+      {!save.addSubOnly && (
+        <Choices
+          label="× and ÷"
+          value={save.mixMulDiv}
+          options={[
+            { value: false, text: 'In their levels' },
+            { value: true, text: 'In every page' },
+          ]}
+          onPick={(mixMulDiv) => set({ mixMulDiv })}
+        />
+      )}
       <Choices
         label="Blocks"
         value={save.blocks}
@@ -90,7 +103,10 @@ export function LwhSettings({ save, update }: { save: LwhSave; update(next: LwhS
       )}
       <p className="settings__note">
         Difficulty adapts inside each level, never above Hardest. Blocks show how each problem
-        works, after a wait so the problem is tried first (try 90 s per page with them).
+        works, after a wait so the problem is tried first (try 90 s per page with them). With + and
+        − only, worlds 4 and 5 play bigger adding and taking away (making 100, then three-digit
+        numbers) instead of × and ÷. After the trip home, a Harder trail opens on the world map
+        (harder problems, some from a world ahead), then a Faster one (less time).
       </p>
     </>
   );
@@ -101,7 +117,16 @@ export function LwhProgress({ player: view, save }: { player: PlayerView; save: 
   const rows = skillRows(player.stats);
   const all = overall(player.stats);
   const passed = LEVELS.filter((l) => isPassed(player.progress, l.id)).length;
-  const pages = Object.values(player.progress).reduce((n, p) => n + p.plays, 0);
+  // The harder trails started so far, with how far along each is.
+  const trails = Array.from({ length: TRAIL_COUNT - 1 }, (_, i) => i + 1)
+    .map((t) => ({
+      t,
+      passed: LEVELS.filter((l) => isPassed(save.trailProgress[t] ?? {}, l.id)).length,
+    }))
+    .filter((r) => r.passed > 0);
+  const pages = [player.progress, ...Object.values(save.trailProgress)]
+    .flatMap((m) => Object.values(m))
+    .reduce((n, p) => n + p.plays, 0);
   const weak = weakestFacts(player.weakFacts);
   const recent = player.stats.recent.slice(0, 10);
 
@@ -110,6 +135,13 @@ export function LwhProgress({ player: view, save }: { player: PlayerView; save: 
       <div className="progress__summary">
         <Stat label="Levels passed" value={`${passed} / ${LEVELS.length}`} />
         <Stat label="Stars" value={`★ ${totalStars(player.progress)}`} />
+        {trails.map((r) => (
+          <Stat
+            key={r.t}
+            label={`${TRAILS[r.t]?.name} trail`}
+            value={`${r.passed} / ${LEVELS.length}`}
+          />
+        ))}
         <Stat label="Pages played" value={`${pages}`} />
         <Stat label="Right" value={all.answered ? percent(all.right) : '–'} />
         <Stat label="Per answer" value={all.answered ? seconds(all.seconds) : '–'} />

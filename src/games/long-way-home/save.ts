@@ -9,6 +9,7 @@ import {
   type SkillId,
 } from '../../game/problems';
 import type { LevelProgress, ProgressMap } from '../../game/progress';
+import { clampTrail, TRAIL_COUNT } from '../../game/trails';
 import { emptyStats, type PageRecord, type PlayerStats, type SkillStats } from '../../game/stats';
 import type { FactAnswer, FactFamily, PlayerView } from '../../suite/contract';
 
@@ -43,10 +44,28 @@ export interface LwhSave {
   blocksDelay: number;
   /** For the parent: answers by skill and recent pages. */
   stats: PlayerStats;
+  /** A parent setting: only adding and taking away (× and ÷ levels play bigger + and −). */
+  addSubOnly: boolean;
+  /** The trail being walked: 0 is the first trip home, later ones replay it harder. */
+  trail: number;
+  /** Progress on the later trails, by trail number (trail 0's is `progress`). */
+  trailProgress: Record<number, ProgressMap>;
 }
 
 /** What the game's screens read: the shared player and this game's save in one record. */
 export type Profile = PlayerView & LwhSave;
+
+/** A trail's progress (trail 0 is the first trip, kept in `progress`). */
+export function progressOn(save: Pick<LwhSave, 'progress' | 'trailProgress'>, trail: number) {
+  return trail === 0 ? save.progress : (save.trailProgress[trail] ?? {});
+}
+
+/** The save with a trail's progress replaced. */
+export function withProgressOn(save: LwhSave, trail: number, progress: ProgressMap): LwhSave {
+  return trail === 0
+    ? { ...save, progress }
+    : { ...save, trailProgress: { ...save.trailProgress, [trail]: progress } };
+}
 
 /** The player and their save as one record. Ratings built for another age don't count. */
 export function asProfile(player: PlayerView, save: LwhSave): Profile {
@@ -72,12 +91,23 @@ export function emptyLwhSave(player: Pick<PlayerView, 'age'>): LwhSave {
     blocks: false,
     blocksDelay: CONFIG.blocks.delaySeconds,
     stats: emptyStats(),
+    addSubOnly: false,
+    trail: 0,
+    trailProgress: {},
   };
 }
 
 /** "Start over": levels, stars, stickers, difficulty and stats go; settings stay. */
 export function resetLwhSave(save: LwhSave): LwhSave {
-  return { ...save, progress: {}, ratings: {}, weakFacts: [], stats: emptyStats() };
+  return {
+    ...save,
+    progress: {},
+    ratings: {},
+    weakFacts: [],
+    stats: emptyStats(),
+    trail: 0,
+    trailProgress: {},
+  };
 }
 
 /**
@@ -86,12 +116,12 @@ export function resetLwhSave(save: LwhSave): LwhSave {
  */
 export function migrateLwhSave(raw: unknown, _fromVersion: number, player: PlayerView): LwhSave {
   if (!isObject(raw)) return emptyLwhSave(player);
-  const progress: ProgressMap = {};
-  if (isObject(raw.progress)) {
-    for (const [key, value] of Object.entries(raw.progress)) {
-      const id = Number(key);
-      const p = sanitizeLevelProgress(value);
-      if (Number.isInteger(id) && id > 0 && p) progress[id] = p;
+  const progress = sanitizeProgress(raw.progress);
+  const trailProgress: Record<number, ProgressMap> = {};
+  if (isObject(raw.trailProgress)) {
+    for (let trail = 1; trail < TRAIL_COUNT; trail++) {
+      const p = sanitizeProgress(raw.trailProgress[trail]);
+      if (Object.keys(p).length > 0) trailProgress[trail] = p;
     }
   }
   // An old profile kept its ratings with its age, which is the player's age now.
@@ -113,7 +143,21 @@ export function migrateLwhSave(raw: unknown, _fromVersion: number, player: Playe
     blocks: raw.blocks === true,
     blocksDelay: oneOf(raw.blocksDelay, CONFIG.blocks.delayChoices, CONFIG.blocks.delaySeconds),
     stats: sanitizeStats(raw.stats),
+    addSubOnly: raw.addSubOnly === true,
+    trail: clampTrail(raw.trail),
+    trailProgress,
   };
+}
+
+function sanitizeProgress(raw: unknown): ProgressMap {
+  const progress: ProgressMap = {};
+  if (!isObject(raw)) return progress;
+  for (const [key, value] of Object.entries(raw)) {
+    const id = Number(key);
+    const p = sanitizeLevelProgress(value);
+    if (Number.isInteger(id) && id > 0 && p) progress[id] = p;
+  }
+  return progress;
 }
 
 const FAMILY: Record<Problem['op'], FactFamily> = {

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { playSfx } from '../audio/engine';
 import { useMusic } from '../audio/hooks';
-import { LEVELS, WORLDS, getLevel } from '../content/levels';
+import { LEVELS, TRAILS, WORLDS, getLevel } from '../content/levels';
 import { currentLevel, isPassed, isUnlocked, totalStars } from '../game/progress';
 import type { Profile } from '../games/long-way-home/save';
 import { avatarForProfile } from '../art/hero/avatar';
@@ -14,6 +14,10 @@ interface Props {
   profile: Profile;
   /** The world the hero just finished: he walks from there to the next one. */
   from?: number;
+  /** The trail being walked, and which trails are open (the picker shows once a second is). */
+  trail?: number;
+  openTrails?: readonly boolean[];
+  onTrail?: (trail: number) => void;
   onOpenWorld: (worldId: number) => void;
   /** Back to the main menu. */
   onHome: () => void;
@@ -45,7 +49,15 @@ function heroSpot(stop: number): Point {
   return stop > CARDS.length ? [x - 150, y - 20] : [x - THUMB_W / 2 - 70, y - 40];
 }
 
-export function WorldsMap({ profile, from, onOpenWorld, onHome }: Props) {
+export function WorldsMap({
+  profile,
+  from,
+  trail = 0,
+  openTrails = [],
+  onTrail,
+  onOpenWorld,
+  onHome,
+}: Props) {
   const { progress, unlockAll } = profile;
   const home = isPassed(progress, LAST_ID);
   // The hero's stop: the world he is up to, or home (one past the last world) at the end.
@@ -65,8 +77,8 @@ export function WorldsMap({ profile, from, onOpenWorld, onHome }: Props) {
   }, [here, from]);
 
   const [hx, hy] = heroSpot(stop);
-  const trail = [...CARDS, HOME];
-  const trailPath = trail.map(([x, y], i) => `${i ? 'L' : 'M'} ${x} ${y}`).join(' ');
+  const path = [...CARDS, HOME];
+  const trailPath = path.map(([x, y], i) => `${i ? 'L' : 'M'} ${x} ${y}`).join(' ');
 
   return (
     <div className="worlds">
@@ -152,6 +164,30 @@ export function WorldsMap({ profile, from, onOpenWorld, onHome }: Props) {
           </button>
         );
       })}
+
+      {onTrail && openTrails.filter(Boolean).length > 1 && (
+        <div className="worlds__trails" role="radiogroup" aria-label="Trail">
+          {TRAILS.map((t, i) => (
+            <button
+              key={t.name}
+              type="button"
+              role="radio"
+              aria-checked={i === trail}
+              className={`trail-pick ${i === trail ? 'trail-pick--on' : ''}`}
+              disabled={openTrails[i] !== true}
+              onClick={() => {
+                playSfx('tap');
+                onTrail(i);
+              }}
+            >
+              <span className="trail-pick__icon" aria-hidden>
+                {openTrails[i] ? t.icon : '🔒'}
+              </span>
+              {t.name}
+            </button>
+          ))}
+        </div>
+      )}
 
       <div className="worlds__hero" style={{ transform: `translate(${hx}px, ${hy}px)` }}>
         <Hero

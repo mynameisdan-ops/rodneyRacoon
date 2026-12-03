@@ -84,12 +84,32 @@ export const CONFIG = {
     /** ...but always at least these (the easiest tables). */
     always: ['mul-0-1-2-10', 'div-1-2-5-10'],
   },
+  /**
+   * The trails home (Dec 2026 feedback). Trail 0 is the first trip; passing the last level on a
+   * trail opens the next one, which replays all 40 levels harder. Per trail: `bandUp` raises
+   * each level's difficulty band, `extraProblems` lengthens the page, `stretchShare` of the
+   * page comes from the level one world ahead (`stretchAhead` levels on), and `timeScale`
+   * shortens the timer.
+   */
+  trails: {
+    list: [
+      { bandUp: 0, extraProblems: 0, stretchShare: 0, timeScale: 1 },
+      { bandUp: 0.3, extraProblems: 2, stretchShare: 0.3, timeScale: 1 },
+      { bandUp: 0.3, extraProblems: 2, stretchShare: 0.3, timeScale: 0.75 },
+    ],
+    stretchAhead: 8,
+    /** Mixed-in problems (× and ÷ plus stretch) take at most this share of a page. */
+    maxMixShare: 0.5,
+  },
   /** The parent's stats: how many recent pages to remember per player. */
   recentPages: 20,
   /** The suite around the games (main menu, shared wallet, shared math stats). */
   suite: {
     /** Coins a game's `earn()` actually adds, per coin it asks for (keeps the wallet fair). */
-    coinRate: { 'long-way-home': 1, 'crunchy-numbers': 1, 'magpie-map': 1 } as Record<string, number>,
+    coinRate: { 'long-way-home': 1, 'crunchy-numbers': 1, 'magpie-map': 1 } as Record<
+      string,
+      number
+    >,
     /** Missed facts kept for the parent's Math tab. */
     missedKept: 40,
   },
