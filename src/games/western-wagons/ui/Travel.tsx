@@ -2,11 +2,12 @@ import { Hero } from '../../../art/hero/Hero';
 import { avatarForProfile } from '../../../art/hero/avatar';
 import { Rodney } from '../../../art/rodney/Rodney';
 import type { PlayerView } from '../../../suite/contract';
-import { Backdrop } from '../art/Backdrop';
+import { Backdrop, lightFor } from '../art/Backdrop';
 import { FamilyMember } from '../art/Family';
 import { EnergyFace, ItemIcon, MapIcon } from '../art/Icons';
 import { Wagon } from '../art/Wagon';
 import { STOPS } from '../content/stops';
+import { DIARY } from '../content/story';
 import type { Pace, Rations } from '../logic/config';
 import { canHunt } from '../logic/hunt';
 import { dateText, regionAt, stopAt, TRAIL_MILES } from '../logic/route';
@@ -52,12 +53,20 @@ export function Travel({ trip, player, rolling, onRoll, onTrip, onHunt, onMap, o
   const region = regionAt(trip.next);
   const next = stopAt(trip.next);
   const left = Math.max(0, Math.round(next.mile - trip.mile));
+  const prevMile = trip.next > 0 ? stopAt(trip.next - 1).mile : 0;
   const easy = trip.difficulty === 'easy';
   const days = foodDays(trip);
   const avatar = avatarForProfile(player);
+  const lines = DIARY[region];
+  const diary = lines[Math.floor(trip.day / 6) % lines.length]!;
   return (
     <div className={rolling ? 'ww-travel ww-rolling' : 'ww-travel'}>
-      <Backdrop region={region} />
+      <Backdrop
+        region={region}
+        light={lightFor(trip.next)}
+        ahead={next.id}
+        near={Math.round(Math.max(0, 1 - left / Math.max(1, next.mile - prevMile)) * 10) / 10}
+      />
       <div className="ww-top">
         <button type="button" className="ww-btn ww-btn--small" onClick={onHome} aria-label="Home">
           ⌂
@@ -74,6 +83,11 @@ export function Travel({ trip, player, rolling, onRoll, onTrip, onHunt, onMap, o
         <button type="button" className="ww-btn ww-btn--small" onClick={onMap} aria-label="Map">
           <MapIcon size={48} />
         </button>
+      </div>
+
+      <div className="ww-diary" key={diary}>
+        <span className="ww-diary__date">Grandma June’s diary</span>
+        {diary}
       </div>
 
       <div className="ww-caravan">

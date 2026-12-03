@@ -41,6 +41,7 @@ import { Hunt } from './Hunt';
 import { StopScreen } from './Stop';
 import { Store } from './Store';
 import { Travel } from './Travel';
+import { PlaceCard } from './PlaceCard';
 import './ww.css';
 
 /** Real milliseconds a trail day takes while the wagon rolls. */
@@ -308,22 +309,10 @@ export default function WagonGame(props: GameProps<WagonSave> & { devStart?: Wag
         </div>
       )}
       {overlay?.kind === 'card' && (
-        <div className="ww-overlay">
-          <div className="ww-card ww-cardview">
-            <FactCard
-              card={STOPS.find((s) => s.id === overlay.id)!.card}
-              title={STOPS.find((s) => s.id === overlay.id)!.name}
-            />
-            <button
-              type="button"
-              className="ww-btn ww-btn--go"
-              onClick={() => setOverlay(trip?.started ? { kind: 'map' } : null)}
-              autoFocus
-            >
-              OK ▶
-            </button>
-          </div>
-        </div>
+        <PlaceCard
+          id={overlay.id}
+          onClose={() => setOverlay(trip?.started ? { kind: 'map' } : null)}
+        />
       )}
     </div>
   );
