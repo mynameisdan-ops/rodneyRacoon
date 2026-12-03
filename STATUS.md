@@ -40,6 +40,8 @@ are playable with rewards, audio and parent settings.
   from Missouri to Oregon with sourced fact cards, river crossings, hunting and store math
   (`src/games/western-wagons/CLAUDE.md`). Needs a play-test with the kids: trip length, how
   often events come, store math difficulty.
+  Dec 3 (on `claude/project-thread-d8edrs`): richer backdrops and models, a family story at
+  each stop, Grandma June's diary on the trail, and a Real place card with a credited photo.
 
 - **On `main`:** M0–M7b, M9 and most of M10. All 40 levels with cut scenes; adaptive difficulty;
   a danger chasing the hero on each page; the world overview; coins, the 21-item shop and the

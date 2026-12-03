@@ -135,3 +135,13 @@ settings). The design is in `docs/PLAN.md`; the current snapshot is in `STATUS.m
   every credit with its Commons page. A test checks every credit's license and file.
 - Where no good photo was found, the drawn picture stays.
 
+
+## 2026-12-03: Western Wagons gets richer art, a family story and real places
+
+- Dan asked for more detailed, varied backgrounds and models, real-life pictures and references,
+  and more storytelling. Backdrops gained layered ridges, bluffs, herds, far wagon trains,
+  flowers, rocks and three lights (one per stretch); the next landmark rises on the horizon.
+  The wagon, oxen (yokes, bows, coats), family (bonnets, goad, rag doll) and landmarks are redrawn.
+- Each stop has a short family story (`content/story.ts`) and Grandma June's diary lines show on
+  the trail. A pinned "Real place" snapshot opens a card with a Commons photo (credited like
+  Magpie's), the fact, a longer `learn` text and an emigrant's words, all from the cards' sources.
