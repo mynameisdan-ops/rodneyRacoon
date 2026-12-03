@@ -1303,5 +1303,317 @@ export const PHOTO_CREDITS: Record<string, PhotoCredit> = {
     "license": "CC0",
     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "page": "https://commons.wikimedia.org/wiki/File:Chateau_Frontenac_at_dusk_in_Quebec_City.jpg"
+  },
+  "animal:giraffe": {
+    "file": "animal-giraffe.webp",
+    "alt": "Three giraffes on the savanna",
+    "author": "Byrdyak",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Three_giraffes_01.jpg"
+  },
+  "founded1070": {
+    "file": "founded1070.webp",
+    "alt": "The old red walls of Marrakesh",
+    "author": "puffin11k from Mirfield, UK",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:City_Walls_Marrakech_(348957920).jpg"
+  },
+  "victoriafalls": {
+    "file": "victoriafalls.webp",
+    "alt": "Victoria Falls from the air",
+    "author": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Cataratas_Victoria,_Zambia-Zimbabue,_2018-07-27,_DD_05.jpg"
+  },
+  "davidlivingstone": {
+    "file": "davidlivingstone.webp",
+    "alt": "The David Livingstone statue at Victoria Falls",
+    "author": "Ninaras",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Livingstone_statue_at_Victoria_Falls,_Zimbabwean_side.jpg"
+  },
+  "island:eastafrica": {
+    "file": "island-eastafrica.webp",
+    "alt": "Madagascar seen from space",
+    "author": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Satellite_image_of_Madagascar_in_September_2003.jpg"
+  },
+  "mudmosques": {
+    "file": "mudmosques.webp",
+    "alt": "A mud-brick mosque in Timbuktu",
+    "author": "KaTeznik",
+    "license": "CC BY-SA 2.0 fr",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Djingareiber_cour.jpg"
+  },
+  "manuscripts": {
+    "file": "manuscripts.webp",
+    "alt": "Old pages of a Timbuktu manuscript",
+    "author": "Elias Altmimi",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Timbuktu-manuscripts-astronomy-mathematics.jpg"
+  },
+  "fuji": {
+    "file": "fuji.webp",
+    "alt": "Snowy Mount Fuji at sunrise",
+    "author": "Romain Guy from San Francisco, USA",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Mount_Fuji_at_sunset,_March_2025.jpg"
+  },
+  "bullettrain": {
+    "file": "bullettrain.webp",
+    "alt": "A Shinkansen bullet train",
+    "author": "Dllu",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Line_scan_photo_of_Shinkansen_N700A_Series_Set_G13_in_2017,_car_16.png"
+  },
+  "sejong": {
+    "file": "sejong.webp",
+    "alt": "The statue of King Sejong in Seoul",
+    "author": "Republic of Korea",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Statue_of_King_Sejong.jpg"
+  },
+  "eiffel1889": {
+    "file": "eiffel1889.webp",
+    "alt": "The Eiffel Tower in 1889",
+    "author": "Louis-Emile Durandelle",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Louis-Emile_Durandelle,_The_Eiffel_Tower_-_State_of_the_Construction,_1888.jpg"
+  },
+  "doubledecker": {
+    "file": "doubledecker.webp",
+    "alt": "A red double-decker bus in London",
+    "author": "Acabashi",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bus_RT3871_Epping-Ongar-Railway_North_Weald_Station_Essex_England.jpg"
+  },
+  "gladiators": {
+    "file": "gladiators.webp",
+    "alt": "Inside the Colosseum",
+    "author": "Erik Drost",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Colosseum_Arena_(5986632567).jpg"
+  },
+  "boot": {
+    "file": "boot.webp",
+    "alt": "Italy seen from space",
+    "author": "Jacques Descloitres, MODIS Rapid Response Team, NASA/GSFC",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Satellite_image_of_Italy_in_March_2003.jpg"
+  },
+  "berlinwall": {
+    "file": "berlinwall.webp",
+    "alt": "A painted piece of the Berlin Wall",
+    "author": "Pudelek (Marcin Szala)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Berlin_Wall_near_East_Side_Gallery.JPG"
+  },
+  "amundsen": {
+    "file": "amundsen.webp",
+    "alt": "Amundsen's team at the South Pole in 1911",
+    "author": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Roald_Amundsen_and_Helmer_Hanssen_make_observations_at_the_South_Pole,_1911_(6890566753,_restored_version).jpg"
+  },
+  "animal:baldeagle": {
+    "file": "animal-baldeagle.webp",
+    "alt": "A bald eagle",
+    "author": "AngMoKio",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Weisskopf_Seeadler_haliaeetus_leucocephalus_8_amk.jpg"
+  },
+  "isthmus": {
+    "file": "isthmus.webp",
+    "alt": "Panama seen from space",
+    "author": "Jeff Schmaltz, MODIS Rapid Response Team, NASA/GSFC",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Satellite_image_of_Panama_in_March_2003.jpg"
+  },
+  "canal1914": {
+    "file": "canal1914.webp",
+    "alt": "Workers digging the Panama Canal",
+    "author": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Labourers_at_work_on_the_panama_canal_at_Culebra_Cut_1904.jpg"
+  },
+  "oldcars": {
+    "file": "oldcars.webp",
+    "alt": "An old red car in Havana",
+    "author": "Dudva",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Classic_car_in_Havana.jpg"
+  },
+  "havanaforts": {
+    "file": "havanaforts.webp",
+    "alt": "Morro Castle at the mouth of Havana harbor",
+    "author": "Edicion Jordi, Havana (publisher)",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Habana_-_Castillo_del_Morro_(1914).jpg"
+  },
+  "quebec:maplesyrup": {
+    "file": "quebec-maplesyrup.webp",
+    "alt": "A sugar shack where maple sap is boiled",
+    "author": "Michel Rathwell from Cornwall, Canada",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sand_Road_Maple_Sugar_Farm_(13789389185).jpg"
+  },
+  "reggae": {
+    "file": "reggae.webp",
+    "alt": "A statue of Bob Marley in Kingston",
+    "author": "Avda",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bob_Marley_-_Statue_-_Kingston_-_Jamaica.jpg"
+  },
+  "southofcuba": {
+    "file": "southofcuba.webp",
+    "alt": "Jamaica seen from space",
+    "author": "Jacques Descloitres, MODIS Land Rapid Response Team, NASA/GSFC",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Satellite_image_of_Jamaica_in_November_2001.jpg"
+  },
+  "yucatan": {
+    "file": "yucatan.webp",
+    "alt": "A cenote, a pool in the rock of the Yucatán",
+    "author": "Bernard DUPONT",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Cenote_Zaci_Yucatan_2008.jpg"
+  },
+  "animal:toucan": {
+    "file": "animal-toucan.webp",
+    "alt": "A toucan",
+    "author": "Giles Laurent",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:006_Toco_toucan_in_Encontro_das_%C3%81guas_State_Park_Photo_by_Giles_Laurent.jpg"
+  },
+  "sugarloaf": {
+    "file": "sugarloaf.webp",
+    "alt": "The cable car to Sugarloaf Mountain",
+    "author": "Diego Baravelli",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bondinho_do_P%C3%A3o_de_A%C3%A7%C3%BAcar_by_Diego_Baravelli.jpg"
+  },
+  "inca": {
+    "file": "inca.webp",
+    "alt": "A fitted Inca stone wall at Machu Picchu",
+    "author": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Machu_Picchu,_Per%C3%BA,_2015-07-30,_DD_43.JPG"
+  },
+  "highequator": {
+    "file": "highequator.webp",
+    "alt": "Quito among the mountains",
+    "author": "Ymblanter",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Quito_Panorama_of_El_Panecillo_from_Calle_Cuenca.jpg"
+  },
+  "meetingwaters": {
+    "file": "meetingwaters.webp",
+    "alt": "The dark and light rivers meeting near Manaus",
+    "author": "Ana Claudia Jatahy - MTUR",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Meeting_of_Waters_(Manaus).jpg"
+  },
+  "highlapaz": {
+    "file": "highlapaz.webp",
+    "alt": "A cable car above La Paz",
+    "author": "Parallelepiped09",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mi_Teleferico_small.jpg"
+  },
+  "titicaca": {
+    "file": "titicaca.webp",
+    "alt": "A floating reed island on Lake Titicaca",
+    "author": "PIERRE ANDRE LECLERCQ",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Le_Lac_Titicaca_et_les_%C3%AEles_flottantes_des_Uros.-_P%C3%A9rou_(9).jpg"
+  },
+  "tiwanaku": {
+    "file": "tiwanaku.webp",
+    "alt": "The carved Gate of the Sun at Tiwanaku",
+    "author": "Marc Davis",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bolivia_-_Gate_of_the_Sun_detail_-_Tiwanaku_or_Tiahuanaco_02.jpg"
+  },
+  "goldmuseum": {
+    "file": "goldmuseum.webp",
+    "alt": "The golden Muisca raft",
+    "author": "Tisquesusa",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Muisca_raft_-_detail_-_Museo_del_Oro,_Bogot%C3%A1.jpg"
+  },
+  "twoislands": {
+    "file": "twoislands.webp",
+    "alt": "New Zealand seen from space",
+    "author": "Jacques Descloitres, MODIS Land Rapid Response Team at NASA GSFC",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Satellite_image_of_New_Zealand_in_December_2002.jpg"
+  },
+  "coldest": {
+    "file": "coldest.webp",
+    "alt": "The icy land of Antarctica",
+    "author": "NASA/Christy Hansen",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "page": "https://commons.wikimedia.org/wiki/File:A_view_of_Antarctica%E2%80%99s_ice_sheet_and_mountains.jpeg"
+  },
+  "levuka": {
+    "file": "levuka.webp",
+    "alt": "The old main street of Levuka",
+    "author": "Anton Leddin",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:BeachStreetLevuka.jpg"
+  },
+  "remoteisland": {
+    "file": "remoteisland.webp",
+    "alt": "The rocky coast of Rapa Nui",
+    "author": "TravelingOtter",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Southeast_Coast_-_Easter_Island_(5955841841).jpg"
+  },
+  "state50": {
+    "file": "state50.webp",
+    "alt": "Iolani Palace in Honolulu",
+    "author": "Unknown author",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Iolani_Palace_(1328).JPG"
   }
 };

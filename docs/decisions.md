@@ -127,9 +127,9 @@ settings). The design is in `docs/PLAN.md`; the current snapshot is in `STATUS.m
 
 ## 2026-12-03: Magpie on the Map gets real photos
 
-- Dan asked for real-life photos of the places and facts. 161 photos from Wikimedia Commons (one
+- Dan asked for real-life photos of the places and facts. 200 photos from Wikimedia Commons (one
   per place and lesson key, each picked by eye for the right subject), all CC0, public domain,
-  CC BY or CC BY-SA; NC, ND, GFDL-only and GPL files were left out. Shrunk to 760x570 WebP (8.6 MB)
+  CC BY or CC BY-SA; NC, ND, GFDL-only and GPL files were left out. Shrunk to 760x570 WebP (11 MB)
   and stored in `src/games/magpie-map/photos/`, so the app stays offline.
 - Each photo shows its author and license under it, and Settings, a player, Magpie, Progress lists
   every credit with its Commons page. A test checks every credit's license and file.

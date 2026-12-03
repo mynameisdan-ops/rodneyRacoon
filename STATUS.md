@@ -32,7 +32,7 @@ are playable with rewards, audio and parent settings.
 - **Magpie on the Map (on `main`):** the world-geography detective game: 60 sourced places,
   6 regions × 5 cases, Easy / Medium / Hard, on-device witness voices, notebook, passport, parent
   tabs (`src/games/magpie-map/CLAUDE.md`). Landing shows a place overview with "Learn more" on each
-  fact; the map zooms and pans and names the continents. 161 credited Wikimedia Commons photos
+  fact; the map zooms and pans and names the continents. 200 credited Wikimedia Commons photos
   show in the overview, Learn more and the postcard (credits in its Progress tab). Needs a
   play-test: clue difficulty, the 7-day budget, the voices on the tablet.
 
