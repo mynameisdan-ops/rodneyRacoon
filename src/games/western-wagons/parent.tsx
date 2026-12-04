@@ -1,3 +1,4 @@
+import { PHOTO_CREDITS } from './content/photoCredits';
 import type { PlayerView } from '../../suite/contract';
 import { Choices, Stat } from '../../ui/SettingsParts';
 import { STOPS } from './content/stops';
@@ -58,6 +59,41 @@ export function WagonProgress({ player, save }: { player: PlayerView; save: Wago
         Best stars by difficulty:{' '}
         {DIFFICULTIES.map((d) => `${LABEL[d]} ${save.best[d]}`).join(', ')}.
       </p>
+      <PhotoCredits />
     </>
+  );
+}
+
+/** Who took each real photo, and its license (from Wikimedia Commons). */
+function PhotoCredits() {
+  const rows = Object.values(PHOTO_CREDITS);
+  if (!rows.length) return null;
+  return (
+    <details style={{ marginTop: 16 }}>
+      <summary
+        style={{
+          minHeight: 72,
+          display: 'flex',
+          alignItems: 'center',
+          fontWeight: 700,
+          fontSize: 20,
+          cursor: 'pointer',
+        }}
+      >
+        Photo credits ({rows.length})
+      </summary>
+      <p className="settings__note">
+        The photos come from Wikimedia Commons. Each may be reused under the license named, with
+        credit to its author; its Commons page has the full terms.
+      </p>
+      <ul style={{ margin: 0, paddingLeft: 20, fontSize: 14, overflowWrap: 'anywhere' }}>
+        {rows.map((c) => (
+          <li key={c.file}>
+            {c.alt}: {c.author}, {c.license}
+            {c.licenseUrl && ` (${c.licenseUrl})`}. {c.page}
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 }

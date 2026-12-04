@@ -41,6 +41,8 @@ export interface Card {
   fact: string;
   /** An optional second fact. */
   more?: string;
+  /** A longer "real place" text for the photo card: what it looks like, and life there. */
+  learn?: string;
   /** A line from an emigrant's diary or letter. */
   quote?: { text: string; who: string; when: string };
   /** Pages the card was checked against. */
@@ -88,6 +90,13 @@ export const STOPS: readonly Stop[] = [
     card: {
       fact: 'Families bought wagons, oxen and food in Independence. It was the busiest jumping-off town for the trails west in the 1840s.',
       more: 'A wagon was about 10 feet long and 4 feet wide, and carried up to 2,500 pounds.',
+      learn:
+        'Independence was the starting point for both the Santa Fe and Oregon trails. In the 1840s its square was full of families buying supplies, and Independence Spring gave fresh water.',
+      quote: {
+        text: 'all cheerful and intent on their embarkation upon the great prairie wilderness',
+        who: 'J. Quinn Thornton',
+        when: '1846',
+      },
       sources: ['https://www.nps.gov/oreg/planyourvisit/independence-square.htm', NPS_TRAVEL],
     },
   },
@@ -101,6 +110,8 @@ export const STOPS: readonly Stop[] = [
     river: { depth: 3.5, ferry: 1, guide: null, south: false },
     card: {
       fact: 'At the Kansas River, the Pappan brothers ran a ferry boat. Their wives were Kanza (Kaw) women. A wagon ride across cost $1.',
+      learn:
+        'The Pappan brothers’ first ferries were log platforms laid across two or three dugout canoes, big enough for one wagon. A rope stretched from bank to bank kept the raft on course, and the ferryman pushed it along with a long pole.',
       sources: [
         'https://www.nps.gov/places/kansas-river-crossing-and-pappins-ferry.htm',
         'https://www.kansashistory.gov/kansapedia/oregon-california-trail/12161',
@@ -117,6 +128,13 @@ export const STOPS: readonly Stop[] = [
     river: { depth: 3, ferry: null, guide: null, south: false },
     card: {
       fact: 'Wagons camped at Alcove Spring and waited for the high Big Blue River to drop before they forded it.',
+      learn:
+        'Alcove Spring was a favorite campsite near the crossing. Water fell over a ledge of rock into a little pool, and travelers carved their names in the rocks around it. Many carvings can still be seen today.',
+      quote: {
+        text: 'as cold and pure as if it had just been melted from ice',
+        who: 'Edwin Bryant',
+        when: '1846',
+      },
       sources: [
         'https://www.nps.gov/places/000/alcove-spring.htm',
         'https://www.kansashistory.gov/kansapedia/oregon-california-trail/12161',
@@ -133,6 +151,8 @@ export const STOPS: readonly Stop[] = [
     card: {
       fact: 'The Army built Fort Kearny in 1848 to help travelers. Here the trail meets the Platte River and follows it west for weeks.',
       more: 'With almost no trees, families cooked over dried buffalo dung, called buffalo chips.',
+      learn:
+        'Fort Kearny stood where trails from the east joined into one road along the Platte. On just one day in May, between 500 and 600 wagons rolled past the fort. One traveler traded dried peaches and sugar for 175 pounds of flour.',
       sources: [
         NPS_MAP,
         'https://history.nebraska.gov/marker-monday-kearney-fort-kearny/',
@@ -149,6 +169,9 @@ export const STOPS: readonly Stop[] = [
     at: [-103.12, 41.6],
     card: {
       fact: 'Courthouse Rock looked like a giant courthouse or castle. Rocks like it told travelers they were on the right path.',
+      learn:
+        'Courthouse Rock and the smaller Jail Rock are made of clay and sandstone. Over a very long time, wind and rain carved them into the shape of a courthouse or a castle. Travelers loved to write about them and sketch them.',
+      quote: { text: 'the proud palace of Solitude', who: 'Rufus Sage', when: '1841' },
       sources: ['https://www.nps.gov/places/000/courthouse-and-jail-rocks.htm'],
     },
   },
@@ -161,6 +184,13 @@ export const STOPS: readonly Stop[] = [
     at: [-103.35, 41.7],
     card: {
       fact: 'Chimney Rock rises more than 300 feet over the plains. Travelers wrote about it in their diaries more than any other landmark.',
+      learn:
+        'Chimney Rock can be seen from miles away, so travelers watched it for days as they walked toward it. They called it a grand and splendid sight.',
+      quote: {
+        text: 'If a man does not feel like an insect then I don’t know when he should.',
+        who: 'Elisha Perkins',
+        when: '1849',
+      },
       sources: ['https://www.nps.gov/places/000/chimney-rock-national-historic-site.htm'],
     },
   },
@@ -173,6 +203,8 @@ export const STOPS: readonly Stop[] = [
     at: [-103.7, 41.83],
     card: {
       fact: 'Scotts Bluff is named for Hiram Scott, a fur trader. Reaching Chimney Rock and Scotts Bluff meant about one third of the trip was done.',
+      learn:
+        'Scotts Bluff has five named rocks: Dome Rock, Crown Rock, Sentinel Rock, Eagle Rock and Saddle Rock. Hiram Scott worked for fur traders, keeping track of trades at their yearly meetings. Beaver fur was popular for hats.',
       sources: ['https://nps.gov/people/hiram-scott.htm', NPS_TREK],
     },
   },
@@ -191,6 +223,8 @@ export const STOPS: readonly Stop[] = [
         who: 'Joel Palmer',
         when: '1845',
       },
+      learn:
+        'The first fort here was a small wooden fort, only 100 by 80 feet, built in 1834. Later, the fur company hired workers from New Mexico to build a new fort. In 1836 Narcissa Whitman and Eliza Spalding, the first white women to travel west this way, stopped here.',
       sources: ['https://www.nps.gov/places/fort-william-and-fort-john.htm', PALMER],
     },
   },
@@ -209,6 +243,8 @@ export const STOPS: readonly Stop[] = [
         who: 'J. Goldsborough Bruff',
         when: 'July 26, 1849',
       },
+      learn:
+        'Independence Rock is a giant oval of granite: 1,900 feet long, 700 feet wide and 128 feet high. Fur trappers named it when they celebrated the Fourth of July here in 1830. Travelers left messages on it for friends coming behind them.',
       sources: [
         WY_GUIDE,
         'https://www.nps.gov/cali/planyourvisit/independence-rock.htm',
@@ -225,6 +261,9 @@ export const STOPS: readonly Stop[] = [
     at: [-108.9, 42.36],
     card: {
       fact: 'South Pass is a wide, gentle gap through the Rocky Mountains, about 20 miles across. Here wagons crossed the Continental Divide.',
+      learn:
+        'South Pass is 7,440 feet high, but it climbs so slowly that it hardly feels like a mountain. Native people used this pass for thousands of years before the wagons came. Later the Pony Express and the telegraph crossed it too.',
+      quote: { text: 'It seemed more like rolling prairie.', who: 'Charles Gould', when: '' },
       sources: ['https://www.nps.gov/places/000/south-pass.htm'],
     },
   },
@@ -238,6 +277,8 @@ export const STOPS: readonly Stop[] = [
     river: { depth: 4.5, ferry: 16, guide: null, south: false },
     card: {
       fact: 'The Green River was deep and fast. Mountain men ran a ferry here from 1843, and some charged as much as $16 a wagon.',
+      learn:
+        'The Green River was one of the largest rivers on the whole trip. Ferries were much safer than fording or floating, but they were expensive. Today, people in old-time clothes sometimes cross it on a copy of an old ferry.',
       sources: ['https://www.wyohistory.org/encyclopedia/lombard-ferry-green-river'],
     },
   },
@@ -251,6 +292,13 @@ export const STOPS: readonly Stop[] = [
     prices: 1.75,
     card: {
       fact: 'Fort Hall was a trading post on the Snake River, on the homeland of the Shoshone and Bannock. Past it, the California Trail turned left and the Oregon Trail went right.',
+      learn:
+        'Nathaniel Wyeth built Fort Hall beside the Snake River in 1834. It was the first lasting American trading post between the Rocky Mountains and the Pacific. Today you can visit a copy of the fort in Pocatello, Idaho.',
+      quote: {
+        text: 'Mosquitos were as thick as flakes in a snowstorm.',
+        who: 'Margaret Frink',
+        when: '1850',
+      },
       sources: [
         'https://nps.gov/places/fort-hall-national-historic-landmark-and-fort-hall-replica.htm',
         ID_GUIDE,
@@ -273,6 +321,8 @@ export const STOPS: readonly Stop[] = [
         who: 'William T. Newby',
         when: 'September 11, 1843',
       },
+      learn:
+        'William Newby wrote that his group tied a string of wagons together with a chain to the lead oxen’s yoke. Today you can still see wagon ruts coming down the bluff on the far side of the river.',
       sources: ['https://www.nps.gov/places/000/three-island-crossing-state-park.htm', ID_GUIDE],
     },
   },
@@ -312,6 +362,8 @@ export const STOPS: readonly Stop[] = [
     card: {
       fact: 'At The Dalles, families chose: float down the wild Columbia River, or take the Barlow Road around Mount Hood. The road opened in 1846 and cost $5 a wagon.',
       more: 'Many travelers paid Chinookan people to carry them and their goods by canoe around the rapids.',
+      learn:
+        'Mount Hood and the Cascade Mountains stood in the way of the wagons. The Barlow Road charged five dollars a wagon and ten cents for each animal. On one steep hill, wagons had to be let down by ropes.',
       sources: [
         'https://www.nps.gov/articles/000/overlanders-in-the-columbia-river-gorge-1840-1870-a-narrative-history.htm',
         'https://oregonencyclopedia.org/articles/barlow_road/',
@@ -333,6 +385,8 @@ export const STOPS: readonly Stop[] = [
         who: 'Amelia Stewart Knight',
         when: 'September 1853',
       },
+      learn:
+        'Salmon, steelhead and lamprey in the river drew Native fishers to Willamette Falls, a gathering place for a very long time. Oregon City became the first town west of the Rocky Mountains to become an official city.',
       sources: [
         'https://oregonencyclopedia.org/articles/oregon-city',
         'https://www.blm.gov/learn/interpretive-centers/national-historic-oregon-trail-interpretive-center/explore/facts',

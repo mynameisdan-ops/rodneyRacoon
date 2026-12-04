@@ -10,6 +10,8 @@ trail-journey genre: our own family, events, text, art and sounds. Math is store
 | --- | --- |
 | `index.ts`, `Tile.tsx`, `parent.tsx` | The `GameDefinition`, the menu tile, the parent's Settings (difficulty) and Progress tabs |
 | `content/stops.ts` | The route: 17 stops with miles, kind, region, map place and fact card (each card cites its sources); the hunt, river and closing cards |
+| `content/story.ts` | The family's story at each stop and Grandma June's diary lines for each stretch (made up, but never against a card) |
+| `photos/`, `art/photos.ts`, `content/photoCredits.ts` | Real photos of the stops (WebP), `photoFor(stopId)`, and each one's author, license and Commons page |
 | `content/nations.ts` | Native nations met along each stretch, as trade or a crossing fee, with sources |
 | `logic/config.ts` | Every tunable number: dates, miles a day, food, energy, prices, budgets, fares, hunt |
 | `logic/trip.ts` | The `Trip` and a day of travel (`travelDay`): food, energy, stops, events, snow, stars |
@@ -20,8 +22,9 @@ trail-journey genre: our own family, events, text, art and sounds. Math is store
 | `logic/progress.ts` | The save (`WagonSave`, v1), migration, difficulty by age, stars and coins |
 | `logic/mapPos.ts` | Map projection and the wagon's place between stops |
 | `ui/WagonGame.tsx` | The root (lazy chunk): title, store, travel loop, stops, overlays, arrival |
+| `ui/PlaceCard.tsx` | The "Real place" snapshot on each stop, its card (photo or painting, fact, `learn`, quote), the story line |
 | `ui/Travel.tsx`, `ui/Stop.tsx`, `ui/Store.tsx`, `ui/Hunt.tsx`, `ui/Bits.tsx` | The screens and shared pieces |
-| `art/` | Wagon and oxen, the family, the painted regions (scrolling), landmarks, animals, icons, the map |
+| `art/` | Wagon and oxen, the family, the painted regions (scrolling, three lights, the next landmark on the horizon), landmarks, animals, icons, the map |
 
 Sounds: `moo`, `pop`, `whipcrack` in the shared `src/audio/sfx.ts`; the theme is `wagons` in
 `src/content/music.ts`.
@@ -37,6 +40,11 @@ Sounds: `moo`, `pop`, `whipcrack` in the shared `src/audio/sfx.ts`; the theme is
   asking a fee to cross their land), never as a threat. Trades are drawn as the goods that
   change hands, not as caricatures of people. The arrival ends with a card on what the trail
   meant for the nations whose land it crossed.
+- **Photos:** keyed by `StopId`; only Wikimedia Commons files under CC0, public domain, CC BY or
+  CC BY-SA (never NC, ND, GFDL-only or GPL), shrunk to fit 760×570 as WebP, credited under the
+  photo. Check each by eye. Never hotlink (`logic/content.test.ts` checks licenses and files).
+- **Story:** each stop's story is at most three sentences and diary lines at most 70 characters.
+  A card's `learn` text (the Real place card) is under 300 characters, from the card's sources.
 - **Silent:** no read-aloud voice. Captions are short; pictures carry play.
 
 ## Difficulty (parent setting, default by age)

@@ -55,7 +55,36 @@ function Face({ x, y, skin, r }: { x: number; y: number; skin: string; r: number
         d={`M${x - r * 0.2} ${y + r * 0.9} A${r} ${r} 0 0 1 ${x - r} ${y}`}
         fill={shade(skin, 0.18)}
       />
+      <ellipse
+        cx={x - r * 0.35}
+        cy={y + r * 0.05}
+        rx={r * 0.2}
+        ry={r * 0.26}
+        fill={skin}
+        stroke={INK}
+        strokeWidth={IN}
+      />
+      <path
+        d={`M${x - r * 0.4} ${y} q${r * 0.08} ${r * 0.1} 0 ${r * 0.16}`}
+        stroke={shade(skin, 0.35)}
+        strokeWidth={1}
+        fill="none"
+      />
       <ellipse cx={x + r * 0.35} cy={y - r * 0.05} rx={r * 0.12} ry={r * 0.17} fill={INK} />
+      <circle cx={x + r * 0.39} cy={y - r * 0.12} r={r * 0.05} fill="#fff" />
+      <path
+        d={`M${x + r * 0.18} ${y - r * 0.36} q${r * 0.2} ${-r * 0.12} ${r * 0.38} 0`}
+        stroke={INK}
+        strokeWidth={IN}
+        fill="none"
+        strokeLinecap="round"
+      />
+      <path
+        d={`M${x + r * 0.92} ${y + r * 0.05} q${r * 0.2} ${r * 0.12} ${r * 0.02} ${r * 0.26}`}
+        fill={shade(skin, 0.08)}
+        stroke={INK}
+        strokeWidth={IN}
+      />
       <path
         d={`M${x + r * 0.15} ${y + r * 0.45} q${r * 0.25} ${r * 0.18} ${r * 0.45} 0`}
         fill="none"
@@ -112,6 +141,40 @@ function June() {
       />
       <circle cx={36} cy={34} r={8} fill="#c9c6cf" stroke={INK} strokeWidth={IN} />
       <circle cx={58} cy={46} r={5} fill="none" stroke={INK} strokeWidth={1.2} />
+      {/* a sunbonnet with a wide brim, tied under the chin */}
+      <path
+        d="M28 50 C22 26 40 14 58 16 C70 18 78 26 78 34 C70 30 54 30 42 38 C36 42 32 48 28 50Z"
+        fill="#e8c86a"
+        stroke={INK}
+        strokeWidth={OUT}
+      />
+      <path d="M58 16 C70 18 78 26 78 34 C72 31 66 30 60 30Z" fill={shade('#e8c86a', 0.2)} />
+      <path
+        d="M40 22 C46 28 48 34 46 40 M50 18 C56 24 58 30 56 34"
+        stroke={shade('#e8c86a', 0.3)}
+        strokeWidth={1.2}
+        fill="none"
+      />
+      <path d="M30 48 C26 56 26 62 30 66 L36 60Z" fill="#e8c86a" stroke={INK} strokeWidth={IN} />
+      <path
+        d="M44 62 L52 66 L48 74"
+        stroke="#e8c86a"
+        strokeWidth={3}
+        fill="none"
+        strokeLinecap="round"
+      />
+      {/* the apron's checks and a pocket */}
+      <path
+        d="M44 112 L56 112 M44 126 L57 126 M44 140 L58 140"
+        stroke="#d8c8a8"
+        strokeWidth={1.4}
+      />
+      <path
+        d="M44 116 L54 116 L54 124 L44 124Z"
+        fill="none"
+        stroke={shade('#f4ead2', 0.3)}
+        strokeWidth={1.2}
+      />
     </>
   );
 }
@@ -157,6 +220,16 @@ function Abe() {
       />
       <path d="M36 30 C36 10 70 10 70 30Z" fill="#7a5a3a" stroke={INK} strokeWidth={OUT} />
       <path d="M38 24 L68 24" stroke="#3a2a1a" strokeWidth={4} />
+      {/* a red bandana and shirt buttons */}
+      <path d="M38 60 L66 60 L56 76 L52 70 Z" fill="#c8384a" stroke={INK} strokeWidth={IN} />
+      <path d="M44 62 l2 2 M54 62 l2 2" stroke="#f4d0d4" strokeWidth={1.4} />
+      <circle cx={50} cy={86} r={1.6} fill={INK} />
+      <circle cx={50} cy={98} r={1.6} fill={INK} />
+      <circle cx={50} cy={110} r={1.6} fill={INK} />
+      <path d="M32 92 L70 92" stroke={shade('#d9a640', 0.3)} strokeWidth={1} opacity={0.5} />
+      {/* the long ox goad walking beside the team */}
+      <path d="M66 112 L92 4" stroke={INK} strokeWidth={5} strokeLinecap="round" />
+      <path d="M66 112 L92 4" stroke="#a07a4a" strokeWidth={2.6} strokeLinecap="round" />
     </>
   );
 }
@@ -210,6 +283,21 @@ function Tess() {
         stroke={INK}
         strokeWidth={IN}
       />
+      <path
+        d="M40 30 C48 26 58 26 66 30"
+        stroke={shade('#f4d860', 0.3)}
+        strokeWidth={1.2}
+        fill="none"
+      />
+      {/* a pinafore and her rag doll */}
+      <path d="M40 76 L64 76 L66 130 L38 130Z" fill="#fbf4e2" stroke={INK} strokeWidth={IN} />
+      <path d="M40 76 L36 70 M64 76 L68 70" stroke="#fbf4e2" strokeWidth={4} />
+      <g transform="translate(66 104)">
+        <path d="M-2 4 L10 4 L12 22 L-4 22Z" fill="#6a8ac8" stroke={INK} strokeWidth={IN} />
+        <circle cx={4} cy={0} r={6} fill="#f4e0c4" stroke={INK} strokeWidth={IN} />
+        <path d="M-2 -3 C0 -8 8 -8 10 -3" stroke="#b8683a" strokeWidth={3} fill="none" />
+        <circle cx={6} cy={0} r={1} fill={INK} />
+      </g>
     </g>
   );
 }

@@ -20,6 +20,7 @@ import {
 import { dateText } from '../logic/route';
 import type { Trip } from '../logic/trip';
 import { FactCard } from './Bits';
+import { PlaceCard, RealPlaceButton, StoryLine } from './PlaceCard';
 
 /** A stop on the trail: its painting and card, and what can be done there. */
 
@@ -35,6 +36,7 @@ interface Props {
 export function StopScreen({ trip, stop, player, onTrip, onLeave, onShop }: Props) {
   const s = STOPS[stop]!;
   const [rested, setRested] = useState(false);
+  const [place, setPlace] = useState(false);
   const region =
     s.kind === 'river' || s.kind === 'choice' ? STOPS[Math.max(0, stop - 1)]!.region : s.region;
   return (
@@ -47,6 +49,8 @@ export function StopScreen({ trip, stop, player, onTrip, onLeave, onShop }: Prop
           <small>1849</small>
         </div>
       )}
+      <RealPlaceButton id={s.id} onOpen={() => setPlace(true)} small={!!s.river} />
+      {place && <PlaceCard id={s.id} onClose={() => setPlace(false)} />}
       <div className="ww-stop__menu">
         <MenuButton className="ww-btn ww-btn--small" />
       </div>
@@ -60,7 +64,8 @@ export function StopScreen({ trip, stop, player, onTrip, onLeave, onShop }: Prop
         <DallesPanel trip={trip} onLeave={onLeave} />
       ) : (
         <div className="ww-stop__panel">
-          <FactCard card={s.card} />
+          <StoryLine id={s.id} />
+          <FactCard card={s.card} compact />
           <div className="ww-stop__actions">
             {s.kind === 'fort' && (
               <>
@@ -197,6 +202,7 @@ function RiverPanel({
           </>
         ) : (
           <>
+            {options.length <= 3 && <StoryLine id={s.id} />}
             <FactCard card={card} compact={options.length > 3} />
             <div className="ww-crossing">
               {options.map((o) => (
@@ -244,7 +250,8 @@ function DallesPanel({ trip, onLeave }: { trip: Trip; onLeave(t: Trip): void }) 
         </>
       ) : (
         <>
-          <FactCard card={s.card} />
+          <StoryLine id={s.id} />
+          <FactCard card={s.card} compact />
           <div className="ww-crossing">
             {dallesOptions(trip).map((o) => (
               <button
