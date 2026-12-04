@@ -5,7 +5,7 @@ import { INK, ink, shade, tint } from '../style';
 import type { AvatarConfig } from './avatar';
 import { BODY, capeColor, CX, type BodyDef } from './body';
 import { POSE_EXPRESSION, type Expression } from './expressions';
-import { Cape, Hat, Pack, Pet } from './gear';
+import { Boot, Cape, Hat, Pack, Pet, Specs } from './gear';
 import { HAT_LINE } from './gear/layout';
 import type { HeroPose } from './poses';
 import './hero.css';
@@ -33,6 +33,8 @@ const EYE = '#5a3620';
 const MOUTH = '#6a1d24';
 
 type HatItem = Extract<ShopItem, { slot: 'hat' }>;
+type SpecsItem = Extract<ShopItem, { slot: 'specs' }>;
+type BootsItem = Extract<ShopItem, { slot: 'boots' }>;
 
 interface Props {
   avatar: AvatarConfig;
@@ -67,6 +69,7 @@ function HeroArt({
   const expr = expression ?? POSE_EXPRESSION[pose];
   const hat = wornItem(gear, 'hat');
   const pack = wornItem(gear, 'pack');
+  const boots = wornItem(gear, 'boots');
   const petItem = pet ? wornItem(gear, 'pet') : undefined;
   // In a three-quarter view facing right, the near arm and leg (his right) hang on the left
   // of the body, in front; the far ones on the right, partly behind it.
@@ -104,10 +107,16 @@ function HeroArt({
           <Arm side="back" b={b} sleeve={shade(shirt, 0.3)} skin={shade(skin, 0.28)} />
         </g>
         <g transform={`translate(${CX + 5} ${b.hipY})`}>
-          <Leg side="back" b={b} pants={shade(pants, 0.3)} boots={shade(shoes, 0.28)} />
+          <Leg
+            side="back"
+            b={b}
+            pants={shade(pants, 0.3)}
+            boots={shade(shoes, 0.28)}
+            item={boots}
+          />
         </g>
         <g transform={`translate(${CX - 4} ${b.hipY})`}>
-          <Leg side="front" b={b} pants={pants} boots={shoes} />
+          <Leg side="front" b={b} pants={pants} boots={shoes} item={boots} />
         </g>
         <Satchel b={b} />
         {/* The neck, in the shadow of the head. */}
@@ -131,6 +140,7 @@ function HeroArt({
               s={b.head.s}
               wind={wind}
               hat={hat}
+              specs={wornItem(gear, 'specs')}
             />
           </g>
         </g>
@@ -302,11 +312,14 @@ function Leg({
   b,
   pants,
   boots,
+  item,
 }: {
   side: 'front' | 'back';
   b: BodyDef;
   pants: string;
   boots: string;
+  /** Shoes from the shop, drawn instead of his own boots. */
+  item?: BootsItem;
 }) {
   const { thigh, shin } = b;
   const top = shin - 20;
@@ -315,6 +328,26 @@ function Leg({
       <g transform={`translate(0 ${thigh})`}>
         <g className={`hero-shin hero-shin--${side}`}>
           <rect x={-4.8} y={-3} width={9.6} height={top + 6} rx={4.4} fill={pants} {...ink(OUT)} />
+          {item ? (
+            <Boot item={item} shin={shin} far={side === 'back'} />
+          ) : (
+            <OwnBoot top={top} shin={shin} boots={boots} />
+          )}
+        </g>
+      </g>
+      <rect x={-5.8} y={-4} width={11.6} height={thigh + 5} rx={5.6} fill={pants} {...ink(OUT)} />
+      <path
+        d={`M-5.8 0 Q-6 ${thigh * 0.5} -4.4 ${thigh} L-1.6 ${thigh} Q-3 ${thigh * 0.5} -2.4 -3 Z`}
+        fill={shade(pants, 0.3)}
+      />
+    </g>
+  );
+}
+
+/** His own boots, in the player's shoe color. */
+function OwnBoot({ top, shin, boots }: { top: number; shin: number; boots: string }) {
+  return (
+    <>
           <path
             d={`M-6 ${top} H6 V${shin - 8} Q13.5 ${shin - 8.6} 15.4 ${shin - 3.4} V${shin} H-6 Z`}
             fill={boots}
@@ -334,14 +367,7 @@ function Leg({
             strokeWidth={1.4}
             strokeLinecap="round"
           />
-        </g>
-      </g>
-      <rect x={-5.8} y={-4} width={11.6} height={thigh + 5} rx={5.6} fill={pants} {...ink(OUT)} />
-      <path
-        d={`M-5.8 0 Q-6 ${thigh * 0.5} -4.4 ${thigh} L-1.6 ${thigh} Q-3 ${thigh * 0.5} -2.4 -3 Z`}
-        fill={shade(pants, 0.3)}
-      />
-    </g>
+    </>
   );
 }
 
@@ -370,6 +396,7 @@ export function Head({
   weight = 1,
   wind = 0,
   hat,
+  specs,
 }: {
   skin: string;
   hairColor: string;
@@ -379,6 +406,7 @@ export function Head({
   weight?: number;
   wind?: number;
   hat?: HatItem;
+  specs?: SpecsItem;
 }) {
   const faceClip = useId();
   const hairClip = useId();
@@ -466,6 +494,7 @@ export function Head({
         <path d={hair.crown} fill="none" {...line} />
       </g>
       <Brows expr={expr} color={shade(hairColor, 0.6)} weight={weight} />
+      {specs && <Specs item={specs} s={s} weight={weight} />}
       {hat && <Hat item={hat} s={s} weight={weight} />}
     </g>
   );

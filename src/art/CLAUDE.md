@@ -29,9 +29,11 @@ painted. **No CSS or SVG `filter`**, blur or drop shadows: they are slow on tabl
 - Poses (`poses.ts`) are CSS rotations of limbs hanging from their joints (`hero.css`). A new
   pose: add it to `HERO_POSES` and `POSE_EXPRESSION`, then its keyframes in `hero.css`.
 - `CutIn.tsx` is the anime cut-in (a close-up of his face), pure in `dt`.
-- Shop gear is one file per slot in `hero/gear/` (hats, capes, packs, pets; shared sizes in
-  `kit.ts`, placement and icon frames in `layout.ts`). Hats are drawn in head units and ride
-  inside `Head`; capes, packs and pets are in the hero's view. Pets stay out of cut scenes.
+- Shop gear is one file per slot in `hero/gear/` (hats, specs, capes, packs, boots, pets; shared
+  sizes in `kit.ts`, placement and icon frames in `layout.ts`). Hats and specs (glasses, goggles,
+  the mask) are drawn in head units and ride inside `Head`, so they show in the cut-in too;
+  boots are drawn in a shin's frame and replace his own boots in `Leg`; capes, packs and pets
+  are in the hero's view. Pets stay out of cut scenes.
 
 ## Rodney (`rodney/`)
 

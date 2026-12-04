@@ -8,7 +8,7 @@ export interface AvatarConfig {
   shirt: string;
   pants: string;
   shoes: string;
-  /** Shop items worn (hat, cape, pack, pet). */
+  /** Shop items worn (hat, specs, cape, pack, boots, pet). */
   gear?: Gear;
 }
 

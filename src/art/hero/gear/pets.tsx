@@ -4,7 +4,7 @@ import { type Item, LW } from './kit';
 /** A pet trots (or flies) just ahead of the hero's front boot. */
 export function Pet({ item }: { item: Item<'pet'> }) {
   const { color: c, accent: a } = item;
-  const flies = item.art === 'owl' || item.art === 'dragon';
+  const flies = item.art === 'owl' || item.art === 'dragon' || item.art === 'parrot';
   return (
     <g
       className={flies ? 'hero-pet hero-pet--fly' : 'hero-pet'}
@@ -239,6 +239,173 @@ function PetBody({ art, c, a }: { art: Item<'pet'>['art']; c: string; a: string 
             fill={tint(c, 0.15)}
             {...ink(1.5)}
           />
+        </>
+      );
+    case 'bunny':
+      return (
+        <>
+          <circle className="pet-tail" cx={82} cy={146} r={4.4} fill="#fff" {...ink(1.4)} />
+          <Legs c={c} />
+          <ellipse cx={94} cy={149} rx={12} ry={8.4} fill={c} {...ink(LW)} />
+          <ellipse cx={90} cy={153} rx={6} ry={3.4} fill={shade(c, 0.12)} />
+          <g className="pet-ears">
+            <path d="M101 133 Q96 116 100 113 Q105 116 105 132 Z" fill={c} {...ink(1.5)} />
+            <path d="M101.5 130 Q99 119 100.5 116 Q103 119 103.5 130 Z" fill={a} />
+            <path d="M107 131 Q108 114 113 113 Q115 118 110 133 Z" fill={c} {...ink(1.5)} />
+            <path d="M108.6 129 Q109.6 118 112 116 Q112.6 120 110 130 Z" fill={a} />
+          </g>
+          <circle cx={108} cy={138} r={8} fill={c} {...ink(LW)} />
+          <ellipse cx={113} cy={141.6} rx={3.6} ry={2.8} fill="#fff" />
+          <circle cx={115.6} cy={140} r={1.5} fill={a} {...ink(0.8)} />
+          <Eye x={110} y={136} />
+          <ellipse cx={106} cy={141} rx={2} ry={1.3} fill={a} opacity={0.7} />
+        </>
+      );
+    case 'frog':
+      return (
+        <>
+          <path
+            d="M84 160 Q80 150 88 146 L94 158 Z M100 160 L104 150 Q110 154 108 162 Z"
+            fill={shade(c, 0.25)}
+            {...ink(1.4)}
+          />
+          <ellipse cx={96} cy={150} rx={14} ry={10} fill={c} {...ink(LW)} />
+          <ellipse cx={99} cy={154} rx={9} ry={5} fill={a} />
+          <g fill={shade(c, 0.3)}>
+            <circle cx={88} cy={146} r={1.8} />
+            <circle cx={93} cy={143} r={1.4} />
+          </g>
+          <circle cx={102} cy={139} r={5.6} fill={c} {...ink(1.6)} />
+          <circle cx={111} cy={140} r={5} fill={c} {...ink(1.6)} />
+          <circle cx={102.4} cy={139} r={3.6} fill="#fff" />
+          <circle cx={111.2} cy={140} r={3.2} fill="#fff" />
+          <Eye x={103} y={139.2} r={2} />
+          <Eye x={111.8} y={140.2} r={1.8} />
+          <path d="M102 151 Q110 155 116 148" fill="none" {...ink(1.4)} />
+          <path
+            d="M84 161 H92 M102 162 H110"
+            stroke={shade(c, 0.25)}
+            strokeWidth={2.4}
+            strokeLinecap="round"
+          />
+        </>
+      );
+    case 'turtle':
+      return (
+        <>
+          <path className="pet-tail" d="M80 155 L74 157 L80 159 Z" fill={c} {...ink(1.3)} />
+          <Legs c={c} />
+          <path d="M108 148 Q116 140 122 144 Q124 152 112 154 Z" fill={c} {...ink(LW)} />
+          <Eye x={117} y={145.6} r={2} />
+          <path d="M119 150 Q121 151 122.6 149.6" fill="none" {...ink(1)} />
+          <path d="M80 156 Q80 136 96 134 Q112 136 112 156 Z" fill={a} {...ink(LW)} />
+          <path d="M80 156 Q80 136 96 134 Q88 140 88 156 Z" fill={shade(a, 0.25)} />
+          <g fill={c} {...ink(1.2)}>
+            <path d="M91 140 L97 138 L102 141 L101 147 L95 149 L90 146 Z" />
+            <path d="M103 146 L108 146 L110 152 L103 153 Z" />
+            <path d="M83 150 L88 147 L90 153 L84 154 Z" />
+          </g>
+          <path d="M78 156 H114" stroke={shade(a, 0.4)} strokeWidth={2.6} strokeLinecap="round" />
+        </>
+      );
+    case 'penguin':
+      return (
+        <>
+          <path d="M90 161 L84 163 L92 163 Z M100 161 L98 163 L106 163 Z" fill="#f2a93b" {...ink(1.2)} />
+          <ellipse cx={96} cy={147} rx={11} ry={15} fill={c} {...ink(LW)} />
+          <ellipse cx={99} cy={150} rx={7} ry={11} fill={a} />
+          <circle cx={100} cy={132} r={8} fill={c} {...ink(LW)} />
+          <path d="M98 134 Q102 126 107 132 Q106 137 100 137 Z" fill={a} />
+          <Eye x={103} y={131} r={2} />
+          <path d="M107 133 L113 135 L107 137 Z" fill="#f2a93b" {...ink(1)} />
+          <path
+            className="pet-flipper"
+            d="M90 140 Q82 148 84 156 Q90 150 92 146 Z"
+            fill={shade(c, 0.15)}
+            {...ink(1.4)}
+          />
+        </>
+      );
+    case 'parrot':
+      return (
+        <>
+          <path
+            className="pet-tail"
+            d="M90 124 Q82 138 76 142 Q84 140 88 136 Q86 142 82 148 Q92 140 94 126 Z"
+            fill="#2f6fd6"
+            {...ink(1.4)}
+          />
+          <path
+            className="pet-wing pet-wing--back"
+            d="M92 116 Q80 108 76 116 Q82 122 92 124 Z"
+            fill={shade(c, 0.3)}
+            {...ink(1.4)}
+          />
+          <ellipse cx={97} cy={118} rx={9} ry={12} fill={c} {...ink(LW)} />
+          <circle cx={102} cy={106} r={7.4} fill={c} {...ink(LW)} />
+          <ellipse cx={105} cy={106} rx={3.4} ry={3} fill="#fff" />
+          <Eye x={105} y={105.6} r={1.8} />
+          <path d="M107 107 Q113 104 113 111 Q110 109 107 111 Z" fill="#2b2b33" {...ink(1)} />
+          <path
+            className="pet-wing"
+            d="M96 114 Q108 108 112 116 Q106 124 98 124 Z"
+            fill={a}
+            {...ink(1.4)}
+          />
+          <path d="M102 120 Q106 122 110 118" fill="none" stroke="#2f6fd6" strokeWidth={2} />
+          <path
+            d="M94 130 L93 134 M100 130 L101 134"
+            stroke="#8a8d96"
+            strokeWidth={2}
+            strokeLinecap="round"
+          />
+        </>
+      );
+    case 'robot':
+      return (
+        <>
+          <path className="pet-tail" d="M84 146 L78 136" stroke="#5a6170" strokeWidth={2.4} strokeLinecap="round" />
+          <circle className="pet-tail" cx={78} cy={135} r={2.4} fill={a} {...ink(1)} />
+          <Legs c={shade(c, 0.15)} />
+          <rect x={82} y={141} width={26} height={14} rx={4} fill={c} {...ink(LW)} />
+          <rect x={83} y={142} width={6} height={12} rx={3} fill={shade(c, 0.25)} />
+          <circle cx={95} cy={148} r={3} fill={a} {...ink(1)} />
+          <path d="M108 130 L109 122" stroke="#5a6170" strokeWidth={1.6} />
+          <circle className="gear-lights" cx={109} cy={121} r={2} fill={a} {...ink(0.9)} />
+          <rect x={100} y={129} width={18} height={14} rx={4} fill={c} {...ink(LW)} />
+          <rect x={104} y={132} width={11} height={6} rx={2} fill="#1d2433" />
+          <circle cx={107.6} cy={135} r={1.6} fill={a} />
+          <circle cx={112.4} cy={135} r={1.6} fill={a} />
+          <path d="M100 133 L97 128 L101 129 Z" fill={shade(c, 0.2)} {...ink(1.1)} />
+          <path d="M106 141 H113" stroke={shade(c, 0.4)} strokeWidth={1.2} />
+        </>
+      );
+    case 'dino':
+      return (
+        <>
+          <path
+            className="pet-tail"
+            d="M86 148 Q72 150 66 142 Q74 144 86 140 Z"
+            fill={c}
+            {...ink(1.6)}
+          />
+          <Legs c={c} />
+          <ellipse cx={95} cy={147} rx={13} ry={9} fill={c} {...ink(LW)} />
+          <ellipse cx={97} cy={151} rx={8} ry={4} fill={a} />
+          <g fill={a} {...ink(1.1)}>
+            <path d="M84 140 L86 134 L90 139 Z" />
+            <path d="M90 138 L93 131 L96 137 Z" />
+            <path d="M97 138 L100 132 L102 139 Z" />
+          </g>
+          <path
+            d="M100 140 Q102 128 112 128 Q122 130 121 138 Q118 144 108 144 Q102 144 100 140 Z"
+            fill={c}
+            {...ink(LW)}
+          />
+          <path d="M114 128 L118 120 L118 130 Z" fill={a} {...ink(1)} />
+          <Eye x={111} y={134} />
+          <path d="M113 140 Q117 141 120 138.6" fill="none" {...ink(1.1)} />
+          <circle cx={119} cy={134} r={0.9} fill="#1d2433" />
         </>
       );
   }

@@ -892,3 +892,39 @@
     transform: scaleY(1.15);
   }
 }
+
+/* ---- shop gear: wings, shoes, the knight's plume ---- */
+
+.gear-wings {
+  transform-box: view-box;
+  transform-origin: 38px 62px;
+  animation: gear-wings 0.9s ease-in-out infinite alternate;
+}
+
+.gear-boot-flame {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: gear-flicker 0.12s linear infinite alternate;
+}
+
+.gear-lights {
+  animation: gear-blink 0.5s steps(2, jump-none) infinite;
+}
+
+@keyframes gear-wings {
+  from {
+    transform: rotate(-6deg);
+  }
+  to {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes gear-blink {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.3;
+  }
+}

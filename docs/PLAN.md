@@ -124,7 +124,7 @@ Numbers in `CONFIG.adaptive`.
   eye shapes, glasses, freckles) and unnamed presets in `content/avatar.ts`, so no names or photos
   are in the repo. The app has no camera or photo feature.
 - **Look picker** in the player editor: pick a preset, then the shirt, pants and shoe colors.
-  Shop items (hats, capes, packs, pets) are extra layers on top. A new save version adds
+  Shop items (hats, glasses, capes, packs, shoes, pets) are extra layers on top. A new save version adds
   `avatar` (v6 went to M9's sound settings, v8 to the × ÷ and blocks settings, v9 to the
   blocks' wait, so it is v10).
 - The same `<Hero>` is used everywhere (map, page strip, cut scenes, shop), posed by a prop and
