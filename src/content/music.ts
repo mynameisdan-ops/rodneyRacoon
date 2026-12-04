@@ -7,7 +7,16 @@ import type { Song } from '../audio/notation';
  * without its tune, so it doesn't pull attention from the math.
  */
 export type SongId =
-  'title' | 'world1' | 'world2' | 'world3' | 'world4' | 'world5' | 'crunchy' | 'wagons' | 'magpie';
+  | 'title'
+  | 'world1'
+  | 'world2'
+  | 'world3'
+  | 'world4'
+  | 'world5'
+  | 'crunchy'
+  | 'wagons'
+  | 'magpie'
+  | 'library';
 export type StingId = 'win' | 'retry' | 'world' | 'home';
 
 // prettier-ignore
@@ -135,6 +144,20 @@ export const SONGS: Record<SongId, Song> = {
       B: {
         chords: 'F | C | Dm | E',
         lead: 'A5 - C6 - A5 . F5 . | G5 - E5 - C5 - - . | F5 . A5 . D6 - C6 . | B5 - G#5 - E5 - - .',
+      },
+    },
+  },
+  // Library After Dark: a tiptoeing mystery in D minor, plucked bell over a walking bass.
+  library: {
+    bpm: 96, form: 'AABA', lead: 'bell', bass: 'walk', arp: 'none', drums: 'soft',
+    sections: {
+      A: {
+        chords: 'Dm | Dm | Gm | A',
+        lead: 'D5 . . F5 . . A5 . | G5 . F5 . E5 . D5 . | Bb4 . D5 . G5 - F5 . | E5 - - . C#5 - A4 .',
+      },
+      B: {
+        chords: 'Bb | F | Gm | A',
+        lead: 'F5 . D5 . Bb4 - - . | A4 . C5 . F5 - - . | G5 . Bb5 . A5 . G5 . | E5 - - - A4 - - .',
       },
     },
   },

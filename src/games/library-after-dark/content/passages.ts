@@ -1,0 +1,428 @@
+import type { Difficulty } from '../logic/config';
+
+/**
+ * The glowing books: short original reading passages, each with one question. `choices[0]` is
+ * the right answer (the reader shuffles them). Easy passages stay under 50 words, Medium under
+ * 100 and Hard under 150 (a test checks), and no question needs anything outside its passage.
+ */
+export type PassageKind =
+  'note' | 'list' | 'poem' | 'book' | 'notice' | 'diary' | 'letter' | 'recipe';
+
+export interface Passage {
+  id: string;
+  band: Difficulty;
+  kind: PassageKind;
+  title: string;
+  /** Paragraphs split on a blank line; a poem keeps its line breaks. */
+  text: string;
+  question: string;
+  choices: readonly string[];
+}
+
+export const KIND_LABEL: Record<PassageKind, string> = {
+  note: 'A note',
+  list: 'A list',
+  poem: 'A poem',
+  book: 'A storybook',
+  notice: 'A notice',
+  diary: 'A diary',
+  letter: 'A letter',
+  recipe: 'A recipe',
+};
+
+export const PASSAGES: readonly Passage[] = [
+  // ---- Easy (ages 6 to 7) ----
+  {
+    id: 'e-door',
+    band: 'easy',
+    kind: 'note',
+    title: 'A Note on the Door',
+    text: 'The library is closed for the night. Please do not feed the fish. Mr. Hoot will be back at nine in the morning.',
+    question: 'When will Mr. Hoot be back?',
+    choices: ['At nine in the morning', 'At lunch time', 'At midnight'],
+  },
+  {
+    id: 'e-pip',
+    band: 'easy',
+    kind: 'list',
+    title: "Pip's Shopping List",
+    text: 'Pip the mouse needs:\none big cheese\ntwo red apples\na bag of seeds\n\nDo not forget the seeds!',
+    question: 'How many apples does Pip need?',
+    choices: ['Two', 'One', 'Five'],
+  },
+  {
+    id: 'e-moon',
+    band: 'easy',
+    kind: 'poem',
+    title: 'The Moon',
+    text: 'The moon is round,\nthe moon is bright.\nIt peeks in windows\nevery night.\nIt sees the cat,\nit sees the cow,\nand it can see\nyou reading now!',
+    question: 'What shape is the moon in the poem?',
+    choices: ['Round', 'Square', 'Long and thin'],
+  },
+  {
+    id: 'e-bear',
+    band: 'easy',
+    kind: 'book',
+    title: 'Bear Bakes a Cake',
+    text: 'Bear wanted to make a cake. He got flour, eggs and honey. Bear loves honey most of all. He put in so much honey that the cake was too sticky to cut!',
+    question: 'Why could Bear not cut the cake?',
+    choices: ['It was too sticky', 'It was too small', 'It was too hot'],
+  },
+  {
+    id: 'e-mitten',
+    band: 'easy',
+    kind: 'notice',
+    title: 'Lost!',
+    text: 'Lost: one blue mitten with a white star on it. If you find it, please give it to Tilly Fox at the front desk.',
+    question: 'What was lost?',
+    choices: ['A blue mitten', 'A red hat', 'A white star'],
+  },
+  {
+    id: 'e-rain',
+    band: 'easy',
+    kind: 'diary',
+    title: "Rodney's Diary",
+    text: 'Today it rained all day. I could not go outside, so I read three books. My favorite was about a dragon who was afraid of the dark.',
+    question: 'Why did Rodney stay inside?',
+    choices: ['It rained all day', 'He was sick', 'It was too dark'],
+  },
+  {
+    id: 'e-kite',
+    band: 'easy',
+    kind: 'letter',
+    title: 'Dear Grandma',
+    text: 'Dear Grandma,\n\nThank you for the kite! It is green and yellow. I flew it at the park with Dad. It went up as high as the trees!\n\nLove, Benny',
+    question: 'Who flew the kite with Benny?',
+    choices: ['Dad', 'Grandma', 'A bird'],
+  },
+  {
+    id: 'e-ants',
+    band: 'easy',
+    kind: 'recipe',
+    title: 'Ants on a Log',
+    text: 'Take a stick of celery. Spread sunflower butter on it. Put raisins on top. The raisins are the ants!',
+    question: 'What are the ants made of?',
+    choices: ['Raisins', 'Celery', 'Real ants'],
+  },
+  {
+    id: 'e-duck',
+    band: 'easy',
+    kind: 'book',
+    title: 'Little Duck',
+    text: 'Little Duck could not swim yet. Every day she watched her sisters splash in the pond. One morning she took a deep breath and hopped in. She floated! Little Duck was so happy.',
+    question: 'How did Little Duck feel at the end?',
+    choices: ['Happy', 'Sad', 'Sleepy'],
+  },
+  {
+    id: 'e-story',
+    band: 'easy',
+    kind: 'notice',
+    title: 'Story Time',
+    text: 'Story Time is on Saturday at ten. Bring a pillow to sit on. This week the book is about a very hungry goat.',
+    question: 'What should you bring to Story Time?',
+    choices: ['A pillow', 'A goat', 'A cake'],
+  },
+  {
+    id: 'e-snail',
+    band: 'easy',
+    kind: 'poem',
+    title: 'Snail',
+    text: 'Slow little snail,\nwhere do you go?\nUp the garden wall,\nso slow, so slow.\nYou carry your house\nwherever you roam,\nso every place you go\nis home.',
+    question: 'What does the snail carry?',
+    choices: ['Its house', 'A bag', 'A leaf'],
+  },
+  {
+    id: 'e-mom',
+    band: 'easy',
+    kind: 'note',
+    title: 'A Note from Mom',
+    text: 'Sam, I went to the store. Your lunch is in the fridge. Please walk the dog after you eat. Back by two!\n\nLove, Mom',
+    question: 'What should Sam do after lunch?',
+    choices: ['Walk the dog', 'Go to the store', 'Take a nap'],
+  },
+
+  // ---- Medium (ages 8 to 9) ----
+  {
+    id: 'm-beans',
+    band: 'medium',
+    kind: 'diary',
+    title: "Hazel's Garden Diary",
+    text: 'Monday: I planted six bean seeds in a pot by the window.\n\nWednesday: Nothing yet. I gave them water anyway.\n\nFriday: Two tiny green shoots poked out of the dirt!\n\nSaturday: Now there are five. I think one seed was a dud. Grandpa says beans grow best with lots of sun, so I moved the pot to the porch.',
+    question: 'How many seeds had sprouted by Saturday?',
+    choices: ['Five', 'Six', 'Two', 'One'],
+  },
+  {
+    id: 'm-camp',
+    band: 'medium',
+    kind: 'letter',
+    title: 'A Letter from Camp',
+    text: 'Dear Mia,\n\nCamp is great! On Monday we hiked to a waterfall. On Tuesday it rained, so we made masks out of paper plates. Mine is a tiger. Tomorrow we ride in canoes, but I am a little nervous because I have never paddled before. Please feed my goldfish, Bubbles, once a day, but not too much!\n\nYour friend, Jo',
+    question: 'Why is Jo nervous?',
+    choices: [
+      'Jo has never paddled a canoe',
+      'It might rain again',
+      'Bubbles is hungry',
+      'The waterfall is too loud',
+    ],
+  },
+  {
+    id: 'm-sale',
+    band: 'medium',
+    kind: 'notice',
+    title: 'Big Book Sale!',
+    text: 'This Saturday from nine to noon, the library is selling old books to make room for new ones. Picture books cost 25 cents. Chapter books cost 50 cents. All the money will buy new beanbags for the reading room. Come early for the best books!',
+    question: 'What will the money from the sale buy?',
+    choices: ['New beanbags', 'New picture books', 'A party', 'A bigger library'],
+  },
+  {
+    id: 'm-crow',
+    band: 'medium',
+    kind: 'book',
+    title: 'Crow and Squirrel',
+    text: 'Crow found a shiny bottle cap on the sidewalk. "That\'s mine!" said Squirrel, racing down a tree. Crow did not want to fight. "Let\'s share it," she said. Squirrel used the cap as a cup to drink rain. Crow used it as a mirror to fix her feathers. By the end of summer, they were best friends.',
+    question: 'What did Crow use the bottle cap for?',
+    choices: ['A mirror', 'A cup', 'A hat', 'A plate'],
+  },
+  {
+    id: 'm-pops',
+    band: 'medium',
+    kind: 'recipe',
+    title: 'Frozen Banana Pops',
+    text: 'You need two bananas, a cup of yogurt and some sprinkles.\n\nAsk a grown-up to cut each banana in half. Push a craft stick into the cut end of each half. Dip each piece in yogurt, then roll it in sprinkles. Freeze them for two hours.',
+    question: 'How many banana pops will you make?',
+    choices: ['Four', 'Two', 'Six', 'One'],
+  },
+  {
+    id: 'm-hat',
+    band: 'medium',
+    kind: 'book',
+    title: 'Nina and the Big Wind',
+    text: 'The wind blew so hard that Nina\'s red hat flew off her head. It sailed over the fence, past the bakery and into the duck pond. A duck swam over and climbed right into it. Nina laughed. "You can keep it," she said. Now when Nina walks by the pond, she waves to the duck in the red hat.',
+    question: 'Where did the hat land?',
+    choices: ['In the duck pond', 'On the bakery', 'On the fence', 'Up a tree'],
+  },
+  {
+    id: 'm-puddles',
+    band: 'medium',
+    kind: 'poem',
+    title: 'Rainy Day',
+    text: "Drip on the window,\ndrop on the door,\npuddles are growing\nall over the floor.\nWait, on the floor?\nThat can't be right!\nSomebody left\nthe window open last night.",
+    question: 'Why are there puddles inside?',
+    choices: [
+      'A window was left open',
+      'The dog spilled its water',
+      'The bathtub overflowed',
+      'Someone washed the floor',
+    ],
+  },
+  {
+    id: 'm-space',
+    band: 'medium',
+    kind: 'diary',
+    title: "Ollie's Space Diary",
+    text: 'Day 1: Our rocket landed on a tiny planet. The ground is purple and soft like a sponge.\n\nDay 2: We met a creature with six legs. It seemed friendly and gobbled up all our crackers.\n\nDay 3: We named it Biscuit.\n\nDay 4: Biscuit showed us a cave full of glowing rocks. I think we will stay one more week.',
+    question: 'Why do you think they named the creature Biscuit?',
+    choices: ['It loved eating their crackers', 'It was purple', 'It glowed', 'It had six legs'],
+  },
+  {
+    id: 'm-pool',
+    band: 'medium',
+    kind: 'notice',
+    title: 'Pine Lake Pool',
+    text: "Welcome to Pine Lake Pool!\n\nWalk, do not run. Kids under eight must swim with a grown-up. No food in the water. The pool closes at six o'clock, and the snack bar closes at five.",
+    question: 'Which closes first?',
+    choices: ['The snack bar', 'The pool', 'They close at the same time', 'The lake'],
+  },
+  {
+    id: 'm-pepper',
+    band: 'medium',
+    kind: 'letter',
+    title: 'Dear Neighbor',
+    text: 'Dear Neighbor,\n\nMy name is Ruby, and I live in the yellow house. My cat, Pepper, keeps sneaking into your garden. I am very sorry about your tulips! I have taught Pepper a new trick: she comes running when I shake her treat bag. If you see her, please shake the bag I left on your step, and she will come home.\n\nThank you! Ruby',
+    question: 'How can the neighbor get Pepper to go home?',
+    choices: ['Shake the treat bag', 'Call her name', 'Ring a bell', 'Water the tulips'],
+  },
+  {
+    id: 'm-lighthouse',
+    band: 'medium',
+    kind: 'book',
+    title: 'The Lighthouse Cat',
+    text: "Every night, Old Tom climbed the 99 steps of the lighthouse to switch on the great lamp. His cat, Mittens, climbed with him. One stormy night, Tom's knee hurt too much to climb. Mittens raced up the stairs and batted the switch with her paw. The lamp blazed, and the fishing boats came home safe.",
+    question: 'Who turned on the lamp during the storm?',
+    choices: ['Mittens the cat', 'Old Tom', 'A fisherman', 'Nobody did'],
+  },
+  {
+    id: 'm-beach',
+    band: 'medium',
+    kind: 'list',
+    title: 'Packing for the Beach',
+    text: 'Pack: sunscreen, two towels, a shovel and pail, a kite, sandwiches and a big jug of water.\n\nLeave at home: the sled, the snow boots, and the cat (she hates sand).',
+    question: 'Why is the cat staying home?',
+    choices: ['She hates sand', 'She is asleep', 'There is no room', 'She is too small'],
+  },
+
+  // ---- Hard (ages 10 to 12) ----
+  {
+    id: 'h-log',
+    band: 'hard',
+    kind: 'diary',
+    title: "Captain Maple's Log",
+    text: 'Day 12. The sea has been calm for three days, and the crew is growing restless. Without wind, our sails hang like laundry on a still afternoon. We have rationed the fresh water, so each sailor gets two cups a day.\n\nThis morning, Pip the cabin boy spotted a flock of gulls to the west. Gulls rarely fly far from land, so I have ordered the crew to row in that direction. If I am right, we will reach an island with fresh water before the week is out.',
+    question: 'Why did the captain decide to head west?',
+    choices: [
+      'Gulls are a sign that land is near',
+      'The wind was blowing west',
+      'The crew wanted to rest',
+      'Pip asked to go that way',
+    ],
+  },
+  {
+    id: 'h-council',
+    band: 'hard',
+    kind: 'letter',
+    title: 'To the Town Council',
+    text: 'Dear Members of the Town Council,\n\nI am writing about the empty lot on Birch Street. Right now it is full of weeds and broken glass, and nobody can use it. My class has a plan: we would like to turn it into a community garden. Families could grow vegetables, and the food bank could receive whatever is left over. Our teacher has offered to help, and the hardware store will donate tools. All we need is your permission. Please vote yes at your meeting on Thursday.\n\nSincerely, Amara, Grade 5',
+    question: 'What is the main purpose of the letter?',
+    choices: [
+      'To ask permission to build a garden',
+      'To complain about the hardware store',
+      'To invite people to a picnic',
+      'To sell vegetables to the town',
+    ],
+  },
+  {
+    id: 'h-lantern',
+    band: 'hard',
+    kind: 'book',
+    title: 'The Last Lamplighter',
+    text: 'In the old town of Fennick, a lamplighter named Esme walked the streets each dusk, lighting every lantern with a long brass pole. One autumn, the town put in electric lights that switched on by themselves. People stopped saying hello to Esme, and soon they forgot her.\n\nThen, one winter night, a storm knocked out the power. The streets went black. Out of the darkness came a small, steady glow: Esme, walking from lantern to lantern, just as she always had. From then on, Fennick kept an old lantern on every corner, and Esme lit them every night.',
+    question: 'What lesson does the story suggest?',
+    choices: [
+      'Old ways can still be useful',
+      'Storms are dangerous',
+      'Electric lights are always better',
+      'Nobody should go out at night',
+    ],
+  },
+  {
+    id: 'h-fair',
+    band: 'hard',
+    kind: 'notice',
+    title: 'Science Fair Rules',
+    text: "Every project must ask a question and test it. A poster that only shows facts is a report, not an experiment.\n\nWrite down your question, your guess (called a hypothesis), the steps you followed and what happened. Projects with fire, sharp tools or living animals need a teacher's signature first. Judges give extra points for testing more than once, because a single result might just be luck.",
+    question: 'Why do judges give extra points for testing more than once?',
+    choices: [
+      'One result might just be luck',
+      'It makes the poster bigger',
+      'It uses more materials',
+      'Teachers like long projects',
+    ],
+  },
+  {
+    id: 'h-night',
+    band: 'hard',
+    kind: 'poem',
+    title: 'The Night Library',
+    text: "When the last reader shuts the door\nand footsteps fade across the floor,\nthe books begin to stretch and yawn\nand whisper tales till almost dawn.\nThe pirate brags about his gold,\nthe dragon speaks of caves of old,\nthe princess laughs, the rabbits race,\nand moonlight dances on each face.\nBut when the key turns in the lock\nat nine o'clock by the tower clock,\nthey hush, and close, and stand up tall,\nas if they'd never talked at all.",
+    question: 'What happens when the library opens in the morning?',
+    choices: [
+      'The books go quiet and still',
+      'The books keep whispering',
+      'The dragon flies away',
+      'The moonlight comes in',
+    ],
+  },
+  {
+    id: 'h-beavers',
+    band: 'hard',
+    kind: 'book',
+    title: 'The Beavers of Mosswood',
+    text: 'The beavers of Mosswood had argued for a week. Half wanted to build the new dam at the bend in the creek, where the water was slow. The others wanted it at the narrows, where the banks were close together and fewer logs would be needed.\n\nOld Grizzleback listened to both sides. Then she said, "The bend has slow water, but the narrows will save us a month of work. We build at the narrows, and we plant willows at the bend for next year\'s food." Both sides grumbled, but by spring everyone agreed she had chosen wisely.',
+    question: 'Why did Grizzleback choose the narrows?',
+    choices: [
+      'It needed fewer logs and less work',
+      'The water there was slow',
+      'Willows already grew there',
+      'It was closest to her lodge',
+    ],
+  },
+  {
+    id: 'h-robin',
+    band: 'hard',
+    kind: 'diary',
+    title: 'Field Notes: The Hedge',
+    text: 'April 3. A robin keeps carrying dry grass into the hedge.\n\nApril 5. I counted her trips: fourteen in one hour!\n\nApril 9. She sits in the hedge most of the day now and only leaves for a few minutes at a time. I think there must be eggs.\n\nApril 22. Tiny peeping sounds! Both robins fly back and forth with worms.\n\nApril 30. I peeked from far away and saw three fluffy babies with wide yellow mouths.',
+    question: 'On April 9, why does the writer think there are eggs?',
+    choices: [
+      'The robin stays on the nest most of the day',
+      'The writer heard peeping',
+      'The writer saw the eggs',
+      'The robins were carrying worms',
+    ],
+  },
+  {
+    id: 'h-station',
+    band: 'hard',
+    kind: 'letter',
+    title: 'From Fire Station 4',
+    text: 'Dear students of Room 12,\n\nThank you for the cards and the giant banner. It hangs above our trucks, and it makes us smile every time the alarm rings.\n\nMany of you asked what our hardest job is. It is not fighting fires. It is teaching people how to prevent them, because a fire that never starts is the best kind. Please remember to test your smoke alarms with a grown-up.\n\nYour friends at Station 4',
+    question: 'According to the letter, what is the best kind of fire?',
+    choices: ['One that never starts', 'A small one', 'A campfire', 'One far away'],
+  },
+  {
+    id: 'h-museum',
+    band: 'hard',
+    kind: 'notice',
+    title: 'Hollow Oak Museum Guide',
+    text: 'The museum has three floors. Dinosaurs and fossils are on the ground floor. Climb the stairs to the second floor for the space room, where you can touch a real meteorite.\n\nThe top floor holds the butterfly garden, which is kept warm and damp, so you may want to leave your coat in the lockers by the entrance. The cafe is next to the gift shop, behind the giant whale skeleton.',
+    question: 'Why might you leave your coat in a locker?',
+    choices: [
+      'The butterfly garden is warm',
+      'Coats are not allowed inside',
+      'The meteorite might scratch it',
+      'The cafe is very cold',
+    ],
+  },
+  {
+    id: 'h-quill',
+    band: 'hard',
+    kind: 'book',
+    title: "The Inventor's Mistake",
+    text: 'Professor Quill wanted to build a machine that folded laundry. After months of work, she switched it on. The machine whirred, clanked and flung her socks across the room. It tied her scarves in knots. It turned a shirt inside out four times.\n\nThe professor sighed and nearly gave up. Then her nephew tossed a lump of bread dough into the machine as a joke. Out came a perfect braided loaf. Professor Quill never folded laundry with it, but her bakery became the most famous in town.',
+    question: 'What does the story show about mistakes?',
+    choices: [
+      'They can lead to new ideas',
+      'They should be kept secret',
+      'They only happen to inventors',
+      'They mean you should give up',
+    ],
+  },
+  {
+    id: 'h-feeder',
+    band: 'hard',
+    kind: 'recipe',
+    title: 'Pinecone Bird Feeder',
+    text: 'You need a pinecone, a long piece of string, sunflower butter and birdseed.\n\nFirst, tie the string tightly around the top of the pinecone. Next, use a spoon to spread sunflower butter into all the gaps. Then roll the pinecone in a bowl of birdseed until it is covered. Finally, hang it from a branch you can see from a window, and watch who comes to visit.',
+    question: 'What do you do right after spreading the sunflower butter?',
+    choices: [
+      'Roll the pinecone in birdseed',
+      'Tie the string to the pinecone',
+      'Hang it from a branch',
+      'Watch for birds',
+    ],
+  },
+  {
+    id: 'h-pie',
+    band: 'hard',
+    kind: 'book',
+    title: 'The Case of the Missing Pie',
+    text: 'Detective Mole studied the kitchen. The windowsill where the cherry pie had cooled was empty. There were crumbs on the floor, a trail of flour leading to the back door and a long red hair caught on the latch.\n\nBadger had short gray fur. Rabbit had soft white fur. Fox, who lived across the field, had red fur and a famous love of cherry pie.\n\n"I believe," said Mole, brushing off his paws, "that we should pay a visit across the field."',
+    question: 'Who does Detective Mole think took the pie?',
+    choices: ['Fox', 'Badger', 'Rabbit', 'Nobody, it fell'],
+  },
+];
+
+export const passagesFor = (band: Difficulty): Passage[] => PASSAGES.filter((p) => p.band === band);
+
+/** Word limits by band (a test checks). */
+export const WORD_LIMIT: Record<Difficulty, number> = { easy: 50, medium: 100, hard: 150 };

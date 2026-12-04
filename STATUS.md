@@ -1,6 +1,6 @@
 # Status: Mr. Rodgers' Neighborhood (rodneyRacoon)
 
-Last updated: Dec 3, 2026 (Magpie on the Map photos).
+Last updated: Dec 4, 2026 (Library After Dark).
 History: `docs/decisions.md`.
 
 ## Goals
@@ -42,6 +42,11 @@ are playable with rewards, audio and parent settings.
   often events come, store math difficulty.
   Dec 3 (on `claude/project-thread-d8edrs`): richer backdrops and models, a family story at
   each stop, Grandma June's diary on the trail, and a Real place card with a credited photo.
+
+- **Library After Dark (on `claude/project-thread-oo2u38`, PR open):** the reading mystery game:
+  find which wind-up toy Smudge the Ink Weasel hides in before midnight, by reading passages for
+  clues and photographing toys; 36 original passages, Easy / Medium / Hard, tablet-first controls
+  (`src/games/library-after-dark/CLAUDE.md`). Needs a play-test: clock length, toy speed, passages.
 
 - **On `main`:** M0–M7b, M9 and most of M10. All 40 levels with cut scenes; adaptive difficulty;
   a danger chasing the hero on each page; the world overview; coins, the 21-item shop and the
