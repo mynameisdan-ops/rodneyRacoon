@@ -28,6 +28,8 @@ import { DEFAULT_AUDIO, migrate } from '../state/schema';
  *     #demo/wagons/hunt  #demo/wagons/map  #demo/wagons/event  #demo/wagons/end  (Western Wagons; add
  *     /easy, /medium or /hard last to pick the difficulty)
  *   #demo/magpie  #demo/magpie/europe/2 (Magpie on the Map: the Bureau, a region's case)
+ *   #demo/library  #demo/library/intro  #demo/library/play  #demo/library/read  #demo/library/album
+ *     #demo/library/caught  #demo/library/midnight  (Library After Dark; add /easy, /medium or /hard)
  *   #demo/page/12/blocks, #demo/page/3/mix, #demo/page/3/mix+blocks (Sam with those settings on)
  *   #demo/page/30/addsub (Sam on "+ and − only"), #demo/worlds/5/home (Sam home, the Harder
  *     trail open), #demo/map/1/trail1 (Sam on the Harder trail); flags join with +
@@ -203,6 +205,14 @@ function screenFor(hash: string, sam: Profile): Screen {
       return arg === undefined
         ? { name: 'game', id: 'magpie-map' }
         : { name: 'game', id: 'magpie-map', devStart: { region: arg, caseNo, seed: 7 } };
+    }
+    case 'library': {
+      // #demo/library (title), #demo/library/<screen>[/<difficulty>].
+      const parts = hash.split('/').slice(2);
+      const difficulty = parts.find((p) => p === 'easy' || p === 'medium' || p === 'hard');
+      return parts[0]
+        ? { name: 'game', id: 'library-after-dark', devStart: { screen: parts[0], difficulty } }
+        : { name: 'game', id: 'library-after-dark' };
     }
     default:
       return { name: 'menu' };
