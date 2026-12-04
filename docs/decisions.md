@@ -126,8 +126,8 @@ settings) and `docs/archive/decisions-2026-11.md` (Nov 6–13, 2026: Pages, the 
 
 ## 2026-12-04: The shop triples (21 to 67 items)
 
-- Dan asked for about three times the shop. 46 new items: 32 new drawings and 14 more in the
-  existing slots (8 hats, 6 capes, 6 packs, 7 pets), plus recolors (school bag, snow cape, black cat).
+- Dan asked for about three times the shop. 46 new items: 43 new drawings (8 hats, 8 glasses, 6 capes, 6 packs, 8 shoes,
+  7 pets) and 3 recolors (school bag, snow cape, black cat).
 - Two new slots, chosen because they show on the hero in every pose and in the cut-in:
   Glasses (`specs`, drawn in head units like hats) and Shoes (`boots`, drawn in a shin's frame,
   replacing his own boots). Saves need no migration since gear is a slot-to-id map.
