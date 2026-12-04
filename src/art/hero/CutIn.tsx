@@ -110,6 +110,7 @@ export function CutIn({
               weight={0.36}
               wind={0.5}
               hat={wornItem(avatar.gear, 'hat')}
+              specs={wornItem(avatar.gear, 'specs')}
             />
           </g>
           {sweep > -300 && sweep < 1500 && (

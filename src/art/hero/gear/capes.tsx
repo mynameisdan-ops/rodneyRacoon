@@ -122,5 +122,94 @@ function CapePattern({
           <path d="M36 66 Q41 61 46 66 T56 66" />
         </g>
       );
+    case 'dots':
+      return (
+        <g fill={accent} {...ink(IN)}>
+          {[
+            [46, 64, 3],
+            [38, 82, 4],
+            [50, 92, 3],
+            [30, 100, 3.6],
+            [44, 110, 4.4],
+            [22, 120, 3.4],
+            [36, 126, 3],
+            [50, 126, 2.6],
+          ].map(([x, y, r]) => (
+            <circle key={`${x}-${y}`} cx={x} cy={y} r={r} />
+          ))}
+        </g>
+      );
+    case 'checks':
+      return (
+        <g fill={accent}>
+          {Array.from({ length: 12 }, (_, row) =>
+            Array.from({ length: 7 }, (_, col) =>
+              (row + col) % 2 === 0 ? (
+                <rect key={`${row}-${col}`} x={6 + col * 8} y={44 + row * 8} width={8} height={8} />
+              ) : null,
+            ),
+          )}
+        </g>
+      );
+    case 'zigzag':
+      return (
+        <g fill="none" stroke={accent} strokeWidth={3.4} strokeLinejoin="round">
+          <path d="M4 128 L11 120 L18 128 L25 120 L32 128 L39 120 L46 128 L53 120 L60 128" />
+          <path d="M14 104 L21 96 L28 104 L35 96 L42 104 L49 96 L56 104" />
+          <path d="M24 80 L31 72 L38 80 L45 72 L52 80 L59 72" />
+          <path d="M38 58 L44 52 L50 58 L56 52" />
+        </g>
+      );
+    case 'hearts':
+      return (
+        <g fill={accent} {...ink(IN)}>
+          {[
+            [45, 68, 0.7],
+            [36, 92, 0.95],
+            [48, 106, 0.7],
+            [24, 120, 0.85],
+            [42, 126, 0.8],
+          ].map(([x, y, k]) => (
+            <path
+              key={`${x}-${y}`}
+              d="M0 5 C-7 0 -6 -5 -3 -5 C-1.4 -5 0 -4 0 -2.6 C0 -4 1.4 -5 3 -5 C6 -5 7 0 0 5 Z"
+              transform={`translate(${x} ${y}) scale(${k})`}
+            />
+          ))}
+        </g>
+      );
+    case 'bolts':
+      return (
+        <g fill={accent} {...ink(IN)}>
+          {[
+            [45, 62, 0.8],
+            [34, 88, 1.1],
+            [22, 116, 1],
+            [44, 112, 0.8],
+          ].map(([x, y, k]) => (
+            <path
+              key={`${x}-${y}`}
+              d="M2 -10 L-5 1 L0 1 L-3 10 L6 -2 L1 -2 L4 -10 Z"
+              transform={`translate(${x} ${y}) scale(${k})`}
+            />
+          ))}
+        </g>
+      );
+    case 'rainbow':
+      return (
+        <>
+          {['#e63946', '#ff8a3d', '#ffd84a', '#3fae6a', '#2f6fd6', '#7a5cff'].map((col, i) => (
+            <path
+              key={col}
+              d={`M${62 - i * 8} 40 Q${50 - i * 8} 90 ${36 - i * 8} 145 L${28 - i * 8} 145 Q${42 - i * 8} 90 ${54 - i * 8} 40 Z`}
+              fill={col}
+            />
+          ))}
+          <g fill={accent}>
+            <path d={STAR} transform="translate(40 76) scale(0.8)" />
+            <path d={STAR} transform="translate(28 108) scale(0.7)" />
+          </g>
+        </>
+      );
   }
 }

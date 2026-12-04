@@ -1,5 +1,5 @@
 import { ink, shade, tint } from '../../style';
-import { type Item, OUT, IN, STAR } from './kit';
+import { type Item, OUT, IN, STAR, BRASS } from './kit';
 
 /** A hat, in head units; `s` is the head's scale (lines match the body's) and `weight` thins them. */
 export function Hat({ item, s, weight = 1 }: { item: Item<'hat'>; s: number; weight?: number }) {
@@ -207,6 +207,227 @@ export function Hat({ item, s, weight = 1 }: { item: Item<'hat'>; s: number; wei
             d="M20 -44 L24 -48"
             stroke={tint(c, 0.6)}
             strokeWidth={lw * 1.4}
+            strokeLinecap="round"
+          />
+        </g>
+      );
+    case 'cap':
+      return (
+        <g className="gear-hat">
+          {/* The bill points forward, the way he faces. */}
+          <path d="M18 -21 Q38 -25 50 -17 Q44 -12 18 -14 Z" fill={shade(c, 0.15)} {...o} />
+          <path
+            d="M-27 -17 C-29 -39 -13 -48 2 -48 C20 -48 31 -38 30 -18 Q2 -12 -27 -17 Z"
+            fill={c}
+            {...o}
+          />
+          <path
+            d="M-27 -17 C-29 -39 -13 -48 2 -48 C-9 -43 -14 -32 -13 -14.8 Q-21 -15 -27 -17 Z"
+            fill={shade(c, 0.28)}
+          />
+          <path
+            d="M2 -48 Q9 -34 7 -15 M-12 -44 Q-10 -30 -11 -16"
+            fill="none"
+            stroke={shade(c, 0.3)}
+            strokeWidth={lw}
+          />
+          <path d={STAR} transform="translate(18 -30) scale(1.3)" fill={a} {...i} />
+          <circle cx={2} cy={-48} r={2.6} fill={shade(c, 0.2)} {...i} />
+          <path
+            d="M10 -45 Q22 -42 26 -33"
+            fill="none"
+            stroke={tint(c, 0.55)}
+            strokeWidth={lw * 1.5}
+            strokeLinecap="round"
+          />
+        </g>
+      );
+    case 'beanie':
+      return (
+        <g className="gear-hat">
+          <path
+            d="M-27 -20 C-29 -43 -13 -52 2 -52 C20 -52 32 -42 30 -20 Z"
+            fill={c}
+            {...o}
+          />
+          <path d="M-27 -20 C-29 -43 -13 -52 2 -52 C-9 -46 -14 -34 -13 -20 Z" fill={shade(c, 0.28)} />
+          <path
+            d="M-12 -46 V-26 M-3 -50 V-26 M6 -51 V-26 M15 -49 V-26 M23 -45 V-26"
+            stroke={shade(c, 0.22)}
+            strokeWidth={lw}
+          />
+          <path d="M-29 -13 Q2 -7 32 -13 L31 -25 Q2 -19 -28 -25 Z" fill={tint(c, 0.12)} {...o} />
+          <path d="M-28 -18 Q2 -12 31.5 -18" fill="none" stroke={shade(c, 0.2)} strokeWidth={lw} />
+          {/* The bobble, in the second color. */}
+          <circle cx={1} cy={-55} r={8} fill={a} {...o} />
+          <path
+            d="M-3 -58 Q0 -61 4 -59"
+            fill="none"
+            stroke={tint(a, 0.6)}
+            strokeWidth={lw * 1.4}
+            strokeLinecap="round"
+          />
+        </g>
+      );
+    case 'party':
+      return (
+        <g className="gear-hat">
+          <path d="M-16 -27 Q6 -92 6 -92 L28 -30 Q6 -21 -16 -27 Z" fill={c} {...o} />
+          <path d="M-16 -27 L6 -92 L-2 -24 Q-10 -24.5 -16 -27 Z" fill={shade(c, 0.25)} />
+          <g fill={a} {...i}>
+            <circle cx={9} cy={-36} r={3.4} />
+            <circle cx={-3} cy={-48} r={2.8} />
+            <circle cx={12} cy={-58} r={2.6} />
+            <circle cx={3} cy={-72} r={2.1} />
+            <circle cx={20} cy={-37} r={2.2} />
+          </g>
+          <path
+            d="M-16.5 -27 Q6 -20.5 28 -30"
+            fill="none"
+            stroke={a}
+            strokeWidth={lw * 2.4}
+            strokeLinecap="round"
+          />
+          <g fill={a} {...i}>
+            <path d="M6 -92 L0 -101 L6 -97 L8 -104 L10 -96 L16 -100 Z" />
+          </g>
+        </g>
+      );
+    case 'cowboy':
+      return (
+        <g className="gear-hat">
+          <path
+            d="M-44 -26 Q-40 -14 3 -12 Q46 -14 50 -26 Q40 -18 3 -20 Q-34 -18 -44 -26 Z"
+            fill={tint(c, 0.12)}
+            {...o}
+          />
+          <path
+            d="M-24 -18 C-26 -40 -18 -52 -6 -50 Q2 -44 10 -50 C24 -52 31 -40 29 -18 Q3 -14 -24 -18 Z"
+            fill={c}
+            {...o}
+          />
+          <path
+            d="M-24 -18 C-26 -40 -18 -52 -6 -50 C-12 -42 -13 -30 -12 -16.2 Q-18 -16.6 -24 -18 Z"
+            fill={shade(c, 0.28)}
+          />
+          <path d="M2 -46 Q3 -38 2 -30" fill="none" stroke={shade(c, 0.35)} strokeWidth={lw} />
+          <path d="M-24.4 -20 Q3 -15 29.4 -20 L29 -27 Q3 -21.5 -24.6 -27 Z" fill={a} {...i} />
+          <path d={STAR} transform="translate(4 -23.6) scale(0.9)" fill={BRASS} />
+          <path
+            d="M14 -48 Q24 -44 26 -32"
+            fill="none"
+            stroke={tint(c, 0.5)}
+            strokeWidth={lw * 1.5}
+            strokeLinecap="round"
+          />
+        </g>
+      );
+    case 'chef':
+      return (
+        <g className="gear-hat">
+          <path
+            d="M-22 -30 C-36 -36 -32 -58 -16 -56 C-14 -72 8 -76 14 -62 C26 -70 42 -56 30 -42 C34 -36 30 -30 28 -30 Z"
+            fill={c}
+            {...o}
+          />
+          <path
+            d="M-22 -30 C-36 -36 -32 -58 -16 -56 C-20 -48 -14 -40 -8 -30 Z"
+            fill={shade(c, 0.12)}
+          />
+          <path
+            d="M-6 -56 Q-4 -46 -6 -34 M12 -60 Q14 -48 12 -34"
+            fill="none"
+            stroke={shade(c, 0.18)}
+            strokeWidth={lw}
+          />
+          <path d="M-24 -14 Q3 -9 30 -14 L29 -32 Q3 -27 -23 -32 Z" fill={c} {...o} />
+          <path d="M-24 -14 Q-18 -12 -12 -11.6 L-11 -29 Q-17 -30 -23 -32 Z" fill={shade(c, 0.14)} />
+          <path d="M-23.6 -19 Q3 -14 29.6 -19" fill="none" stroke={a} strokeWidth={lw * 1.6} />
+        </g>
+      );
+    case 'pirate':
+      return (
+        <g className="gear-hat">
+          <path
+            d="M-27 -18 C-29 -38 -13 -45 2 -45 C20 -45 31 -37 31 -18 Q2 -12 -27 -18 Z"
+            fill={shade(c, 0.1)}
+            {...o}
+          />
+          {/* The upturned brim, two points, trimmed in gold. */}
+          <path
+            d="M-40 -34 Q-30 -20 3 -18 Q36 -20 46 -36 Q40 -50 28 -48 Q20 -64 3 -64 Q-14 -64 -22 -48 Q-34 -50 -40 -34 Z"
+            fill={c}
+            {...o}
+          />
+          <path
+            d="M-40 -34 Q-30 -20 3 -18 Q36 -20 46 -36"
+            fill="none"
+            stroke={a}
+            strokeWidth={lw * 2.2}
+            strokeLinecap="round"
+          />
+          <path
+            d="M-40 -34 Q-34 -50 -22 -48 Q-14 -64 3 -64 Q-10 -56 -12 -40 Q-14 -28 -6 -19 Q-30 -22 -40 -34 Z"
+            fill={tint(c, 0.12)}
+          />
+          {/* A friendly skull and crossbones. */}
+          <path d="M-3 -25 L13 -37 M-3 -37 L13 -25" stroke="#fffaf0" strokeWidth={lw * 2.4} strokeLinecap="round" />
+          <circle cx={5} cy={-36} r={6} fill="#fffaf0" {...i} />
+          <rect x={1.5} y={-33} width={7} height={5} rx={1.6} fill="#fffaf0" {...i} />
+          <circle cx={2.6} cy={-36.5} r={1.5} fill={c} />
+          <circle cx={7.4} cy={-36.5} r={1.5} fill={c} />
+        </g>
+      );
+    case 'tophat':
+      return (
+        <g className="gear-hat">
+          <ellipse cx={3} cy={-20} rx={35} ry={7} fill={tint(c, 0.12)} {...o} />
+          <path d="M-20 -22 L-18 -74 Q4 -80 26 -74 L26 -22 Q3 -16 -20 -22 Z" fill={c} {...o} />
+          <path d="M-20 -22 L-18 -74 Q-10 -76.5 -6 -76.8 L-6 -19.4 Q-14 -20 -20 -22 Z" fill={shade(c, 0.3)} />
+          <ellipse cx={4} cy={-75} rx={22} ry={4.4} fill={tint(c, 0.15)} {...i} />
+          <path d="M-20 -26 Q3 -21 26 -26 L26 -34 Q3 -29 -19.6 -34 Z" fill={a} {...i} />
+          <path
+            d="M15 -70 V-38"
+            stroke={tint(c, 0.4)}
+            strokeWidth={lw * 1.6}
+            strokeLinecap="round"
+          />
+        </g>
+      );
+    case 'knight':
+      return (
+        <g className="gear-hat">
+          {/* The plume streams back from the crest. */}
+          <path
+            className="gear-plume"
+            d="M-2 -50 Q-22 -70 -48 -58 Q-38 -54 -40 -46 Q-28 -52 -22 -42 Q-14 -48 -6 -44 Z"
+            fill={a}
+            {...o}
+          />
+          <path d="M-30 -58 Q-20 -56 -12 -49" fill="none" stroke={shade(a, 0.3)} strokeWidth={lw} />
+          <path
+            d="M-28 -14 C-30 -40 -14 -50 2 -50 C20 -50 32 -40 31 -14 L24 -14 Q22 -18 22 -22 L14 -22 Q12 -18 12 -14 Q-8 -10 -28 -14 Z"
+            fill={c}
+            {...o}
+          />
+          <path
+            d="M-28 -14 C-30 -40 -14 -50 2 -50 C-9 -45 -15 -32 -14 -11.6 Q-21 -12.4 -28 -14 Z"
+            fill={shade(c, 0.28)}
+          />
+          {/* The ridge and the nose guard. */}
+          <path d="M2 -50 Q9 -36 7 -14" fill="none" stroke={shade(c, 0.35)} strokeWidth={lw * 1.6} />
+          <path d="M14.5 -22 L21.5 -22 L20 -4 Q18 -1 16 -4 Z" fill={c} {...i} />
+          <path d="M-28.4 -20 Q2 -14 31 -20" fill="none" stroke={shade(c, 0.3)} strokeWidth={lw} />
+          <g fill={shade(c, 0.4)}>
+            {[-20, -8, 4].map((x) => (
+              <circle key={x} cx={x} cy={-16.6 + (x + 20) * 0.06} r={1.5} />
+            ))}
+          </g>
+          <path
+            d="M12 -47 Q24 -43 28 -32"
+            fill="none"
+            stroke={tint(c, 0.7)}
+            strokeWidth={lw * 1.6}
             strokeLinecap="round"
           />
         </g>

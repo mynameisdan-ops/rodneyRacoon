@@ -123,3 +123,13 @@ settings) and `docs/archive/decisions-2026-11.md` (Nov 6–13, 2026: Pages, the 
   is needed. Gentle costs in minutes; the clock stops while reading. Easy / Medium / Hard by age.
 - Dan asked for tablet-first controls with keyboard support: hold pads, Jump and Camera, a big
   Read button; arrows, Up, Space, Enter, L on a keyboard.
+
+## 2026-12-04: The shop triples (21 to 67 items)
+
+- Dan asked for about three times the shop. 46 new items: 43 new drawings (8 hats, 8 glasses, 6 capes, 6 packs, 8 shoes,
+  7 pets) and 3 recolors (school bag, snow cape, black cat).
+- Two new slots, chosen because they show on the hero in every pose and in the cut-in:
+  Glasses (`specs`, drawn in head units like hats) and Shoes (`boots`, drawn in a shin's frame,
+  replacing his own boots). Saves need no migration since gear is a slot-to-id map.
+- Prices keep the old 20 to 350 range so every tab has something cheap; each tab is cheapest
+  first. The shelf is now 4 columns and scrolls, with 6 tabs.

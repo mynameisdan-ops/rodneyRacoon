@@ -49,7 +49,7 @@ are playable with rewards, audio and parent settings.
   (`src/games/library-after-dark/CLAUDE.md`). Needs a play-test: clock length, toy speed, passages.
 
 - **On `main`:** M0–M7b, M9 and most of M10. All 40 levels with cut scenes; adaptive difficulty;
-  a danger chasing the hero on each page; the world overview; coins, the 21-item shop and the
+  a danger chasing the hero on each page; the world overview; coins, the shop (67 items in 6 tabs since Dec 4) and the
   40-sticker book; the Saturday-morning cartoon look (M7b) in all five worlds and the UI.
 - **M9, audio:** synthesized effects for every screen and cut scene, a theme per world (no tune
   under a timed page), stings, per-device volumes and a mute button on the map (save v6).

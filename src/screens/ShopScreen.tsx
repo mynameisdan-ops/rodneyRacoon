@@ -17,8 +17,10 @@ interface Props {
 
 const SLOT_NAMES: Record<GearSlot, string> = {
   hat: 'Hats',
+  specs: 'Glasses',
   cape: 'Capes',
   pack: 'Packs',
+  boots: 'Shoes',
   pet: 'Pets',
 };
 
@@ -92,7 +94,8 @@ export function ShopScreen({ profile, onBuy, onToggle, onBack }: Props) {
               </button>
             ))}
           </div>
-          <div className="shop__grid">
+          {/* Keyed so a new tab starts at the top of its shelf. */}
+          <div className="shop__grid" key={slot}>
             {items.map((item) => (
               <ItemCard
                 key={item.id}
@@ -130,7 +133,7 @@ function ItemCard({
   ].join(' ');
   return (
     <button type="button" className={cls} onClick={onSelect} aria-pressed={selected}>
-      <ItemIcon item={item} size={110} />
+      <ItemIcon item={item} size={96} />
       <span className="item-card__name">{item.name}</span>
       {state === 'owned' ? (
         <span className="item-card__owned">{worn ? '✓ Wearing' : '✓ Yours'}</span>

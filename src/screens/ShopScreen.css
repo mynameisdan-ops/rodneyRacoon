@@ -112,27 +112,30 @@
 
 .shop__shelf {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
 }
 
 .shop__tabs {
   display: flex;
-  gap: 14px;
+  gap: 10px;
 }
 
 .shop__tab {
   flex: 1;
-  height: 88px;
+  min-width: 0;
+  height: 96px;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 0;
   border: 3px solid var(--ink);
   border-radius: 22px;
   background: rgba(255, 248, 232, 0.6);
-  font-size: 26px;
+  font-size: 21px;
   font-weight: 800;
 }
 
@@ -142,13 +145,21 @@
 }
 
 .shop__grid {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 188px;
+  gap: 14px;
+  /* Room for the cards' shadow and the selected outline. */
+  padding: 8px 8px 14px;
+  margin: -8px -8px 0;
 }
 
 .item-card {
-  height: 220px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -176,8 +187,10 @@
 }
 
 .item-card__name {
-  font-size: 22px;
+  font-size: 19px;
   font-weight: 800;
+  line-height: 1.1;
+  text-align: center;
 }
 
 .item-card__price,

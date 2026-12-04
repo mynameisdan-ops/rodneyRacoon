@@ -34,9 +34,17 @@ item id. New levels go at the end (in a new world).
 
 ## Add a shop item
 
-A row in `shop.ts` (cheapest first within its slot). A new look also needs its `art` key in the
-slot's type (`HatArt`, `CapePattern`, `PackArt`, `PetArt`) and a drawing in
-`art/hero/gear/<slot>.tsx`. Check it in `#gallery` and `#demo/shop`.
+A row in `shop.ts` (cheapest first within its slot). A recolor is just a row. A new look also
+needs its `art` key in the slot's type (`HatArt`, `SpecsArt`, `CapePattern`, `PackArt`,
+`BootArt`, `PetArt`), a drawing in `art/hero/gear/<slot>.tsx` and an icon frame in
+`gear/layout.ts` (and a `HAT_LINE` for a hat that covers hair). Check it in `#gallery-icons`,
+`#gallery-gear-poses` and `#demo/shop`.
+
+## Add a shop slot
+
+Add it to `GEAR_SLOTS` (the order is the shop's tab order) and `ShopItem`, a tab name in
+`ShopScreen.tsx`, a drawing file in `art/hero/gear/` placed in `Hero.tsx`, and its marker in
+`art.test.ts`. Saves need no migration: gear is a map of slot to item id.
 
 ## Writing rules
 

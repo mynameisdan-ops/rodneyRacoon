@@ -17,6 +17,27 @@ import { ScenePreview } from './ScenePreview';
  * `#gallery-poses` (or `gear`, `gear-poses`, `icons`, `hair`, `stickers`, `worlds`) shows one
  * section on its own, for screenshots; `#gallery-worlds-1` shows one world's backdrops.
  */
+/** Outfits for the every-pose rows: one row each, so every slot's gear is seen moving. */
+const GEAR_SETS = [
+  { hat: 'viking-helmet', cape: 'flame-cape', pack: 'bedroll', pet: 'fox' },
+  {
+    hat: 'knight-helmet',
+    specs: 'hero-mask',
+    cape: 'rainbow-cape',
+    pack: 'eagle-wings',
+    boots: 'rocket-boots',
+    pet: 'dino',
+  },
+  {
+    hat: 'ball-cap',
+    specs: 'sunglasses',
+    cape: 'checker-cape',
+    pack: 'guitar',
+    boots: 'roller-skates',
+    pet: 'parrot',
+  },
+];
+
 export function ArtGallery({ section }: { section?: string }) {
   const show = (name: string) => !section || section === name;
   // #gallery-worlds-1 shows one world's backdrops.
@@ -150,21 +171,16 @@ export function ArtGallery({ section }: { section?: string }) {
       {show('gear-poses') && (
         <>
           <h1>All gear, every pose</h1>
-          <div className="gallery__row">
-            {HERO_POSES.map((pose) => (
-              <figure key={pose}>
-                <Hero
-                  avatar={{
-                    ...DEFAULT_AVATAR,
-                    gear: { hat: 'viking-helmet', cape: 'flame-cape', pack: 'bedroll', pet: 'fox' },
-                  }}
-                  pose={pose}
-                  size={200}
-                />
-                <figcaption>{pose}</figcaption>
-              </figure>
-            ))}
-          </div>
+          {GEAR_SETS.map((gear, i) => (
+            <div className="gallery__row" key={i}>
+              {HERO_POSES.map((pose) => (
+                <figure key={pose}>
+                  <Hero avatar={{ ...DEFAULT_AVATAR, gear }} pose={pose} size={200} />
+                  <figcaption>{pose}</figcaption>
+                </figure>
+              ))}
+            </div>
+          ))}
         </>
       )}
       {show('hair') && (

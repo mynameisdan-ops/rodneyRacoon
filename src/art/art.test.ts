@@ -212,7 +212,14 @@ describe('hero', () => {
           pose: 'walk',
         }),
       );
-      const marker = { hat: 'gear-hat', cape: item.color, pack: 'gear-pack', pet: 'hero-pet' };
+      const marker = {
+        hat: 'gear-hat',
+        specs: 'gear-specs',
+        cape: item.color,
+        pack: 'gear-pack',
+        boots: 'gear-boot',
+        pet: 'hero-pet',
+      };
       expect(svg).toContain(marker[item.slot]);
       expect(svg).not.toContain('NaN');
       expect(svg).not.toContain('filter');
