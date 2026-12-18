@@ -63,6 +63,15 @@ export const BASE_SKILL_IDS = [
 ] as const;
 export type BaseSkillId = (typeof BASE_SKILL_IDS)[number];
 
+/** Fractions of a number (World 6): sharing, so they count as ÷ for the page settings. */
+export const FRACTION_SKILLS: readonly BaseSkillId[] = [
+  'half-of',
+  'quarter-of',
+  'third-of',
+  'fifth-tenth-of',
+  'part-of',
+];
+
 /**
  * Mixed skills: each problem comes from one of the listed skills (a skill listed
  * twice comes up twice as often). Facts keep the skill that made them, so a missed

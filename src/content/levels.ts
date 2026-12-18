@@ -35,6 +35,8 @@ export const WORLDS: WorldDef[] = [
   { id: 3, name: 'Rushing River' },
   { id: 4, name: 'Misty Mountains' },
   { id: 5, name: 'Canyon to Home' },
+  // A bonus world after home (M15, PLAN §3a): fractions of a number, on every trail.
+  { id: 6, name: 'Hometown Fair' },
 ];
 
 /**
@@ -99,18 +101,7 @@ export const LEVELS: LevelDef[] = [
   { id: 38, world: 5, skill: 'all-four', problems: [10, 14], band: [0, 0.5], obstacle: 'Canyon train', caption: 'Hop the train!', addSub: { skill: 'add-sub-all', problems: [10, 14], band: [0, 0.5] } },
   { id: 39, world: 5, skill: 'all-four', problems: [11, 15], band: [0.3, 0.8], obstacle: 'The last hill', caption: 'Almost home!', addSub: { skill: 'add-sub-all', problems: [11, 15], band: [0.3, 0.8] } },
   { id: 40, world: 5, skill: 'all-four', problems: [12, 16], band: [0.4, 1], obstacle: 'Home', caption: 'Home!', boss: true, addSub: { skill: 'add-sub-all', problems: [12, 16], band: [0.4, 1] } },
-];
-
-/**
- * World 6, the Hometown Fair (M15, PLAN §3a): a bonus world of fractions of a number after
- * home, on every trail. Staged: these rows join `WORLDS` and `LEVELS` once the fair's art
- * (`art/worlds`, `art/obstacles/fair/`) and scene scripts (`cutscenes/fair.ts`) exist, so every
- * level in play always has a scene. Until then only tests read them.
- */
-export const FAIR_WORLD: WorldDef = { id: 6, name: 'Hometown Fair' };
-
-// prettier-ignore
-export const FAIR_LEVELS: LevelDef[] = [
+  // World 6, the Hometown Fair: a bonus world after home (M15).
   { id: 41, world: 6, skill: 'half-of', problems: [10, 14], band: [0, 0.5], obstacle: 'Runaway pie cart', caption: 'Catch the pies!' },
   { id: 42, world: 6, skill: 'half-of', problems: [11, 15], band: [0.4, 1], obstacle: 'Bumper cars', caption: 'Bump through!' },
   { id: 43, world: 6, skill: 'quarter-of', problems: [10, 14], band: [0, 1], obstacle: 'Corn maze', caption: 'Through the maze!', addSub: { skill: 'add-to-100', problems: [12, 16], band: [0.6, 1] } },

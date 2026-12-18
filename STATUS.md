@@ -1,6 +1,6 @@
 # Status: Mr. Rodgers' Neighborhood (rodneyRacoon)
 
-Last updated: Dec 18, 2026 (the play-test passed on the PC and the tablet; M8 no longer uses photos).
+Last updated: Dec 18, 2026 (M15, the Hometown Fair, built and merged).
 History: `docs/decisions.md`.
 
 ## Goals
@@ -88,7 +88,12 @@ are playable with rewards, audio and parent settings.
   game "The Long Way Home". The story opens with a wordless twister scene (backyard → a silly
   twister → gently down the old mine shaft), mirroring the twister clearing at level 40. After
   level 40 comes a **fractions world** (8 bonus levels, whole-number answers such as "½ of 12"),
-  besides the Harder and Faster trails (M15, designed, not built).
+  besides the Harder and Faster trails.
+- **The Hometown Fair (M15, built Dec 18 on `m15-hometown-fair`, merged):** World 6, levels
+  41–48 of fractions of a number ("¾ of 12", whole answers, Blocks too), opens once he is home
+  (level 40) on every trail: the overview's 6th card, a painted fair, a pumpkin chaser and eight
+  scenes ending in a balloon ride home through the fireworks (PLAN §3a). Needs a play-test with
+  the 9-year-old: are the fractions the right size, and do the scenes hitch on the tablet?
 - **The twister opening (built Dec 18 on `story-opening`):** a wordless 16 s scene before level 1's
   first page, once per player (`seenOpening`), skippable, replayed by the twister button on World
   1's map (`#scene-opening`, `#demo/opening`, `#demo/map/1/new`). Needs a play-test: is it fun,
@@ -99,14 +104,11 @@ are playable with rewards, audio and parent settings.
 1. Try the new settings with the kids: is 30% × ÷ the right amount, does the 5 s wait stop
    the counting, and are the blocks readable on the tablet (`config.ts` / `blockLayout.ts`)?
 2. Build M8: the Look picker from drawn parts (PLAN §5), save v11.
-3. Build M15, the Hometown Fair (fractions, levels 41–48, on every trail; home stays level 40):
-   designed Dec 18 in `docs/PLAN.md` §3a, which lists the 8 build steps. Branch
-   `m15-hometown-fair`. Aimed at the 9-year-old.
+3. Play-test the Hometown Fair (levels 41–48) with the 9-year-old; note it in `docs/feedback.md`.
 4. Swap the menu's raccoon stand-in (`src/suite/Host.tsx`) for Rodney's art.
 
 ## Handoff
 
-- **Branch:** `main`, pushed (the twister opening merged from `story-opening`); `m15-hometown-fair`
-  is unmerged (M15's build). On the user's
+- **Branch:** `main`, pushed (the twister opening and M15's fair merged). On the user's
   PC, `handover.md` is the user's own old file (out of date; leave it).
 - **Waiting on the user:** trying the new settings with the kids (next step 1).

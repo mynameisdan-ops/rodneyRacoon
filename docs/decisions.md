@@ -108,3 +108,12 @@ settings) `docs/archive/decisions-2026-11.md` (Nov 6–13, 2026: Pages, the bloc
   a broken gap instead. The canyon home's `Person`, `Dog` and `Firework` are now exported for 48.
 - The backdrop's tall front post is now low pumpkins: scenes ending at the right had it over him.
 - The Library After Dark mystery test gets 20 s: 2.5 s alone, it timed out with the suite.
+
+## 2026-12-18: M15 step 8: the fair is in play (merged)
+
+- World 6's rows joined `WORLDS`, `LEVELS` and `STICKERS`; the dev-only `frac` page override is
+  gone. `main` (the twister opening, M8's plan) was merged in first.
+- Playing them turned up a gap: "× and ÷ in every page" would have mixed tables into the fair.
+  It now skips pages of fractions (`FRACTION_SKILLS`), as §3a says (they are sharing already).
+- Checked in the game at 1280×800 and 915×412: the walk on to the 6th card, World 6's map, a
+  ⅓-of page with Blocks, the sticker tab, and 48's ending ("Hometown Fair complete!").

@@ -3,7 +3,6 @@ import { avatarForProfile } from '../../art/hero/avatar';
 import { getCutScene } from '../../content/cutscenes';
 import { getLevel, HOME_LEVEL } from '../../content/levels';
 import { applyPage, type Answer, type PagePlan } from '../../game/adaptive';
-import type { SkillId } from '../../game/problems';
 import { isUnlocked, recordPlay } from '../../game/progress';
 import { pageCoins, type CoinReward } from '../../game/rewards';
 import { createRng, randomSeed } from '../../game/rng';
@@ -45,8 +44,6 @@ export type LwhScreen =
       levelId: number;
       attempt: number;
       plan: PagePlan;
-      /** Dev only (`#demo/page/…/frac`): play this skill instead of the level's. */
-      skill?: SkillId;
     }
   | {
       name: 'results';
@@ -201,8 +198,7 @@ export default function LongWayHome({
     case 'page': {
       const written = getLevel(screen.levelId);
       if (!written) return null;
-      const played = playedLevel(written, profile);
-      const level = screen.skill ? { ...played, skill: screen.skill } : played;
+      const level = playedLevel(written, profile);
       return (
         <PageScreen
           key={screen.attempt}

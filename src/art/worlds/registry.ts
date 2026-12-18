@@ -125,7 +125,7 @@ export const WORLD_ART: Record<number, WorldArt> = {
     { clouds: CanyonSky, far: CanyonFar, mid: CanyonMid, near: CanyonNear, front: CanyonFront },
     { drift: false, chaser: DustDevil, timer: 'sun', sky: skyOf(PAINTED_CANYON) },
   ),
-  // World 6, the Hometown Fair (M15): staged in `content/levels.ts` until its scenes exist.
+  // World 6, the Hometown Fair (M15): a bonus world after home.
   6: world(
     FAIR,
     { clouds: FairSky, far: FairFar, mid: FairMid, near: FairNear, front: FairFront },

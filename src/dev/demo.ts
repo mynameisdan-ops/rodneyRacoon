@@ -170,20 +170,11 @@ function screenFor(hash: string, sam: Profile): Screen {
       return game({ name: 'stickers', worldId: n ?? 1 });
     case 'page': {
       const level = getLevel(levelId) ?? getLevel(1)!;
-      // `frac` plays fractions of a number on this level's page (before World 6 exists).
-      const skill = hash.split('/')[3]?.includes('frac')
-        ? ('fractions-review' as const)
-        : undefined;
       return game({
         name: 'page',
         levelId: level.id,
         attempt: 1,
-        plan: planTrailPage(
-          skill ? { ...level, skill, addSub: undefined } : level,
-          sam,
-          createRng(1),
-        ).plan,
-        skill,
+        plan: planTrailPage(level, sam, createRng(1)).plan,
       });
     }
     case 'results':

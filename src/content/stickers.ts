@@ -50,10 +50,6 @@ export const STICKERS: readonly StickerDef[] = [
   { level: 38, name: 'Canyon Train', moment: 0.5 },
   { level: 39, name: 'The Last Hill', moment: 0.8 },
   { level: 40, name: 'Home Sweet Home', moment: 0.8 },
-];
-
-/** World 6's stickers (the fair, M15): staged with `FAIR_LEVELS`, joining `STICKERS` with them. */
-export const FAIR_STICKERS: readonly StickerDef[] = [
   { level: 41, name: 'Pie Catcher', moment: 0.6 },
   { level: 42, name: 'Bumper Bounce', moment: 0.6 },
   { level: 43, name: 'Corn Maze Vault', moment: 0.5 },

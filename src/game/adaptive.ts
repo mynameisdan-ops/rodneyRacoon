@@ -2,6 +2,7 @@ import type { LevelDef } from '../content/levels';
 import { DEFAULT_AGE, SKILL_AGE } from '../content/skills';
 import { CONFIG } from './config';
 import {
+  FRACTION_SKILLS,
   skillCovers,
   type BaseSkillId,
   type PageMix,
@@ -94,6 +95,8 @@ export function mulDivMix(level: LevelDef, state: AdaptiveState): PageMix['skill
   const { skills, ageAhead, always } = CONFIG.mulDiv;
   if (!state.mixMulDiv) return [];
   if (skills.some((s) => skillCovers(level.skill, s))) return [];
+  // The fair's pages are sharing already (PLAN §3a).
+  if (FRACTION_SKILLS.some((s) => skillCovers(level.skill, s))) return [];
   const age = state.age ?? DEFAULT_AGE;
   return skills
     .filter((s) => (always as readonly string[]).includes(s) || SKILL_AGE[s] <= age + ageAhead)

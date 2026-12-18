@@ -1,7 +1,8 @@
 # CLAUDE.md
 
 A timed mental-math adventure for two kids (ages 6 and 9), inspired by *Rodney the Raccoon*. The
-child's own avatar journeys home across 40 levels (5 worlds × 8). The child **only does math**:
+child's own avatar journeys home across 40 levels (5 worlds × 8), then a bonus world of
+fractions (levels 41–48). The child **only does math**:
 each right answer moves the hero along the trail, and each passed page ends in an obstacle cut scene.
 
 ## Read only what the task needs

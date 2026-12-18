@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { getLevel, HOME_LEVEL, isBonusLevel, LEVELS } from '../content/levels';
 import type { AdaptiveState } from './adaptive';
 import { CONFIG } from './config';
-import { generatePage, skillCovers, type BaseSkillId } from './problems';
+import { FRACTION_SKILLS, generatePage, skillCovers, type BaseSkillId } from './problems';
 import type { LevelProgress, ProgressMap } from './progress';
 import { createRng } from './rng';
 import {
@@ -19,6 +19,9 @@ import {
 const MUL_DIV: BaseSkillId[] = [...CONFIG.mulDiv.skills];
 const hasMulDiv = (skill: Parameters<typeof skillCovers>[0]) =>
   MUL_DIV.some((s) => skillCovers(skill, s));
+/** × and ÷, or fractions of a number (sharing): what "+ and − only" swaps out (halves stay). */
+const swapped = (skill: Parameters<typeof skillCovers>[0]) =>
+  hasMulDiv(skill) || (skill !== 'half-of' && FRACTION_SKILLS.some((s) => skillCovers(skill, s)));
 const state = (over: Partial<AdaptiveState & PlayOptions> = {}) => ({
   age: 9,
   ratings: {},
@@ -40,7 +43,7 @@ describe('"+ and − only"', () => {
 
   it('changes only the levels that have × or ÷', () => {
     for (const level of LEVELS) {
-      expect(level.addSub !== undefined, `level ${level.id}`).toBe(hasMulDiv(level.skill));
+      expect(level.addSub !== undefined, `level ${level.id}`).toBe(swapped(level.skill));
     }
     expect(playedLevel(getLevel(3)!, { addSubOnly: true, trail: 0 })).toEqual(getLevel(3));
     expect(playedLevel(getLevel(30)!, { addSubOnly: false, trail: 0 })).toEqual(getLevel(30));

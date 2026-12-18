@@ -78,7 +78,7 @@ mental math). Typical ages per skill run from 5 to 10 (`src/content/skills.ts`).
 | 3. Rushing River | 17–24 | ± whole tens → 2-digit +/− without, then with regrouping → review | He builds a raft and surfs a giant wave |
 | 4. Misty Mountains | 25–32 | × 0/1/2/10 → × 5 → × 3/4 → × 6–9 → mixed tables | Up the peak in a storm, then down on a sled |
 | 5. Canyon to Home | 33–40 | ÷ by 1/2/5/10 → ÷ 3/4 → ÷ 6–9 → mixed × and ÷ → all four operations | Home: a twister clears, family, porch light, fireworks |
-| 6. Hometown Fair (bonus, M15, not built) | 41–48 | ½ of → ¼ of → ⅓ of → ½ ¼ ⅓ review → ¾ and ⅔ of → all fractions (§3a) | A balloon ride over the fair through the fireworks, down in his own backyard |
+| 6. Hometown Fair (bonus, M15) | 41–48 | ½ of → ¼ of → ⅓ of → ½ ¼ ⅓ review → ¾ and ⅔ of → all fractions (§3a) | A balloon ride over the fair through the fireworks, down in his own backyard |
 
 **+ and − only** (Dec 2026 feedback, a per-player setting): the × and ÷ levels play bigger adding
 and taking away instead (each row's `addSub` in `levels.ts`), so a child can walk all 40 levels
@@ -98,7 +98,7 @@ escalation, a hero action and a triumph: not "hop over a puddle" but "the gully 
 swings across on a vine". Thrilling but never scary for a 6-year-old: nobody gets hurt, animals
 run off, and it ends in a cheer.
 
-## 3a. World 6: the Hometown Fair (M15, designed Dec 18, 2026, not built)
+## 3a. World 6: the Hometown Fair (M15, designed and built Dec 18, 2026)
 
 A bonus world of **fractions of a number** after the homecoming, aimed at the 9-year-old. Every
 answer is a whole number typed on the usual pad ("¾ of 12 = __" → 9).
@@ -209,8 +209,8 @@ labelled "Fractions of a number" in the Math tab), and M8 keeps v11.
    rows, checked frame by frame with `#scene-41` … `#scene-48` (with the rows joined for the
    check only). Level 47 changed: the hero can't turn upside down, so the empty car runs the
    loop on its own and comes down to him, and he rides it over a broken gap in the track.
-8. **Into play**: the staged rows join `WORLDS`, `LEVELS` and `STICKERS` (drop the `frac`
-   demo override); browser check, decisions entry, STATUS, merge.
+8. **Into play** (done): the staged rows joined `WORLDS`, `LEVELS` and `STICKERS` (the `frac`
+   demo override is gone; `#demo/page/41` … `48` play the real levels); browser check, merged.
 
 ## 4. Adaptive difficulty
 
@@ -324,7 +324,7 @@ branch, ⬜ not started.
 | M13 | Western Wagons: the 1849 trail game (store math, rivers, hunting, sourced history) | A child drives the wagon to Oregon from the menu's third tile | ✅ (built on `claude/project-thread-mqywm6`, Dec 2) |
 | — | Dec 2 feedback: "+ and − only" and the Harder/Faster trails (A Long Way Home) | A child walks home without × and ÷, then replays harder | ✅ (built on `claude/project-thread-6nbmtd`, Dec 2) |
 | M14 | Magpie on the Map: the world-geography detective game (60 places, 6 regions × 5 cases, 3 age bands, voices, parent tabs) | A child catches a thief from the menu's Magpie tile | ✅ (built on `claude/project-thread-lypi34`, Dec 2) |
-| M15 | The fractions world after level 40 (decided Dec 18): 8 bonus levels with whole-number answers ("½ of 12"), the Hometown Fair, on every trail (design: §3a) | A child who got home plays fractions at the fair | 🟡 (designed Dec 18; steps 1–7 of 8 on `m15-hometown-fair`) |
+| M15 | The fractions world after level 40 (decided Dec 18): 8 bonus levels with whole-number answers ("½ of 12"), the Hometown Fair, on every trail (design: §3a) | A child who got home plays fractions at the fair | ✅ (built Dec 18 on `m15-hometown-fair`; play-test with the 9-year-old) |
 
 **Open gaps:** none for the deploy (live on Pages since Nov 6; every push to `main` deploys). The repainted scenes
 and the new audio haven't been checked on the tablet yet (M10); if the first frame of a scene

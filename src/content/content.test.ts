@@ -3,19 +3,10 @@ import { OBSTACLES } from '../art/obstacles/registry';
 import { WORLD_ART } from '../art/worlds/registry';
 import { getCutScene } from './cutscenes';
 import { CONFIG } from '../game/config';
-import {
-  FAIR_LEVELS,
-  FAIR_WORLD,
-  HOME_LEVEL,
-  isBonusLevel,
-  LEVELS,
-  TRAILS,
-  WORLDS,
-  type LevelDef,
-} from './levels';
+import { HOME_LEVEL, isBonusLevel, LEVELS, TRAILS, WORLDS, type LevelDef } from './levels';
 import { SHOP_ITEMS } from './shop';
 import { SKILL_AGE } from './skills';
-import { FAIR_STICKERS, getSticker, STICKERS } from './stickers';
+import { getSticker } from './stickers';
 import { isMix, MIXES, type BaseSkillId, type SkillId } from '../game/problems';
 
 /** A level row's numbers and caption. */
@@ -62,25 +53,20 @@ describe('content', () => {
     },
   );
 
-  describe('World 6, the Hometown Fair (staged until its art and scenes exist)', () => {
+  describe('World 6, the Hometown Fair (a bonus world after home)', () => {
+    const fair = LEVELS.filter((l) => l.world === 6);
     const baseSkills = (skill: SkillId): readonly BaseSkillId[] =>
       isMix(skill) ? MIXES[skill] : [skill];
 
-    it('continues the numbering after the last world, with its boss last', () => {
-      expect(FAIR_WORLD.id).toBe(WORLDS.length + 1);
-      expect(FAIR_LEVELS.map((l) => l.id)).toEqual(
-        Array.from({ length: 8 }, (_, i) => LEVELS.length + 1 + i),
-      );
-      expect(FAIR_LEVELS.every((l) => l.world === FAIR_WORLD.id && isBonusLevel(l.id))).toBe(true);
-      expect(FAIR_LEVELS.filter((l) => l.boss)).toEqual([FAIR_LEVELS.at(-1)]);
+    it('comes after home, 41 to 48, with its boss last', () => {
+      expect(WORLDS.at(-1)).toEqual({ id: 6, name: 'Hometown Fair' });
+      expect(fair.map((l) => l.id)).toEqual([41, 42, 43, 44, 45, 46, 47, 48]);
+      expect(fair.every((l) => isBonusLevel(l.id))).toBe(true);
+      expect(fair.filter((l) => l.boss)).toEqual([fair.at(-1)]);
     });
 
-    it.each(FAIR_LEVELS.map((l) => [l.id, l] as const))('level %s has sane numbers', (_, l) =>
-      expectSaneRow(l),
-    );
-
     it('plays fractions of a number; + and − only keeps halves and swaps the rest', () => {
-      for (const l of FAIR_LEVELS) {
+      for (const l of fair) {
         expect(baseSkills(l.skill).every((s) => s.endsWith('-of'))).toBe(true);
         if (l.skill === 'half-of') expect(l.addSub).toBeUndefined();
         else {
@@ -88,12 +74,6 @@ describe('content', () => {
           expect(baseSkills(l.addSub!.skill).some((s) => /of$|mul|div/.test(s))).toBe(false);
         }
       }
-    });
-
-    it('has a sticker per level, named apart from every other sticker', () => {
-      expect(FAIR_STICKERS.map((s) => s.level)).toEqual(FAIR_LEVELS.map((l) => l.id));
-      const names = [...STICKERS, ...FAIR_STICKERS].map((s) => s.name);
-      expect(new Set(names).size).toBe(names.length);
     });
   });
 

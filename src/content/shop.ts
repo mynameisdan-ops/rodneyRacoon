@@ -24,7 +24,8 @@ export type HatArt =
   | 'pirate'
   | 'tophat'
   | 'knight';
-export type SpecsArt = 'round' | 'shades' | '3d' | 'heart' | 'star' | 'goggles' | 'aviator' | 'mask';
+export type SpecsArt =
+  'round' | 'shades' | '3d' | 'heart' | 'star' | 'goggles' | 'aviator' | 'mask';
 export type CapePattern =
   | 'plain'
   | 'leaves'
