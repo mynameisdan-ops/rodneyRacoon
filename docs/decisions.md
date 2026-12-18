@@ -170,3 +170,11 @@ settings) and `docs/archive/decisions-2026-11.md` (Nov 6–13, 2026: Pages, the 
   with PLAN §3a's ranges; ages 8–10. A new `fractions` family in the shared Math tab.
 - Saves: weak fractions keep `den` and are checked (denominator 2/3/4/5/10, whole shared
   evenly, answer right); no version bump. Blocks return none for `of` until step 4.
+
+## 2026-12-18: M15 step 3: the fraction on the page
+
+- "⅔ of 9 = __": the fraction is stacked (digits at 0.55em over a bar), no taller than the
+  answer box (148 px in a 151 px row at 1280×800), so a fraction page never shifts the layout;
+  "of" is a little smaller than the numbers. Checked at 1280×800 and 1024×768, with Blocks on.
+- A dev-only `skill` on the page screen lets `#demo/page/30/frac` play fractions before
+  World 6 has level rows (step 5).

@@ -113,6 +113,35 @@
   color: var(--ink-soft);
 }
 
+/* A fraction of a number (World 6): "¾ of 12". The stack is no taller than the answer box
+   beside it (about 1.2em), so a fraction page never shifts the layout. */
+.fraction {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0.62em;
+}
+
+.fraction__n,
+.fraction__d {
+  font-size: 0.55em;
+  line-height: 0.95;
+}
+
+.fraction__bar {
+  flex-shrink: 0;
+  align-self: stretch;
+  height: 0.07em;
+  margin: 0.04em 0;
+  border-radius: 0.04em;
+  background: currentColor;
+}
+
+/* "of" is a word, not a sign: a little smaller so the numbers lead. */
+.problem__of {
+  font-size: 0.62em;
+}
+
 @keyframes problem-in {
   from {
     opacity: 0;

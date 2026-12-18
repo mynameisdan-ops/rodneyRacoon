@@ -316,7 +316,7 @@ branch, ⬜ not started.
 | M13 | Western Wagons: the 1849 trail game (store math, rivers, hunting, sourced history) | A child drives the wagon to Oregon from the menu's third tile | ✅ (built on `claude/project-thread-mqywm6`, Dec 2) |
 | — | Dec 2 feedback: "+ and − only" and the Harder/Faster trails (A Long Way Home) | A child walks home without × and ÷, then replays harder | ✅ (built on `claude/project-thread-6nbmtd`, Dec 2) |
 | M14 | Magpie on the Map: the world-geography detective game (60 places, 6 regions × 5 cases, 3 age bands, voices, parent tabs) | A child catches a thief from the menu's Magpie tile | ✅ (built on `claude/project-thread-lypi34`, Dec 2) |
-| M15 | The fractions world after level 40 (decided Dec 18): 8 bonus levels with whole-number answers ("½ of 12"), the Hometown Fair, on every trail (design: §3a) | A child who got home plays fractions at the fair | 🟡 (designed Dec 18; steps 1–2 of 8 on `m15-hometown-fair`) |
+| M15 | The fractions world after level 40 (decided Dec 18): 8 bonus levels with whole-number answers ("½ of 12"), the Hometown Fair, on every trail (design: §3a) | A child who got home plays fractions at the fair | 🟡 (designed Dec 18; steps 1–3 of 8 on `m15-hometown-fair`) |
 
 **Open gaps:** none for the deploy (live on Pages since Nov 6; every push to `main` deploys). The repainted scenes
 and the new audio haven't been checked on the tablet yet (M10); if the first frame of a scene

@@ -286,6 +286,21 @@ function ComboBadge({ combo }: { combo: number }) {
   );
 }
 
+/**
+ * A fraction drawn stacked (numerator over a bar over denominator) in a box no taller than
+ * the problem's digits, so a fraction page never shifts the layout. Big, clear digits: the
+ * small Unicode ½ glyphs are hard to read at a glance.
+ */
+function Fraction({ n, d }: { n: number; d: number }) {
+  return (
+    <span className="fraction" aria-label={`${n}/${d}`}>
+      <span className="fraction__n">{n}</span>
+      <span className="fraction__bar" />
+      <span className="fraction__d">{d}</span>
+    </span>
+  );
+}
+
 function ProblemView(props: { state: SessionState; blocks: boolean; blocksDelay: number }) {
   const { state, blocks, blocksDelay } = props;
   const problem = currentProblem(state);
@@ -309,8 +324,17 @@ function ProblemView(props: { state: SessionState; blocks: boolean; blocksDelay:
   return (
     <div className={blocks ? 'problem-area problem-area--blocks' : 'problem-area'}>
       <div className={long ? 'problem problem--long' : 'problem'} key={`problem-${state.index}`}>
-        <span>{problem.a}</span>
-        <span className="problem__op">{problem.op}</span>
+        {problem.op === 'of' ? (
+          <>
+            <Fraction n={problem.a} d={problem.den ?? 1} />
+            <span className="problem__op problem__of">of</span>
+          </>
+        ) : (
+          <>
+            <span>{problem.a}</span>
+            <span className="problem__op">{problem.op}</span>
+          </>
+        )}
         {problem.unknown === 'b' ? box : <span>{problem.b}</span>}
         <span className="problem__op">=</span>
         {problem.unknown === 'result' ? box : <span>{problem.result}</span>}

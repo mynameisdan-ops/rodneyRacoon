@@ -31,6 +31,7 @@ import { DEFAULT_AUDIO, migrate } from '../state/schema';
  *   #demo/library  #demo/library/intro  #demo/library/play  #demo/library/read  #demo/library/album
  *     #demo/library/caught  #demo/library/midnight  (Library After Dark; add /easy, /medium or /hard)
  *   #demo/page/12/blocks, #demo/page/3/mix, #demo/page/3/mix+blocks (Sam with those settings on)
+ *   #demo/page/30/frac (fractions of a number on level 30's page; +blocks too)
  *   #demo/page/30/addsub (Sam on "+ and − only"), #demo/worlds/5/home (Sam home, the Harder
  *     trail open), #demo/map/1/trail1 (Sam on the Harder trail); flags join with +
  */
@@ -165,11 +166,20 @@ function screenFor(hash: string, sam: Profile): Screen {
       return game({ name: 'stickers', worldId: n ?? 1 });
     case 'page': {
       const level = getLevel(levelId) ?? getLevel(1)!;
+      // `frac` plays fractions of a number on this level's page (before World 6 exists).
+      const skill = hash.split('/')[3]?.includes('frac')
+        ? ('fractions-review' as const)
+        : undefined;
       return game({
         name: 'page',
         levelId: level.id,
         attempt: 1,
-        plan: planTrailPage(level, sam, createRng(1)).plan,
+        plan: planTrailPage(
+          skill ? { ...level, skill, addSub: undefined } : level,
+          sam,
+          createRng(1),
+        ).plan,
+        skill,
       });
     }
     case 'results':

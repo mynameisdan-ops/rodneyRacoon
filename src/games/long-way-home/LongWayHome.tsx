@@ -3,6 +3,7 @@ import { avatarForProfile } from '../../art/hero/avatar';
 import { getCutScene } from '../../content/cutscenes';
 import { getLevel, HOME_LEVEL } from '../../content/levels';
 import { applyPage, type Answer, type PagePlan } from '../../game/adaptive';
+import type { SkillId } from '../../game/problems';
 import { isUnlocked, recordPlay } from '../../game/progress';
 import { pageCoins, type CoinReward } from '../../game/rewards';
 import { createRng, randomSeed } from '../../game/rng';
@@ -31,7 +32,14 @@ export type LwhScreen =
   /** The overview of all worlds; `from` = the world just finished (the hero walks on from it). */
   | { name: 'worlds'; from?: number }
   /** `attempt` remounts the page so a retry gets fresh problems. */
-  | { name: 'page'; levelId: number; attempt: number; plan: PagePlan }
+  | {
+      name: 'page';
+      levelId: number;
+      attempt: number;
+      plan: PagePlan;
+      /** Dev only (`#demo/page/…/frac`): play this skill instead of the level's. */
+      skill?: SkillId;
+    }
   | {
       name: 'results';
       levelId: number;
@@ -156,7 +164,8 @@ export default function LongWayHome({
     case 'page': {
       const written = getLevel(screen.levelId);
       if (!written) return null;
-      const level = playedLevel(written, profile);
+      const played = playedLevel(written, profile);
+      const level = screen.skill ? { ...played, skill: screen.skill } : played;
       return (
         <PageScreen
           key={screen.attempt}
