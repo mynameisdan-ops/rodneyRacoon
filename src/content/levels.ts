@@ -101,6 +101,15 @@ export const LEVELS: LevelDef[] = [
   { id: 40, world: 5, skill: 'all-four', problems: [12, 16], band: [0.4, 1], obstacle: 'Home', caption: 'Home!', boss: true, addSub: { skill: 'add-sub-all', problems: [12, 16], band: [0.4, 1] } },
 ];
 
+/**
+ * The homecoming: the end of the trip home (level 40's scene). Passing it on a trail opens the
+ * next trail. Levels after it are bonus worlds (M15's fair), so "home" is never "the last level".
+ */
+export const HOME_LEVEL = 40;
+
+/** A bonus level: one after home, played once the trip home is done. */
+export const isBonusLevel = (id: number): boolean => id > HOME_LEVEL;
+
 export function getLevel(id: number): LevelDef | undefined {
   return LEVELS.find((l) => l.id === id);
 }

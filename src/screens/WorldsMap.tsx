@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { playSfx } from '../audio/engine';
 import { useMusic } from '../audio/hooks';
-import { LEVELS, TRAILS, WORLDS, getLevel } from '../content/levels';
+import { HOME_LEVEL, LEVELS, TRAILS, WORLDS, getLevel } from '../content/levels';
 import { currentLevel, isPassed, isUnlocked, totalStars } from '../game/progress';
 import type { Profile } from '../games/long-way-home/save';
 import { avatarForProfile } from '../art/hero/avatar';
@@ -41,7 +41,8 @@ const THUMB_SCALE = THUMB_W / 1280;
 const THUMB_H = 800 * THUMB_SCALE;
 
 const ALL_IDS = LEVELS.map((l) => l.id);
-const LAST_ID = ALL_IDS[ALL_IDS.length - 1]!;
+/** The overview's stop for home: one past the world home is in. */
+const HOME_STOP = getLevel(HOME_LEVEL)!.world + 1;
 
 /** Where the hero stands at a stop: just left of a world's card, or in front of home. */
 function heroSpot(stop: number): Point {
@@ -59,9 +60,9 @@ export function WorldsMap({
   onHome,
 }: Props) {
   const { progress, unlockAll } = profile;
-  const home = isPassed(progress, LAST_ID);
+  const home = isPassed(progress, HOME_LEVEL);
   // The hero's stop: the world he is up to, or home (one past the last world) at the end.
-  const here = home ? WORLDS.length + 1 : (getLevel(currentLevel(progress, ALL_IDS))?.world ?? 1);
+  const here = home ? HOME_STOP : (getLevel(currentLevel(progress, ALL_IDS))?.world ?? 1);
   const [stop, setStop] = useState(from ?? here);
   const walking = stop !== here;
   useMusic('title');

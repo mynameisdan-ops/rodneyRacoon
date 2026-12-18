@@ -3,7 +3,7 @@ import { OBSTACLES } from '../art/obstacles/registry';
 import { WORLD_ART } from '../art/worlds/registry';
 import { getCutScene } from './cutscenes';
 import { CONFIG } from '../game/config';
-import { LEVELS, TRAILS, WORLDS } from './levels';
+import { HOME_LEVEL, isBonusLevel, LEVELS, TRAILS, WORLDS } from './levels';
 import { SHOP_ITEMS } from './shop';
 import { SKILL_AGE } from './skills';
 import { getSticker } from './stickers';
@@ -46,6 +46,13 @@ describe('content', () => {
       expect(level.caption.length).toBeLessThanOrEqual(24);
     },
   );
+
+  it('has home at level 40, the last boss of the trip, with only bonus levels after it', () => {
+    const home = LEVELS.find((l) => l.id === HOME_LEVEL);
+    expect(home?.boss).toBe(true);
+    expect(home?.obstacle).toBe('Home');
+    expect(LEVELS.filter((l) => !isBonusLevel(l.id))).toHaveLength(HOME_LEVEL);
+  });
 
   it('has a name and icon for every trail', () => {
     expect(TRAILS).toHaveLength(CONFIG.trails.list.length);

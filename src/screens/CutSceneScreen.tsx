@@ -4,7 +4,7 @@ import { useMusic, useSceneSounds } from '../audio/hooks';
 import type { AvatarConfig } from '../art/hero/avatar';
 import type { CutScene } from '../content/cutscenes';
 import { worldSong } from '../content/music';
-import { getWorld, LEVELS, type LevelDef } from '../content/levels';
+import { getWorld, HOME_LEVEL, type LevelDef } from '../content/levels';
 import { CutSceneView } from '../cutscenes/CutSceneView';
 import { buildTimeline, scriptTime } from '../cutscenes/timeline';
 import { useSceneClock } from '../cutscenes/useSceneClock';
@@ -25,7 +25,7 @@ export function CutSceneScreen({ level, scene, avatar, hasNext, nextLabel, onNex
   // The clock runs in real time; slow motion and freeze frames stretch scene time.
   const [real, skip] = useSceneClock(timeline.realDuration);
   const over = real >= timeline.realDuration;
-  const home = level.id === LEVELS[LEVELS.length - 1]!.id;
+  const home = level.id === HOME_LEVEL;
 
   // The world's theme plays softly under the scene's own sounds; a boss ends in a fanfare.
   useMusic(worldSong(level.world), 'quiet');

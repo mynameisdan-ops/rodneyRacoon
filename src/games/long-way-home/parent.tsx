@@ -1,7 +1,7 @@
-import { LEVELS } from '../../content/levels';
+import { HOME_LEVEL, isBonusLevel, LEVELS } from '../../content/levels';
 import { SKILL_LABEL } from '../../content/skills';
 import { CONFIG } from '../../game/config';
-import { isPassed, totalStars } from '../../game/progress';
+import { isPassed, totalStars, type ProgressMap } from '../../game/progress';
 import { TRAIL_COUNT } from '../../game/trails';
 import { TRAILS } from '../../content/levels';
 import { overall, skillRows, weakestFacts } from '../../game/stats';
@@ -116,12 +116,17 @@ export function LwhProgress({ player: view, save }: { player: PlayerView; save: 
   const player = asProfile(view, save);
   const rows = skillRows(player.stats);
   const all = overall(player.stats);
-  const passed = LEVELS.filter((l) => isPassed(player.progress, l.id)).length;
+  // The trip home's levels, then any bonus levels after home (counted apart).
+  const passedOf = (progress: ProgressMap, bonus: boolean) =>
+    LEVELS.filter((l) => isBonusLevel(l.id) === bonus && isPassed(progress, l.id)).length;
+  const bonusCount = LEVELS.filter((l) => isBonusLevel(l.id)).length;
+  const passed = passedOf(player.progress, false);
+  const bonusPassed = passedOf(player.progress, true);
   // The harder trails started so far, with how far along each is.
   const trails = Array.from({ length: TRAIL_COUNT - 1 }, (_, i) => i + 1)
     .map((t) => ({
       t,
-      passed: LEVELS.filter((l) => isPassed(save.trailProgress[t] ?? {}, l.id)).length,
+      passed: passedOf(save.trailProgress[t] ?? {}, false),
     }))
     .filter((r) => r.passed > 0);
   const pages = [player.progress, ...Object.values(save.trailProgress)]
@@ -133,13 +138,16 @@ export function LwhProgress({ player: view, save }: { player: PlayerView; save: 
   return (
     <div className="progress">
       <div className="progress__summary">
-        <Stat label="Levels passed" value={`${passed} / ${LEVELS.length}`} />
+        <Stat label="Levels passed" value={`${passed} / ${HOME_LEVEL}`} />
+        {bonusCount > 0 && (
+          <Stat label="Bonus levels" value={`${bonusPassed} / ${bonusCount}`} />
+        )}
         <Stat label="Stars" value={`★ ${totalStars(player.progress)}`} />
         {trails.map((r) => (
           <Stat
             key={r.t}
             label={`${TRAILS[r.t]?.name} trail`}
-            value={`${r.passed} / ${LEVELS.length}`}
+            value={`${r.passed} / ${HOME_LEVEL}`}
           />
         ))}
         <Stat label="Pages played" value={`${pages}`} />

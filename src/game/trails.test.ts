@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { getLevel, LEVELS } from '../content/levels';
+import { getLevel, HOME_LEVEL, isBonusLevel, LEVELS } from '../content/levels';
 import type { AdaptiveState } from './adaptive';
 import { CONFIG } from './config';
 import { generatePage, skillCovers, type BaseSkillId } from './problems';
-import type { ProgressMap } from './progress';
+import type { LevelProgress, ProgressMap } from './progress';
 import { createRng } from './rng';
 import {
   clampTrail,
@@ -108,6 +108,25 @@ describe('harder trails', () => {
     const s = state({ trail: 1, mixMulDiv: true });
     const { plan } = planTrailPage(getLevel(4)!, s, createRng(1));
     expect(plan.mix!.count).toBe(Math.round(plan.count * CONFIG.trails.maxMixShare));
+  });
+
+  it('never stretches past home (into or from a bonus world)', () => {
+    for (const trail of [1, TRAIL_COUNT - 1]) {
+      for (const level of LEVELS) {
+        const stretch = stretchFor(level, { addSubOnly: false, trail });
+        const ahead = level.id + CONFIG.trails.stretchAhead;
+        if (isBonusLevel(level.id) || isBonusLevel(ahead)) expect(stretch).toBeUndefined();
+        else expect(stretch?.skills.length).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it('opens the next trail at home (level 40), whatever comes after it', () => {
+    const passed: LevelProgress = { bestStars: 1, plays: 1, passes: 1, lastPlayedAt: 0 };
+    const allButHome: ProgressMap = {};
+    for (const l of LEVELS) if (l.id !== HOME_LEVEL) allButHome[l.id] = passed;
+    expect(isTrailOpen(1, () => allButHome)).toBe(false);
+    expect(isTrailOpen(1, () => ({ [HOME_LEVEL]: passed }))).toBe(true);
   });
 
   it('opens a trail once the one before it reaches home', () => {

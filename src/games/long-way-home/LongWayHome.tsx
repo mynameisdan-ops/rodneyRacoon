@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { avatarForProfile } from '../../art/hero/avatar';
 import { getCutScene } from '../../content/cutscenes';
-import { getLevel } from '../../content/levels';
+import { getLevel, HOME_LEVEL } from '../../content/levels';
 import { applyPage, type Answer, type PagePlan } from '../../game/adaptive';
 import { isUnlocked, recordPlay } from '../../game/progress';
 import { pageCoins, type CoinReward } from '../../game/rewards';
@@ -200,8 +200,12 @@ export default function LongWayHome({
         next !== undefined && isUnlocked(trailProfile.progress, next.id, profile.unlockAll);
       // After a world's last level, the overview shows the hero walking on to the next world.
       const newWorld = next !== undefined && next.world !== level.world;
-      // Home at the end of a trail: the next, harder trail opens.
-      const nextTrail = next === undefined && openTrails[trail + 1] === true ? trail + 1 : null;
+      // Home at the end of a trail: the next, harder trail opens (unless a bonus world follows,
+      // when "Next world ▶" walks on to it and the trail picker offers the harder trail).
+      const nextTrail =
+        level.id === HOME_LEVEL && next === undefined && openTrails[trail + 1] === true
+          ? trail + 1
+          : null;
       return (
         <CutSceneScreen
           level={level}

@@ -1,4 +1,4 @@
-import { getLevel, LEVELS, type LevelDef } from '../content/levels';
+import { getLevel, HOME_LEVEL, isBonusLevel, type LevelDef } from '../content/levels';
 import { planPage, type AdaptiveState, type PagePlan, type Stretch } from './adaptive';
 import { CONFIG } from './config';
 import { isMix, MIXES, type BaseSkillId } from './problems';
@@ -18,8 +18,6 @@ export interface PlayOptions {
 }
 
 export const TRAIL_COUNT = CONFIG.trails.list.length;
-const LAST_ID = LEVELS[LEVELS.length - 1]!.id;
-
 const trailRule = (trail: number) =>
   CONFIG.trails.list[Math.min(Math.max(0, trail), TRAIL_COUNT - 1)]!;
 
@@ -49,11 +47,14 @@ export function trailSeconds(pageSeconds: number, trail: number): number {
   return Math.round(pageSeconds * trailRule(trail).timeScale);
 }
 
-/** The harder skills mixed into a level's pages on this trail: the level a world ahead's. */
+/**
+ * The harder skills mixed into a level's pages on this trail: the level a world ahead's. Never
+ * past home: the trip home's pages don't pull in bonus-world skills, and bonus levels have none.
+ */
 export function stretchFor(level: LevelDef, opts: PlayOptions): Stretch | undefined {
   const { stretchShare } = trailRule(opts.trail);
   const ahead = getLevel(level.id + CONFIG.trails.stretchAhead);
-  if (stretchShare <= 0 || !ahead) return undefined;
+  if (stretchShare <= 0 || !ahead || isBonusLevel(ahead.id)) return undefined;
   const skill = playedLevel(ahead, { ...opts, trail: 0 }).skill;
   const skills = isMix(skill) ? (MIXES[skill] as readonly BaseSkillId[]) : [skill];
   return { skills: [...new Set(skills)], share: stretchShare };
@@ -70,7 +71,8 @@ export function planTrailPage(
   return { level: played, plan: planPage(played, adaptive, rng, stretchFor(level, state)) };
 }
 
-/** Whether a trail is open: the first always, a later one once the trail before it is home. */
+/** Whether a trail is open: the first always, a later one once the trail before it is home
+ * (level 40, not the last level: bonus worlds never stand in the way). */
 export function isTrailOpen(trail: number, progressOf: (trail: number) => ProgressMap): boolean {
-  return trail === 0 || (trail < TRAIL_COUNT && isPassed(progressOf(trail - 1), LAST_ID));
+  return trail === 0 || (trail < TRAIL_COUNT && isPassed(progressOf(trail - 1), HOME_LEVEL));
 }

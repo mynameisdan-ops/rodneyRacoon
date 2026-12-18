@@ -153,3 +153,11 @@ settings) and `docs/archive/decisions-2026-11.md` (Nov 6–13, 2026: Pages, the 
 - Skills: ½ of → ¼ of → ⅓ of → a unit review → ¾ and ⅔ of → a review; a new `of` op with a
   stacked fraction, whole answers. + and − only keeps halves (undoing doubles) and plays big
   + and − on 43–48. Blocks reuse ÷'s plates. No save version change. Design: PLAN §3a.
+
+## 2026-12-18: M15 step 1: home is level 40, not the last level
+
+- `HOME_LEVEL` and `isBonusLevel` in `levels.ts`; trail unlocks, the overview's home stop, the
+  home sting, the Harder-trail button and the parent's "Levels passed" use them, so adding
+  levels 41–48 can't move the homecoming. Stretch never looks past home (both ways).
+- The parent's Progress shows bonus levels apart ("Bonus levels n / 8") once any exist.
+- No behaviour change today (40 is still the last level); tests pin it for when the fair lands.
