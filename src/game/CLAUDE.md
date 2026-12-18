@@ -18,7 +18,9 @@ it. Randomness comes from the seeded RNG in `rng.ts` (`createRng(seed)`), so tes
 
 A problem is `a op b = result` with one blank (`unknown`: the result, or `b` for missing
 addends) and a whole-number answer typed on the pad. Its `key` (e.g. `7×8`) identifies the fact
-for de-duping and weak-fact tracking; `skill` is the base skill that made it.
+for de-duping and weak-fact tracking; `skill` is the base skill that made it. A fraction of a
+number (World 6, M15) is `op: 'of'` with the numerator in `a`, the denominator in `den` and the
+whole in `b` (key `3/4of12`); the whole is always a multiple of `den`, so answers stay whole.
 
 ## Add a skill
 
@@ -31,10 +33,11 @@ for de-duping and weak-fact tracking; `skill` is the base skill that made it.
 3. `problems.test.ts`: cover operand ranges, correct answers, no negative or fractional results,
    and how difficulty moves the ranges (copy a neighbouring skill's tests).
 4. Use it in a level row (`content/levels.ts`). Saves accept any skill id automatically; a new
-   operator also needs `Op` here and the fact checks in `state/schema.ts` (`sanitizeWeakFact`).
+   operator also needs `Op` here, the fact checks in `games/long-way-home/save.ts`
+   (`sanitizeWeakFact`, `factHolds`, `FAMILY`, `factText`) and a case in `ui/blockLayout.ts`.
 
-Answers that aren't whole numbers on a number pad (money, time, fractions) need a new problem
-shape and input: design that in `docs/PLAN.md` first.
+Answers that aren't whole numbers on a number pad (money, time, fractional answers) need a new
+problem shape and input: design that in `docs/PLAN.md` first.
 
 ## Tune difficulty or rewards
 

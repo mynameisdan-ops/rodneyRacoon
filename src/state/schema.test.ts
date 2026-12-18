@@ -269,6 +269,49 @@ describe('migrate', () => {
               key: '13−5',
               skill: 'sub-within-20',
             }),
+            // Fractions of a number (M15): ¾ of 12 = 9 is kept with its denominator.
+            fact({
+              a: 3,
+              op: 'of',
+              b: 12,
+              den: 4,
+              result: 9,
+              answer: 9,
+              key: '3/4of12',
+              skill: 'part-of',
+            }),
+            // Wrong answer, no denominator, an odd denominator, a whole that doesn't share evenly.
+            fact({
+              a: 3,
+              op: 'of',
+              b: 12,
+              den: 4,
+              result: 8,
+              answer: 8,
+              key: '3/4of12',
+              skill: 'part-of',
+            }),
+            fact({ a: 1, op: 'of', b: 12, result: 6, answer: 6, key: '1/2of12', skill: 'half-of' }),
+            fact({
+              a: 1,
+              op: 'of',
+              b: 14,
+              den: 7,
+              result: 2,
+              answer: 2,
+              key: '1/7of14',
+              skill: 'half-of',
+            }),
+            fact({
+              a: 1,
+              op: 'of',
+              b: 10,
+              den: 4,
+              result: 2.5,
+              answer: 2.5,
+              key: 'x',
+              skill: 'quarter-of',
+            }),
             null,
           ],
         },
@@ -277,7 +320,9 @@ describe('migrate', () => {
     const [p] = profiles(out);
     expect(p!.age).toBeNull();
     expect(p!.ratings).toEqual({ doubles: 1, 'add-within-10': 0.25 });
-    expect(p!.weakFacts.map((w) => w.problem.key)).toEqual(['2+3', '7×8', '56÷8']);
+    expect(p!.weakFacts.map((w) => w.problem.key)).toEqual(['2+3', '7×8', '56÷8', '3/4of12']);
+    expect(p!.weakFacts[3]!.problem.den).toBe(4);
+    expect(p!.weakFacts[0]!.problem).not.toHaveProperty('den');
   });
 
   it('drops damaged profiles and progress entries', () => {

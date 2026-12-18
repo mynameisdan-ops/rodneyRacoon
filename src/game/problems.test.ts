@@ -20,11 +20,12 @@ function sample(skill: SkillId, difficulty: number): Problem[] {
   return Array.from({ length: SAMPLES }, () => generateProblem(skill, rng, difficulty));
 }
 
-const APPLY: Record<Problem['op'], (a: number, b: number) => number> = {
+const APPLY: Record<Problem['op'], (a: number, b: number, den?: number) => number> = {
   '+': (a, b) => a + b,
   '−': (a, b) => a - b,
   '×': (a, b) => a * b,
   '÷': (a, b) => a / b,
+  of: (a, b, den) => (a * b) / den!,
 };
 
 /** Whole numbers, nothing negative, the sum is right and the answer is the blank. */
@@ -34,7 +35,8 @@ function expectWellFormed(p: Problem, op: Problem['op'] = '+') {
     expect(n).toBeGreaterThanOrEqual(0);
   }
   expect(p.op).toBe(op);
-  expect(APPLY[p.op](p.a, p.b)).toBe(p.result);
+  expect(APPLY[p.op](p.a, p.b, p.den)).toBe(p.result);
+  expect(p.den === undefined).toBe(p.op !== 'of');
   expect(p.answer).toBe(p.unknown === 'result' ? p.result : p.b);
 }
 
@@ -344,6 +346,65 @@ describe('"+ and − only" generators', () => {
       expect(sample(skill, 1).filter(regroups).length).toBeGreaterThan(SAMPLES * 0.6);
     },
   );
+});
+
+describe('World 6 generators (fractions of a number)', () => {
+  /** A fraction of a whole: numerator under the denominator, the whole shared evenly. */
+  function expectFraction(p: Problem, dens: number[], maxWhole: number) {
+    expectWellFormed(p, 'of');
+    expect(dens).toContain(p.den);
+    expect(p.a).toBeGreaterThanOrEqual(1);
+    expect(p.a).toBeLessThan(p.den!);
+    expect(p.b % p.den!).toBe(0);
+    expect(p.b).toBeGreaterThan(0);
+    expect(p.b).toBeLessThanOrEqual(maxWhole);
+    expect(p.key).toBe(`${p.a}/${p.den}of${p.b}`);
+  }
+  const most = (ps: Problem[]) => Math.max(...ps.map((p) => p.b));
+
+  it.each([
+    ['half-of', [2], 20, 100],
+    ['quarter-of', [4], 20, 100],
+    ['third-of', [3], 15, 90],
+    ['fifth-tenth-of', [5, 10], 100, 100],
+    ['part-of', [3, 4, 5], 20, 60],
+  ] as const)(
+    '%s: unit sizes %j, wholes up to %s when easy and %s when hard',
+    (skill, dens, easy, hard) => {
+      for (const d of DIFFICULTIES) {
+        for (const p of sample(skill, d)) expectFraction(p, [...dens], d === 0 ? easy : hard);
+      }
+    },
+  );
+
+  it('wholes grow with difficulty', () => {
+    expect(most(sample('half-of', 0))).toBe(20);
+    expect(most(sample('half-of', 0.5))).toBeLessThanOrEqual(100);
+    expect(most(sample('half-of', 1))).toBe(100);
+    expect(most(sample('quarter-of', 0.5))).toBe(40);
+    expect(most(sample('third-of', 0.5))).toBe(30);
+    expect(most(sample('third-of', 1))).toBe(90);
+    // ⅕ of 5–25 when easy (⅒ of tens to 100 at any difficulty).
+    const fifths = (d: number) => sample('fifth-tenth-of', d).filter((p) => p.den === 5);
+    expect(most(fifths(0))).toBe(25);
+    expect(most(fifths(1))).toBe(100);
+  });
+
+  it('half-of only uses whole tens past 40 once it is harder', () => {
+    expect(sample('half-of', 0.3).every((p) => p.b <= 40)).toBe(true);
+    expect(sample('half-of', 0.5).some((p) => p.b > 40 && p.b % 10 === 0)).toBe(true);
+  });
+
+  it('part-of is ⅔ and ¾ when easy; ⅖ ⅗ ⅘ join when hard', () => {
+    const kinds = (d: number) => new Set(sample('part-of', d).map((p) => `${p.a}/${p.den}`));
+    expect([...kinds(0)].sort()).toEqual(['2/3', '3/4']);
+    expect([...kinds(1)].sort()).toEqual(['2/3', '2/5', '3/4', '3/5', '4/5']);
+  });
+
+  it('unit-fractions has only one-part fractions; the review has ¾ and ⅔', () => {
+    expect(sample('unit-fractions', 1).every((p) => p.a === 1)).toBe(true);
+    expect(sample('fractions-review', 0).some((p) => p.a > 1)).toBe(true);
+  });
 });
 
 describe('mixes', () => {

@@ -161,3 +161,12 @@ settings) and `docs/archive/decisions-2026-11.md` (Nov 6–13, 2026: Pages, the 
   levels 41–48 can't move the homecoming. Stretch never looks past home (both ways).
 - The parent's Progress shows bonus levels apart ("Bonus levels n / 8") once any exist.
 - No behaviour change today (40 is still the last level); tests pin it for when the fair lands.
+
+## 2026-12-18: M15 step 2: fractions of a number as problems
+
+- A new op `of` with an optional `den` on `Problem` (numerator in `a`, whole in `b`), kept in
+  the `a op b` shape so pages, weak facts and de-duping work unchanged. Key `3/4of12`.
+- Five skills (`half-of`, `quarter-of`, `third-of`, `fifth-tenth-of`, `part-of`) and two mixes
+  with PLAN §3a's ranges; ages 8–10. A new `fractions` family in the shared Math tab.
+- Saves: weak fractions keep `den` and are checked (denominator 2/3/4/5/10, whole shared
+  evenly, answer right); no version bump. Blocks return none for `of` until step 4.

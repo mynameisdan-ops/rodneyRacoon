@@ -165,6 +165,7 @@ const FAMILY: Record<Problem['op'], FactFamily> = {
   '−': 'sub',
   '×': 'mul',
   '÷': 'div',
+  of: 'fractions',
 };
 
 /** A page's answers, for the suite's shared math stats. */
@@ -178,8 +179,12 @@ export function factAnswers(answers: readonly Answer[]): FactAnswer[] {
   }));
 }
 
-/** "7 × 8 = 56" (a missing number reads "7 + ? = 15" in the game, the whole fact here). */
+/**
+ * "7 × 8 = 56" (a missing number reads "7 + ? = 15" in the game, the whole fact here);
+ * a fraction of a number reads "3/4 of 12 = 9".
+ */
 export function factText(p: Problem): string {
+  if (p.op === 'of') return `${p.a}/${p.den ?? '?'} of ${p.b} = ${p.result}`;
   return `${p.a} ${p.op} ${p.b} = ${p.result}`;
 }
 
@@ -188,6 +193,7 @@ export function skillFamily(skill: BaseSkillId): FactFamily {
   if (skill.startsWith('mul')) return 'mul';
   if (skill.startsWith('div')) return 'div';
   if (skill.startsWith('sub')) return 'sub';
+  if (skill.endsWith('-of')) return 'fractions';
   return 'add';
 }
 
@@ -253,8 +259,14 @@ function sanitizeRatings(raw: unknown): Partial<Record<SkillId, number>> {
   return out;
 }
 
+/** The denominators a fraction of a number can have (`problems.ts`, World 6). */
+const DENOMINATORS = [2, 3, 4, 5, 10];
+
 /** Whether `a op b = result` is true (so a corrupt fact never comes back with a wrong answer). */
-function factHolds(a: number, op: Problem['op'], b: number, result: number): boolean {
+function factHolds(a: number, op: Problem['op'], b: number, result: number, den?: number): boolean {
+  if (op === 'of') {
+    return den !== undefined && a >= 1 && a < den && b % den === 0 && (a * b) / den === result;
+  }
   if (op === '+') return a + b === result;
   if (op === '−') return a - b === result;
   if (op === '×') return a * b === result;
@@ -266,10 +278,12 @@ function sanitizeWeakFact(raw: unknown): WeakFact | null {
   const p = raw.problem;
   const nums = [p.a, p.b, p.result, p.answer];
   if (!nums.every((n) => typeof n === 'number' && Number.isInteger(n) && n >= 0)) return null;
-  if (p.op !== '+' && p.op !== '−' && p.op !== '×' && p.op !== '÷') return null;
+  if (p.op !== '+' && p.op !== '−' && p.op !== '×' && p.op !== '÷' && p.op !== 'of') return null;
+  const den =
+    p.op === 'of' && DENOMINATORS.includes(p.den as number) ? (p.den as number) : undefined;
   if (p.unknown !== 'result' && p.unknown !== 'b') return null;
   if (typeof p.key !== 'string' || !isSkill(p.skill) || isMix(p.skill)) return null;
-  if (!factHolds(p.a as number, p.op, p.b as number, p.result as number)) return null;
+  if (!factHolds(p.a as number, p.op, p.b as number, p.result as number, den)) return null;
   if (p.answer !== (p.unknown === 'result' ? p.result : p.b)) return null;
   const problem: Problem = {
     a: p.a as number,
@@ -280,6 +294,7 @@ function sanitizeWeakFact(raw: unknown): WeakFact | null {
     answer: p.answer as number,
     key: p.key,
     skill: p.skill as BaseSkillId,
+    ...(den !== undefined && { den }),
   };
   return {
     problem,

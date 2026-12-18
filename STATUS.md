@@ -102,8 +102,9 @@ are playable with rewards, audio and parent settings.
 3. M8 (avatars from the user's photos) when the photos are ready.
 4. Build M15, the Hometown Fair (fractions, levels 41–48, on every trail; home stays level 40):
    designed Dec 18 in `docs/PLAN.md` §3a, which lists the 8 build steps. Branch
-   `m15-hometown-fair` (pushed): step 1 done (home is `HOME_LEVEL` = 40, not the last level);
-   step 2, the fractions problems, is next. Aimed at the 9-year-old.
+   `m15-hometown-fair` (pushed): steps 1–2 done (home is `HOME_LEVEL` = 40; the `of` op and the
+   five fraction skills, two mixes, saves and stats); step 3, drawing the fraction on the page,
+   is next. Aimed at the 9-year-old.
 5. Swap the menu's raccoon stand-in (`src/suite/Host.tsx`) for Rodney's art.
 
 ## Handoff

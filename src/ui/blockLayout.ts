@@ -115,6 +115,8 @@ export function blockPicture(p: Problem): BlockPicture | null {
       return p.result === 0 ? null : times(p.a, p.b);
     case '÷':
       return p.result === 0 ? null : share(p.a, p.b);
+    case 'of':
+      return null; // M15 step 4 draws these (dealt onto plates, some lit).
   }
 }
 

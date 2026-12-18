@@ -44,6 +44,14 @@ export const SKILL_AGE: Record<SkillId, number> = {
   'sub-3digit': 9,
   'big-add-sub-review': 9,
   'add-sub-all': 9,
+  // World 6 (bonus): fractions of a number.
+  'half-of': 8,
+  'quarter-of': 9,
+  'third-of': 9,
+  'fifth-tenth-of': 9,
+  'part-of': 10,
+  'unit-fractions': 9,
+  'fractions-review': 10,
 };
 
 /** Ages a parent can pick in the player editor. The last one means "this age or older". */
@@ -77,4 +85,9 @@ export const SKILL_LABEL: Record<BaseSkillId, string> = {
   'add-to-100': 'Making 100',
   'add-3digit': '3-digit adding',
   'sub-3digit': '3-digit taking away',
+  'half-of': 'Halves',
+  'quarter-of': 'Quarters',
+  'third-of': 'Thirds',
+  'fifth-tenth-of': 'Fifths and tenths',
+  'part-of': '¾, ⅔ and more',
 };

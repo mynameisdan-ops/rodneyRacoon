@@ -1,10 +1,12 @@
 import type { Rng } from './rng';
 
-export type Op = '+' | '−' | '×' | '÷';
+/** `of` is a fraction of a number (M15): `a/den of b = result`, e.g. ¾ of 12 = 9. */
+export type Op = '+' | '−' | '×' | '÷' | 'of';
 
 /**
  * A problem shown as `a op b = result`. `unknown` says which slot is blank;
- * `answer` is the value that goes in that slot.
+ * `answer` is the value that goes in that slot. A fraction of a number (`op: 'of'`) has the
+ * numerator in `a`, the denominator in `den` and the whole in `b`: "¾ of 12" is a 3, den 4, b 12.
  */
 export interface Problem {
   a: number;
@@ -17,6 +19,8 @@ export interface Problem {
   key: string;
   /** The skill that made it (a review page mixes several). */
   skill: BaseSkillId;
+  /** The fraction's denominator, only for `op: 'of'`. */
+  den?: number;
 }
 
 /** Skills that make their own problems. */
@@ -50,6 +54,12 @@ export const BASE_SKILL_IDS = [
   'add-to-100',
   'add-3digit',
   'sub-3digit',
+  // World 6 (bonus, the Hometown Fair): fractions of a number, whole answers.
+  'half-of',
+  'quarter-of',
+  'third-of',
+  'fifth-tenth-of',
+  'part-of',
 ] as const;
 export type BaseSkillId = (typeof BASE_SKILL_IDS)[number];
 
@@ -115,6 +125,9 @@ export const MIXES = {
     'add-3digit',
     'sub-3digit',
   ],
+  // World 6: fractions of a number.
+  'unit-fractions': ['half-of', 'quarter-of', 'third-of', 'fifth-tenth-of'],
+  'fractions-review': ['half-of', 'quarter-of', 'third-of', 'part-of', 'part-of'],
 } as const satisfies Record<string, readonly BaseSkillId[]>;
 export type MixId = keyof typeof MIXES;
 
@@ -138,6 +151,30 @@ const mul = (skill: BaseSkillId, rng: Rng, n: number, m: number) =>
 /** `divisor × quotient ÷ divisor = quotient`. */
 const div = (skill: BaseSkillId, divisor: number, quotient: number) =>
   fact(skill, divisor * quotient, '÷', divisor, quotient);
+
+/** `n/den of whole` (the whole a multiple of `den`, so the answer is whole). */
+function fracOf(skill: BaseSkillId, n: number, den: number, whole: number): Problem {
+  const result = (n * whole) / den;
+  return {
+    a: n,
+    op: 'of',
+    b: whole,
+    den,
+    result,
+    unknown: 'result',
+    answer: result,
+    key: `${n}/${den}of${whole}`,
+    skill,
+  };
+}
+
+/** A multiple of `den` from `den` up to `max`. */
+const multipleOf = (rng: Rng, den: number, max: number) =>
+  den * rng.int(1, Math.max(1, Math.floor(max / den)));
+
+/** `lo` at difficulty 0, `mid` at 0.5, `hi` at 1 (straight lines between). */
+const ramp = (lo: number, mid: number, hi: number, d: number) =>
+  d < 0.5 ? lerpInt(lo, mid, d * 2) : lerpInt(mid, hi, (d - 0.5) * 2);
 
 function missingAddend(skill: BaseSkillId, a: number, total: number): Problem {
   const b = total - a;
@@ -332,6 +369,39 @@ const GENERATORS: Record<BaseSkillId, Generator> = {
       bO = rng.int(0, aO);
     }
     return sub('sub-3digit', aH * 100 + aT * 10 + aO, bH * 100 + bT * 10 + bO);
+  },
+
+  // ---- World 6 (bonus): fractions of a number (PLAN §3a) ----
+  // ½ of evens to 20 → to 40 → to 100; whole tens (½ of 70) join halfway.
+  'half-of': (rng, d) => {
+    const tens = d >= 0.4 && rng.next() < 0.3;
+    return fracOf(
+      'half-of',
+      1,
+      2,
+      tens ? 10 * rng.int(1, 10) : multipleOf(rng, 2, ramp(20, 40, 100, d)),
+    );
+  },
+  // ¼ of 4–20 → to 40 → to 100.
+  'quarter-of': (rng, d) => fracOf('quarter-of', 1, 4, multipleOf(rng, 4, ramp(20, 40, 100, d))),
+  // ⅓ of 3–15 → to 30 → to 60, and now and then ⅓ of 90 at the top.
+  'third-of': (rng, d) => {
+    const ninety = d >= 0.8 && rng.next() < 0.15;
+    return fracOf('third-of', 1, 3, ninety ? 90 : multipleOf(rng, 3, ramp(15, 30, 60, d)));
+  },
+  // ⅒ of tens to 100; ⅕ of 5–25 → to 50 → to 100.
+  'fifth-tenth-of': (rng, d) =>
+    rng.next() < 0.35
+      ? fracOf('fifth-tenth-of', 1, 10, 10 * rng.int(1, 10))
+      : fracOf('fifth-tenth-of', 1, 5, multipleOf(rng, 5, ramp(25, 50, 100, d))),
+  // ⅔ of 3–15 and ¾ of 4–20 → to 36 / 40 → to 60; ⅖ ⅗ ⅘ of fives to 50 join past 0.6.
+  'part-of': (rng, d) => {
+    if (d >= 0.6 && rng.next() < 0.35) {
+      return fracOf('part-of', rng.int(2, 4), 5, multipleOf(rng, 5, 50));
+    }
+    return rng.next() < 0.5
+      ? fracOf('part-of', 2, 3, multipleOf(rng, 3, ramp(15, 36, 60, d)))
+      : fracOf('part-of', 3, 4, multipleOf(rng, 4, ramp(20, 40, 60, d)));
   },
 };
 

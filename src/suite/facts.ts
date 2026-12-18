@@ -31,6 +31,7 @@ export const FAMILY_LABEL: Record<string, string> = {
   sub: 'Taking away',
   mul: 'Times',
   div: 'Sharing (÷)',
+  fractions: 'Fractions of a number',
   'even-odd': 'Even and odd',
   multiples: 'Multiples',
   factors: 'Factors',

@@ -9,7 +9,7 @@ import type { PlayerView } from '../../suite/contract';
 import { percent, seconds, when } from '../../ui/format';
 import { Choices, Stat } from '../../ui/SettingsParts';
 import { Stars } from '../../ui/Stars';
-import { asProfile, type LwhSave } from './save';
+import { asProfile, factText, type LwhSave } from './save';
 
 /** A Long Way Home's tabs in the parent's Settings: its settings and its progress. */
 
@@ -200,7 +200,7 @@ export function LwhProgress({ player: view, save }: { player: PlayerView; save: 
               {weak.map((w) => (
                 <li key={w.problem.key}>
                   <span className="progress__fact">
-                    {w.problem.a} {w.problem.op} {w.problem.b} = {w.problem.result}
+                    {factText(w.problem)}
                   </span>
                   <span className="progress__misses">{w.misses}×</span>
                 </li>
