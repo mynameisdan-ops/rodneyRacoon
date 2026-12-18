@@ -43,7 +43,8 @@ npm run icons      # redraw the PNG icons in public/ from #icon-… (needs the d
 Dev-only pages: `#demo/<screen>` opens any screen with made-up players in memory (list in
 `src/screens/CLAUDE.md`; `#demo/magpie/europe/2` opens a Magpie on the Map case, `#demo/library/play`
 Library After Dark's halls); `#gallery` (or one section, e.g. `#gallery-gear`) shows all the art;
-`#scene-12` scrubs a level's scene and `#scene-12-2600` shows one frame; `#strip` plays the page
+`#scene-12` scrubs a level's scene and `#scene-12-2600` shows one frame (`#scene-opening`,
+`#scene-opening-6000`: the story opening; `#demo/opening` plays it in the game); `#strip` plays the page
 strip by itself; `#moments-1-4` is the sticker contact sheet (details in `src/art/CLAUDE.md`);
 `#sounds` plays and measures every sound effect, theme and sting (`src/audio/CLAUDE.md`);
 `#icon-round-512` / `#icon-full-180` draw the app icon alone (`npm run icons` screenshots them).

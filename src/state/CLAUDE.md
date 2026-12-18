@@ -23,6 +23,8 @@
   note "(added in vN)", fill it in `sanitizePlayer` and `createPlayer`, extend `migrate()`'s
   comment.
 - `schema.test.ts`: an old save loads with the default, and damaged values are cleaned up.
+  (A Long Way Home's `seenOpening`, Dec 18: a default, no bump; an old save with progress counts
+  the opening as seen.)
 
 ## Privacy
 

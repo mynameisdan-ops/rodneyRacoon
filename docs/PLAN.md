@@ -325,10 +325,12 @@ hitches there, warm its backdrop images during the results screen.
 ## 10. Open items
 
 - Names (final, Dec 18): the suite is "Mr. Rodgers' Neighborhood", the game "The Long Way Home".
-- Story opening (decided Dec 18, not built): a wordless 15–20 s cut scene before level 1, shown
+- Story opening (decided Dec 18, built the same day: `content/cutscenes/opening.ts`): a wordless
+  16 s scene before level 1's first page (three shots with dust whirls between), shown
   once per player, skippable and replayable from the map. He plays in his backyard, a silly
   cartoon twister scoops him up and spins him over the hills, and sets him down gently in the old
-  mine shaft. It mirrors level 40, where a twister clears and he is home. Never scary.
+  mine shaft. It mirrors level 40, where a twister clears and he is home. Never scary. Its
+  backyard backdrop (`art/worlds/backyard.tsx`) can serve M15's ending in his own backyard.
 - After level 40: the Harder and Faster trails (Dec 2), then a **fractions world** (M15, Dec 18):
   8 bonus levels unlocked by reaching home, whole-number answers on the number pad (½, ¼, ⅓ of a
   number, then ¾ and ⅔ of), aimed at the 9-year-old. Designed Dec 18 (§3a): the Hometown Fair,

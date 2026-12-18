@@ -44,6 +44,15 @@ times (a throwaway test can print where each beat lands in real time).
   swings across on a vine", not "he hops a puddle"). Thrilling, never scary: nobody gets hurt,
   animals run off, and it ends in a cheer.
 
+## The story opening (`opening.ts`)
+
+Not a level's scene: three shots (`OpeningShot`: a `prop` from `art/obstacles/opening/` and a
+`backdrop`, the backyard, the hills, then World 1) that `OpeningScreen` plays back to back with
+a dust whirl over each cut (`cutscenes/reel.ts`). Wordless (no caption), 15–20 s in all, and
+gentle: no shakes, big impacts, hit-stops or cut-ins (`opening.test.ts` checks). The twister
+carries him: its foot lifts off the ground once his feet are above `OPENING.carry`. Check it with
+`#scene-opening` and `#scene-opening-<ms>` (real time across the whole reel).
+
 ## Check a scene
 
 `#scene-<level>` opens it in the scrubber; `#scene-<level>-<ms>` is one frame at that real time
