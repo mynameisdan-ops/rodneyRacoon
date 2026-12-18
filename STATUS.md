@@ -1,6 +1,6 @@
 # Status: Mr. Rodgers' Neighborhood (rodneyRacoon)
 
-Last updated: Dec 18, 2026 (the title, the story opening and the fractions world decided).
+Last updated: Dec 18, 2026 (the title, the story opening and the fractions world decided; M15 designed).
 History: `docs/decisions.md`.
 
 ## Goals
@@ -100,9 +100,9 @@ are playable with rewards, audio and parent settings.
 2. Try the new settings with the kids: is 30% × ÷ the right amount, does the 5 s wait stop
    the counting, and are the blocks readable on the tablet (`config.ts` / `blockLayout.ts`)?
 3. M8 (avatars from the user's photos) when the photos are ready.
-4. The fractions world (M15): plan it first (its place, unlocked by reaching home; its skills,
-   e.g. ½ ¼ ⅓ of a number, then ¾ and ⅔ of; its setting, backdrop, chaser and 8 scenes; how it
-   sits with + and − only), then build. Aimed at the 9-year-old.
+4. Build M15, the Hometown Fair (fractions, levels 41–48, on every trail; home stays level 40):
+   designed Dec 18 in `docs/PLAN.md` §3a, which lists the 8 build steps. Branch
+   `m15-hometown-fair`. Aimed at the 9-year-old.
 5. Swap the menu's raccoon stand-in (`src/suite/Host.tsx`) for Rodney's art.
 
 ## Handoff

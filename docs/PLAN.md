@@ -1,7 +1,7 @@
 # Project Plan: "The Long Way Home"
 
 Last updated Dec 18, 2026 (the names are final, the twister opening and a fractions world after
-level 40 decided; the game is the first of a suite, `src/suite/CLAUDE.md`). The forward plan: design, milestones with their status, and open
+level 40 decided, and M15's design written: the Hometown Fair, §3a; the game is the first of a suite, `src/suite/CLAUDE.md`). The forward plan: design, milestones with their status, and open
 questions. Update it when a design decision changes or a milestone moves. Current state:
 `STATUS.md`. History: `docs/decisions.md` (older entries in `docs/archive/`). Where code lives
 and how to extend it: `CLAUDE.md` and the area guides it lists.
@@ -22,7 +22,7 @@ each finished page ends in a cut scene where he gets past a big obstacle on his 
 | Profiles | Local profiles on each device (IndexedDB). No accounts, no cloud |
 | Page | A fixed number of problems in a **60-second** page; the count grows across levels |
 | Failing | **Gentle retry**: the hero is knocked back, sees an encouraging message and replays the level with new problems. No lives, no game over |
-| Structure | **5 worlds × 8 levels = 40 levels**; each level is 1 page + 1 obstacle cut scene; every 8th level is a bigger boss scene |
+| Structure | **5 worlds × 8 levels = 40 levels**; each level is 1 page + 1 obstacle cut scene; every 8th level is a bigger boss scene. Level 40 is home; a bonus 6th world (levels 41–48, fractions, M15) opens after it |
 | Age tuning | Adaptive difficulty inside each level's allowed range. A parent sets each player's age (5 to 10+), which sets where every skill starts |
 | Unlocking | Levels unlock strictly in order. A per-player "levels: one by one / all open" switch in Settings opens them all |
 | Submitting | Enter / ✓ checks the answer; auto-submit is a per-profile switch |
@@ -78,6 +78,7 @@ mental math). Typical ages per skill run from 5 to 10 (`src/content/skills.ts`).
 | 3. Rushing River | 17–24 | ± whole tens → 2-digit +/− without, then with regrouping → review | He builds a raft and surfs a giant wave |
 | 4. Misty Mountains | 25–32 | × 0/1/2/10 → × 5 → × 3/4 → × 6–9 → mixed tables | Up the peak in a storm, then down on a sled |
 | 5. Canyon to Home | 33–40 | ÷ by 1/2/5/10 → ÷ 3/4 → ÷ 6–9 → mixed × and ÷ → all four operations | Home: a twister clears, family, porch light, fireworks |
+| 6. Hometown Fair (bonus, M15, not built) | 41–48 | ½ of → ¼ of → ⅓ of → ½ ¼ ⅓ review → ¾ and ⅔ of → all fractions (§3a) | A balloon ride over the fair through the fireworks, down in his own backyard |
 
 **+ and − only** (Dec 2026 feedback, a per-player setting): the × and ÷ levels play bigger adding
 and taking away instead (each row's `addSub` in `levels.ts`), so a child can walk all 40 levels
@@ -96,6 +97,112 @@ layout comments (`src/art/obstacles/<world>/layout.ts`).
 escalation, a hero action and a triumph: not "hop over a puddle" but "the gully floods and he
 swings across on a vine". Thrilling but never scary for a 6-year-old: nobody gets hurt, animals
 run off, and it ends in a cheer.
+
+## 3a. World 6: the Hometown Fair (M15, designed Dec 18, 2026, not built)
+
+A bonus world of **fractions of a number** after the homecoming, aimed at the 9-year-old. Every
+answer is a whole number typed on the usual pad ("¾ of 12 = __" → 9).
+
+**Setting and story.** The morning after he gets home, the town throws a welcome-home fair on
+the meadow below his house. The world is one fair day: the sun comes up at level 41 and sets
+over level 47; level 48 is the fireworks. Pies, pizzas and cakes cut into halves, thirds and
+quarters are everywhere, so the fractions are things a child can see. Peril is silly, not
+scary: runaway rides and escaped prize animals, nobody hurt, everything ends in a cheer. On the
+world overview a 6th card (with a "bonus" ribbon) appears once level 40 is passed and the hero
+walks down the hill to it; before that the card is not shown.
+
+**Levels** (rows for `levels.ts`; obstacle, then caption):
+
+| Level | Skill | Problems | Band | Obstacle: the scene | Caption | + and − only plays |
+|---|---|---|---|---|---|---|
+| 41 | `half-of` | [10, 14] | [0, 0.5] | Runaway pie cart: it rolls down the midway, he rides it and catches the flying pies on a stack of plates | Catch the pies! | (same) |
+| 42 | `half-of` | [11, 15] | [0.4, 1] | Bumper cars: the whole rink breaks loose onto the grass; he bounces car to car | Bump through! | (same) |
+| 43 | `quarter-of` | [10, 14] | [0, 1] | Corn maze: crows lift his hat, the walls close in; he vaults the rows on a pitchfork pole | Through the maze! | `add-to-100` [12, 16] [0.6, 1] |
+| 44 | `third-of` | [10, 14] | [0, 1] | Piglet stampede: the prize piglets escape and the hay bales roll; he rides a bale through | Ride the hay! | `add-3digit` [9, 13] [0.6, 1] |
+| 45 | `unit-fractions` (mix) | [11, 15] | [0.2, 1] | Runaway Ferris wheel: it pops off its stand and rolls; he runs inside it like a hamster wheel and steers it into the pond | Roll the wheel! | `sub-3digit` [9, 13] [0.6, 1] |
+| 46 | `part-of` | [9, 13] | [0, 0.5] | Pumpkin catapult: the contest catapult fires him across the fairground onto the bouncy castle | Fly! | `big-add-sub-review` [10, 14] [0.6, 1] |
+| 47 | `part-of` | [10, 14] | [0.4, 1] | Coaster loop: his car jumps the track; he rides it round the loop and back onto the rails at sunset | Loop the loop! | `add-sub-all` [11, 15] [0.6, 1] |
+| 48 (boss) | `fractions-review` (mix) | [11, 15] | [0.3, 1] | Balloon over the fair: a gust frees the hot-air balloon with him in it; he steers through the fireworks and lands in his own backyard, where the family pins a blue ribbon on him | Fireworks! | `add-sub-all` [12, 16] [0.7, 1] |
+
+**Skills** (rows for `problems.ts` and `skills.ts`; the whole is always a multiple of the
+denominator, so answers stay whole and under 100):
+
+| Skill | Age | Parent's name | Difficulty 0 → 0.5 → 1 |
+|---|---|---|---|
+| `half-of` | 8 | Halves | ½ of evens to 20 → to 40 and whole tens to 100 → any even to 100 (½ of 74) |
+| `quarter-of` | 9 | Quarters | ¼ of 4–20 → to 40 → to 100 (¼ of 72) |
+| `third-of` | 9 | Thirds | ⅓ of 3–15 → to 30 → to 60, and 90 (⅓ of 48) |
+| `fifth-tenth-of` | 9 | Fifths and tenths | ⅕ of 5–25 and ⅒ of tens to 100 → ⅕ to 50 → ⅕ to 100 (used in the mixes only) |
+| `part-of` | 10 | ¾, ⅔ and more | ⅔ of 3–15, ¾ of 4–20 → to 36 / 40 → to 60, plus ⅖ ⅗ ⅘ of fives to 50 |
+| `unit-fractions` (mix) | 9 | — | `half-of`, `quarter-of`, `third-of`, `fifth-tenth-of` |
+| `fractions-review` (mix) | 10 | — | `half-of`, `quarter-of`, `third-of`, `part-of` ×2 |
+
+A 6-year-old reaching the fair starts `half-of` at the bottom of its band (two years under its
+age), where "½ of 8" is undoing a double they already know.
+
+**The problem.** A new op `of` in `Problem`: `a` is the numerator, a new field `den` the
+denominator, `b` the whole, `result = a × b / den`; key `3/4of12`; fact text "3/4 of 12 = 9".
+Weak facts, de-duping and the second-try reveal work as for other ops. The fraction is drawn
+stacked (numerator over a bar over denominator, each about 55% of the problem's type size, in
+a fixed-width box so nothing shifts), not with the small Unicode ½ glyphs. "of" is the one word
+on the page; the level 41 intro card shows a pie halved beside "½ of", and the Blocks drawing
+shows what it means, so it is learnt from pictures.
+
+**Trails.** The fair is part of **every** trail. Level 40 stays **home** (a fixed `HOME_LEVEL`,
+no longer "the last level"): passing it on a trail opens that trail's next trail **and** the
+fair on that trail, so fractions never stand between a child and Harder. On Harder and Faster,
+levels 41–48 get the trail's `bandUp`, `extraProblems` and `timeScale` like the rest. **No
+stretch past home**: world 5's Harder pages never pull in fractions, and the fair's own Harder
+pages have no stretch (nothing lies ahead of it). Each trail's progress map simply holds 41–48.
+
+**Settings.**
+- **+ and − only**: levels 41–42 still play halves (halving is undoing a double, which adding
+  children know); 43–48 play bigger + and − at the top of their bands (the table's last
+  column), so every child gets the fair's scenes.
+- **× and ÷ in every page**: doesn't apply here (it mixes into levels 1–24 only, and fair pages
+  are sharing already).
+- **Blocks**: yes. "¾ of 12" reuses ÷'s drawing: the 12 blocks are dealt onto 4 framed plates,
+  then 3 plates light up (one for a unit fraction); the answer is the lit blocks. A small pie
+  over the plates shades ¾. Past 20 the drawing follows ÷'s tens-and-ones rule; check
+  `blockLayout.ts` while building and show no blocks where the tens can't be dealt evenly
+  (above 100 there are none, as today).
+- **Levels: all open** opens 41–48 too.
+
+**Art and sound.** Backdrop kind `fair`: painted bunting, striped tents, the Ferris wheel and his
+house on the far hill (the porch from level 40); the page timer is the sun crossing the sky. The
+chaser is the **giant prize pumpkin**, rolling loose (spins like the boulder). Obstacles in
+`src/art/obstacles/fair/`, scripts in `src/content/cutscenes/fair.ts`, following the scene
+recipe above. A 6th world theme in `music.ts`: a calliope-style tune (a waltz if the notation
+takes 3/4, else a bouncy 4/4), plus scene-sound rows.
+
+**Rewards.** Coins as everywhere (first pass +10, boss +25). 8 stickers (41–48) on a 6th page
+of the sticker book (48 in all). The parent's "Levels passed" reads "40 + 8 bonus" totals; the
+menu tile's star total grows to 144 on its own (`LEVELS.length × 3`). No new reward mechanic;
+fair-themed shop items (a blue-ribbon pin, a cotton-candy pet) could come later.
+
+**Saves.** No version change. Progress is keyed by level id, ratings and stats accept new skill
+ids, and `sanitizeWeakFact` learns the `of` op additively (an older app just drops those weak
+facts). The suite stays v10, `FactFamily` already takes any string (a new `fractions` family,
+labelled "Fractions of a number" in the Math tab), and M8 keeps v11.
+
+**Build steps** (branch `m15-hometown-fair`; each ends green under `npm run check`):
+
+1. **Home is level 40**: `HOME_LEVEL` in `levels.ts`, used by `isTrailOpen` and `stretchFor`
+   (`trails.ts`), `WorldsMap.tsx` and `CutSceneScreen.tsx` (all now take the last level), and
+   the parent's "Levels passed". Tests: Harder opens at 40, the fair opens per trail, no
+   stretch past 40.
+2. **Fractions problems**: the `of` op and `den`, five generators and two mixes, `factHolds`,
+   the save's weak-fact check, `FAMILY` / `factText`, `SKILL_AGE` / `SKILL_LABEL`, the family
+   label; tests per skill (whole answers, ranges by difficulty).
+3. **The page**: the stacked fraction in the problem display (no layout shift at 1280×800 or
+   tablet size); `#demo/page/41`.
+4. **Blocks** for `of` in `blockLayout.ts` with tests; `#demo/page/46/blocks`.
+5. **Content**: the `WORLDS` row, 8 level rows (with `addSub` on 43–48), 8 stickers, the theme
+   and scene sounds.
+6. **Art**: the `fair` backdrop and theme, the pumpkin chaser, 8 obstacles, the overview's 6th
+   card (shown after home) and the sticker book's 6th page.
+7. **Cut scenes**: `fair.ts`, checked frame by frame with `#scene-41` … `#scene-48`.
+8. Browser check, decisions entry, STATUS, merge.
 
 ## 4. Adaptive difficulty
 
@@ -209,7 +316,7 @@ branch, ⬜ not started.
 | M13 | Western Wagons: the 1849 trail game (store math, rivers, hunting, sourced history) | A child drives the wagon to Oregon from the menu's third tile | ✅ (built on `claude/project-thread-mqywm6`, Dec 2) |
 | — | Dec 2 feedback: "+ and − only" and the Harder/Faster trails (A Long Way Home) | A child walks home without × and ÷, then replays harder | ✅ (built on `claude/project-thread-6nbmtd`, Dec 2) |
 | M14 | Magpie on the Map: the world-geography detective game (60 places, 6 regions × 5 cases, 3 age bands, voices, parent tabs) | A child catches a thief from the menu's Magpie tile | ✅ (built on `claude/project-thread-lypi34`, Dec 2) |
-| M15 | The fractions world after level 40 (decided Dec 18): 8 bonus levels with whole-number answers ("½ of 12"), its own setting, chaser and scenes | A child who got home plays fractions | ⬜ (plan it first) |
+| M15 | The fractions world after level 40 (decided Dec 18): 8 bonus levels with whole-number answers ("½ of 12"), the Hometown Fair, on every trail (design: §3a) | A child who got home plays fractions at the fair | ⬜ (designed Dec 18; build on `m15-hometown-fair`) |
 
 **Open gaps:** none for the deploy (live on Pages since Nov 6; every push to `main` deploys). The repainted scenes
 and the new audio haven't been checked on the tablet yet (M10); if the first frame of a scene
@@ -224,5 +331,7 @@ hitches there, warm its backdrop images during the results screen.
   mine shaft. It mirrors level 40, where a twister clears and he is home. Never scary.
 - After level 40: the Harder and Faster trails (Dec 2), then a **fractions world** (M15, Dec 18):
   8 bonus levels unlocked by reaching home, whole-number answers on the number pad (½, ¼, ⅓ of a
-  number, then ¾ and ⅔ of), aimed at the 9-year-old. Open: its setting and story, where it sits
-  with the trails, and what + and − only does there. Money and time are not planned.
+  number, then ¾ and ⅔ of), aimed at the 9-year-old. Designed Dec 18 (§3a): the Hometown Fair,
+  on every trail, home stays level 40. Still open, for the play-test: whether the 6-year-old
+  should be able to skip it (a per-player switch would be a small add), and "½ of __ = 7"
+  (the whole missing) as a later skill. Money and time are not planned.

@@ -143,3 +143,13 @@ settings) and `docs/archive/decisions-2026-11.md` (Nov 6–13, 2026: Pages, the 
   mine start and mirrors the twister clearing at level 40. Once per player, skippable. Not built.
 - After level 40: a fractions world (M15), 8 bonus levels with whole-number answers ("½ of 12")
   so the number pad still works; chosen over money, time, or stopping at the trails. To plan first.
+
+## 2026-12-18: M15 designed: the Hometown Fair, fractions on every trail
+
+- Dan picked the setting and the trail placement from three options each. Setting: a
+  welcome-home fair below his house (pies cut in halves and thirds make fractions visible;
+  runaway rides, silly peril), over Sky Islands or a treasure cove. Trails: the fair is on
+  every trail and home stays level 40, so fractions never block Harder for the 6-year-old.
+- Skills: ½ of → ¼ of → ⅓ of → a unit review → ¾ and ⅔ of → a review; a new `of` op with a
+  stacked fraction, whole answers. + and − only keeps halves (undoing doubles) and plays big
+  + and − on 43–48. Blocks reuse ÷'s plates. No save version change. Design: PLAN §3a.
