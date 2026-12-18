@@ -1,6 +1,6 @@
 # Status: Mr. Rodgers' Neighborhood (rodneyRacoon)
 
-Last updated: Dec 18, 2026 (the title and the fractions world decided, M15 designed; the twister opening built).
+Last updated: Dec 18, 2026 (the play-test passed on the PC and the tablet; M8 no longer uses photos).
 History: `docs/decisions.md`.
 
 ## Goals
@@ -13,8 +13,7 @@ four operations); each level is a 60-second page of problems and then an obstacl
   on GitHub Pages. No network calls, analytics or trackers.
 - Adaptive difficulty with weak-fact practice, gentle retries and no "game over".
 - Rewards: coins, stars, combos, an avatar shop and a sticker book.
-- Each child's own avatar, drawn by Claude from photos the parent shares (no photo feature in
-  the app).
+- Each child's own look, built in the app from drawn parts (no photos, ever).
 
 **Done means:** M10 is finished: the game is installed on the PC and the tablet, and all 40 levels
 are playable with rewards, audio and parent settings.
@@ -73,15 +72,15 @@ are playable with rewards, audio and parent settings.
   only** setting (worlds 4–5 play making 100 and 3-digit + and − instead of × ÷) and, after the
   trip home, a **Harder** then a **Faster** trail picked on the world map
   (`#demo/worlds/5/home`, `#demo/page/30/addsub`). Needs a play-test: is Harder hard enough early on?
-- **M8 (avatars from the user's photos)** waits for the photos; it will be save v11 (`Player.avatar`).
+- **M8 (a look built from drawn parts, no photos; decided Dec 18)** is ready to build; it will be
+  save v11 (`Player.avatar`).
 - **Checks:** 732 unit tests, lint and build pass; CI runs them on every push.
 - **Live:** https://mynameisdan-ops.github.io/rodneyRacoon/ (public repo, Pages Source: GitHub
   Actions, since Nov 6). Every push to `main` deploys. The game, manifest, service worker and
   icons load there with no console errors.
-- **Known gaps:** nothing has run on the tablet yet: the repainted scenes cost 15–20 ms a frame in
-  the dev build at 5× CPU throttle and their first frame hitches 0.5–0.8 s; the audio is
-  untested on a real tablet speaker. The main JS chunk is 760 kB (about 210 kB gzipped), fine
-  for a precached PWA.
+- **Play-tested Dec 18:** installed from the Pages URL on the PC and the Android tablet and played;
+  it went well (scenes, sound and Settings at tablet size raised no problems). The main JS chunk
+  is 760 kB (about 210 kB gzipped), fine for a precached PWA.
 - **Menu and leaving a game (on `claude/project-thread-1rtruf`):** the menu fits all four tiles
   (scrolls past four); a ☰ menu button (or Esc, or the back gesture) in every game asks "Back to the
   main menu?" and pauses the game's clock.
@@ -97,19 +96,17 @@ are playable with rewards, audio and parent settings.
 
 ## Next steps
 
-1. Install on the PC and the tablet from the Pages URL and play: scene frame rate and the
-   first-frame hitch, sound levels, Settings at tablet size. Notes go in `docs/feedback.md`.
-2. Try the new settings with the kids: is 30% × ÷ the right amount, does the 5 s wait stop
+1. Try the new settings with the kids: is 30% × ÷ the right amount, does the 5 s wait stop
    the counting, and are the blocks readable on the tablet (`config.ts` / `blockLayout.ts`)?
-3. M8 (avatars from the user's photos) when the photos are ready.
-4. Build M15, the Hometown Fair (fractions, levels 41–48, on every trail; home stays level 40):
+2. Build M8: the Look picker from drawn parts (PLAN §5), save v11.
+3. Build M15, the Hometown Fair (fractions, levels 41–48, on every trail; home stays level 40):
    designed Dec 18 in `docs/PLAN.md` §3a, which lists the 8 build steps. Branch
    `m15-hometown-fair`. Aimed at the 9-year-old.
-5. Swap the menu's raccoon stand-in (`src/suite/Host.tsx`) for Rodney's art.
+4. Swap the menu's raccoon stand-in (`src/suite/Host.tsx`) for Rodney's art.
 
 ## Handoff
 
 - **Branch:** `main`, pushed (the twister opening merged from `story-opening`); `m15-hometown-fair`
   is unmerged (M15's build). On the user's
   PC, `handover.md` is the user's own old file (out of date; leave it).
-- **Waiting on the user:** installing and playing on the PC and the tablet, photos for M8.
+- **Waiting on the user:** trying the new settings with the kids (next step 1).

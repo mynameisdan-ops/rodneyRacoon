@@ -90,9 +90,9 @@ strip by itself; `#moments-1-4` is the sticker contact sheet (details in `src/ar
 
 **Privacy (hard requirements)**
 - No runtime network calls, analytics or trackers. The app works fully offline once installed.
-- The app has no photo feature: avatars are drawn from photos the parent shares (M8). Never
-  commit, store or log those photos, and keep the children's names out of the repo (presets are
-  unnamed). Never commit real photos of the children.
+- No photos of the children, ever: the app has no photo feature, and avatars are built in the
+  app from drawn parts (M8). Never ask for, commit, store or log photos of the children, and keep
+  their names out of the repo (presets are unnamed).
 
 ## Working conventions
 

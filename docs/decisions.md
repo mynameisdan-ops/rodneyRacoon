@@ -38,3 +38,11 @@ settings) `docs/archive/decisions-2026-11.md` (Nov 6–13, 2026: Pages, the bloc
 - Once per player: `LwhSave.seenOpening` (no version bump). Old saves with progress count it as
   seen; Start over plays it again. It plays when level 1 is first tapped; replay: World 1's map.
 
+## 2026-12-18: Play-test passed; M8 drops the photos
+
+- Dan installed the app from the Pages URL on the PC and the Android tablet and played: it went
+  well, no problems to log, so the tablet performance and audio gaps are closed.
+- M8 no longer uses real photos (Dan's call): instead of drawing each child from shared photos,
+  the kids build their look in the Look picker from drawn parts (face, hair, eyes, skin tone,
+  glasses, freckles) and unnamed presets. Simpler privacy (no photos anywhere) and M8 is no
+  longer blocked. PLAN §2 and §5, CLAUDE.md and `src/state/CLAUDE.md` updated; still save v11.
