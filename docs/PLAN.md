@@ -1,7 +1,7 @@
-# Project Plan: "The Long Way Home" (working title)
+# Project Plan: "The Long Way Home"
 
-Last updated Dec 2, 2026 (M11: the game became the first of a suite, behind a main menu;
-the suite's shell is `src/suite/CLAUDE.md`). The forward plan: design, milestones with their status, and open
+Last updated Dec 18, 2026 (the names are final, the twister opening and a fractions world after
+level 40 decided; the game is the first of a suite, `src/suite/CLAUDE.md`). The forward plan: design, milestones with their status, and open
 questions. Update it when a design decision changes or a milestone moves. Current state:
 `STATUS.md`. History: `docs/decisions.md` (older entries in `docs/archive/`). Where code lives
 and how to extend it: `CLAUDE.md` and the area guides it lists.
@@ -126,7 +126,7 @@ Numbers in `CONFIG.adaptive`.
 - **Look picker** in the player editor: pick a preset, then the shirt, pants and shoe colors.
   Shop items (hats, glasses, capes, packs, shoes, pets) are extra layers on top. A new save version adds
   `avatar` (v6 went to M9's sound settings, v8 to the × ÷ and blocks settings, v9 to the
-  blocks' wait, so it is v10).
+  blocks' wait, v10 to the suite, so it is v11).
 - The same `<Hero>` is used everywhere (map, page strip, cut scenes, shop), posed by a prop and
   (from M7b) given an expression.
 
@@ -174,8 +174,7 @@ Numbers in `CONFIG.adaptive`.
   first load no network is needed.
 - **Hosting**: GitHub Pages (HTTPS is needed to install). `deploy.yml` builds with
   `--base=/<repo>/` and publishes on every push to `main` once Pages is on (Settings → Pages →
-  Source: GitHub Actions); until then it skips. The repo is private, so Pages needs a paid plan or
-  a public repo (a Pages site is public either way). On Windows, install from Edge or Chrome; on
+  Source: GitHub Actions); the repo is public, and Pages has been on since Nov 6. On Windows, install from Edge or Chrome; on
   Android, Chrome → "Install app" / "Add to Home screen". A later option is Capacitor for an APK.
 - **Install polish (M10)**: PNG icons drawn from the hero's cut-in (192 and 512, a maskable 512,
   the Apple touch icon, a favicon; `npm run icons`), a manifest with a stable `id`, fullscreen
@@ -205,11 +204,12 @@ branch, ⬜ not started.
 | M8 | Avatars drawn from the parent's photos, a Look picker, a new save version | Kids play as themselves | ⬜ (waits for the photos; M9 and M10 went first, Oct 3) |
 | M9 | Audio: synthesized SFX and music loops, the map's speaker button, save v6 | Sound on | ✅ |
 | M10 | Settings and stats (with the unlock switch), PWA polish (PNG icons 192/512, Pages `base` path), final deploy, tablet testing (including M7b's: scene frame rate and the first-frame hitch) | Installed on PC and tablet | 🟡 Settings, stats and PWA polish merged (Oct 3); deployed to GitHub Pages (public repo, Nov 6); the tablet test is the user's |
-| M11 | The suite: main menu, game contract, shared players, wallet, shop and math stats, save v10 | The Long Way Home opens from a menu tile | 🟡 on `claude/project-thread-fd3ej7` (Dec 2) |
-| M12 | Crunchy Numbers: the grid math game (rules for ages 6–12, critters, why cards, parent tabs) | A child clears boards from the menu's second tile | 🟡 on `claude/project-thread-skxxv2` (Dec 2) |
-| M13 | Western Wagons: the 1849 trail game (store math, rivers, hunting, sourced history) | A child drives the wagon to Oregon from the menu's third tile | 🟡 on `claude/project-thread-mqywm6` (Dec 2) |
-| — | Dec 2 feedback: "+ and − only" and the Harder/Faster trails (A Long Way Home) | A child walks home without × and ÷, then replays harder | 🟡 on `claude/project-thread-6nbmtd` (Dec 2) |
-| M14 | Magpie on the Map: the world-geography detective game (60 places, 6 regions × 5 cases, 3 age bands, voices, parent tabs) | A child catches a thief from the menu's Magpie tile | 🟡 on `claude/project-thread-lypi34` (Dec 2) |
+| M11 | The suite: main menu, game contract, shared players, wallet, shop and math stats, save v10 | The Long Way Home opens from a menu tile | ✅ (built on `claude/project-thread-fd3ej7`, Dec 2) |
+| M12 | Crunchy Numbers: the grid math game (rules for ages 6–12, critters, why cards, parent tabs) | A child clears boards from the menu's second tile | ✅ (built on `claude/project-thread-skxxv2`, Dec 2) |
+| M13 | Western Wagons: the 1849 trail game (store math, rivers, hunting, sourced history) | A child drives the wagon to Oregon from the menu's third tile | ✅ (built on `claude/project-thread-mqywm6`, Dec 2) |
+| — | Dec 2 feedback: "+ and − only" and the Harder/Faster trails (A Long Way Home) | A child walks home without × and ÷, then replays harder | ✅ (built on `claude/project-thread-6nbmtd`, Dec 2) |
+| M14 | Magpie on the Map: the world-geography detective game (60 places, 6 regions × 5 cases, 3 age bands, voices, parent tabs) | A child catches a thief from the menu's Magpie tile | ✅ (built on `claude/project-thread-lypi34`, Dec 2) |
+| M15 | The fractions world after level 40 (decided Dec 18): 8 bonus levels with whole-number answers ("½ of 12"), its own setting, chaser and scenes | A child who got home plays fractions | ⬜ (plan it first) |
 
 **Open gaps:** none for the deploy (live on Pages since Nov 6; every push to `main` deploys). The repainted scenes
 and the new audio haven't been checked on the tablet yet (M10); if the first frame of a scene
@@ -217,6 +217,12 @@ hitches there, warm its backdrop images during the results screen.
 
 ## 10. Open items
 
-- The suite is "Mr. Rodgers' Neighborhood" (decided Dec 2, 2026); the game keeps "The Long Way Home". Still open: the hero's story opening (for example, a
-  balloon ride carries him far from home).
-- After level 40: the Harder and Faster trails (Dec 2026); still open: fractions, money, time.
+- Names (final, Dec 18): the suite is "Mr. Rodgers' Neighborhood", the game "The Long Way Home".
+- Story opening (decided Dec 18, not built): a wordless 15–20 s cut scene before level 1, shown
+  once per player, skippable and replayable from the map. He plays in his backyard, a silly
+  cartoon twister scoops him up and spins him over the hills, and sets him down gently in the old
+  mine shaft. It mirrors level 40, where a twister clears and he is home. Never scary.
+- After level 40: the Harder and Faster trails (Dec 2), then a **fractions world** (M15, Dec 18):
+  8 bonus levels unlocked by reaching home, whole-number answers on the number pad (½, ¼, ⅓ of a
+  number, then ¾ and ⅔ of), aimed at the 9-year-old. Open: its setting and story, where it sits
+  with the trails, and what + and − only does there. Money and time are not planned.

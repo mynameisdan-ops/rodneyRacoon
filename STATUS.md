@@ -1,6 +1,6 @@
 # Status: Mr. Rodgers' Neighborhood (rodneyRacoon)
 
-Last updated: Dec 4, 2026 (Library After Dark).
+Last updated: Dec 18, 2026 (the title, the story opening and the fractions world decided).
 History: `docs/decisions.md`.
 
 ## Goals
@@ -21,12 +21,15 @@ are playable with rewards, audio and parent settings.
 
 ## Current state
 
-- **M11, the suite (on `claude/project-thread-fd3ej7`, not merged):** the app is now a suite of
+- **Every branch is merged into `main`** (checked Dec 18), including the suite, all five games,
+  the Dec 2 trails, the Dec 3 wagon art and the menu's ☰ button; the "on `…`" notes below say
+  where each piece was built.
+- **M11, the suite (built on `claude/project-thread-fd3ej7`):** the app is now a suite of
   learning games behind a main menu (`src/suite/CLAUDE.md`: the game contract and how to add a
   game). Shared: players, one wallet and the shop (moved to the menu), the hero, sound, and math
   stats by family (Settings → a player → Math). Save v10 splits each player from their game
   save; old saves migrate on first launch.
-- **Crunchy Numbers (on `claude/project-thread-skxxv2`, built on M11, not merged):** the second
+- **Crunchy Numbers (built on `claude/project-thread-skxxv2`):** the second
   game, all three age bands, critters, Calm mode, parent tabs (`src/games/crunchy-numbers/CLAUDE.md`).
   Needs a play-test with the kids: critter speed, how often the why card appears, rule mix.
 - **Magpie on the Map (on `main`):** the world-geography detective game: 60 sourced places,
@@ -43,7 +46,7 @@ are playable with rewards, audio and parent settings.
   Dec 3 (on `claude/project-thread-d8edrs`): richer backdrops and models, a family story at
   each stop, Grandma June's diary on the trail, and a Real place card with a credited photo.
 
-- **Library After Dark (on `claude/project-thread-oo2u38`, PR open):** the reading mystery game:
+- **Library After Dark (built on `claude/project-thread-oo2u38`):** the reading mystery game:
   find which wind-up toy Smudge the Ink Weasel hides in before midnight, by reading passages for
   clues and photographing toys; 36 original passages, Easy / Medium / Hard, tablet-first controls
   (`src/games/library-after-dark/CLAUDE.md`). Needs a play-test: clock length, toy speed, passages.
@@ -71,7 +74,7 @@ are playable with rewards, audio and parent settings.
   trip home, a **Harder** then a **Faster** trail picked on the world map
   (`#demo/worlds/5/home`, `#demo/page/30/addsub`). Needs a play-test: is Harder hard enough early on?
 - **M8 (avatars from the user's photos)** waits for the photos; it will be save v11 (`Player.avatar`).
-- **Checks:** 531 unit tests, lint and build pass; CI runs them on every push.
+- **Checks:** 720 unit tests, lint and build pass; CI runs them on every push.
 - **Live:** https://mynameisdan-ops.github.io/rodneyRacoon/ (public repo, Pages Source: GitHub
   Actions, since Nov 6). Every push to `main` deploys. The game, manifest, service worker and
   icons load there with no console errors.
@@ -82,20 +85,28 @@ are playable with rewards, audio and parent settings.
 - **Menu and leaving a game (on `claude/project-thread-1rtruf`):** the menu fits all four tiles
   (scrolls past four); a ☰ menu button (or Esc, or the back gesture) in every game asks "Back to the
   main menu?" and pauses the game's clock.
-- **Still open:** the final title and story opening; what comes after level 40.
+- **Decided Dec 18:** the names are final: the app is "Mr. Rodgers' Neighborhood", the math
+  game "The Long Way Home". The story opens with a wordless twister scene (backyard → a silly
+  twister → gently down the old mine shaft), mirroring the twister clearing at level 40. After
+  level 40 comes a **fractions world** (8 bonus levels, whole-number answers such as "½ of 12"),
+  besides the Harder and Faster trails. Neither is built yet.
 
 ## Next steps
 
-0. Review and merge M11, then plug in Crunchy Numbers and swap the menu's raccoon stand-in for
-   Rodney's art.
+0. Build the twister opening: a wordless 15–20 s cut scene before level 1, shown once per player,
+   skippable and replayable from the map (`src/content/cutscenes/`, `src/art/`).
 1. Install on the PC and the tablet from the Pages URL and play: scene frame rate and the
    first-frame hitch, sound levels, Settings at tablet size. Notes go in `docs/feedback.md`.
 2. Try the new settings with the kids: is 30% × ÷ the right amount, does the 5 s wait stop
    the counting, and are the blocks readable on the tablet (`config.ts` / `blockLayout.ts`)?
 3. M8 (avatars from the user's photos) when the photos are ready.
+4. The fractions world (M15): plan it first (its place, unlocked by reaching home; its skills,
+   e.g. ½ ¼ ⅓ of a number, then ¾ and ⅔ of; its setting, backdrop, chaser and 8 scenes; how it
+   sits with + and − only), then build. Aimed at the 9-year-old.
+5. Swap the menu's raccoon stand-in (`src/suite/Host.tsx`) for Rodney's art.
 
 ## Handoff
 
-- **Branch:** `main`, pushed, with `fb-blocks-refine` (Nov 13 feedback) merged. On the user's
+- **Branch:** `main`, pushed; no unmerged branches. On the user's
   PC, `handover.md` is the user's own old file (out of date; leave it).
 - **Waiting on the user:** installing and playing on the PC and the tablet, photos for M8.

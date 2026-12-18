@@ -133,3 +133,13 @@ settings) and `docs/archive/decisions-2026-11.md` (Nov 6–13, 2026: Pages, the 
   replacing his own boots). Saves need no migration since gear is a slot-to-id map.
 - Prices keep the old 20 to 350 range so every tab has something cheap; each tab is cheapest
   first. The shelf is now 4 columns and scrolls, with 6 tabs.
+
+## 2026-12-18: Final names, the twister opening, and fractions after level 40
+
+- Dan settled the three open questions. Names are final: the app is "Mr. Rodgers' Neighborhood",
+  the math game "The Long Way Home" (no rename, nothing to rebuild).
+- Story opening: a wordless twister scene before level 1 (backyard → a silly twister → set down
+  gently in the mine), chosen over a balloon ride, chasing a pet, or none, because it explains the
+  mine start and mirrors the twister clearing at level 40. Once per player, skippable. Not built.
+- After level 40: a fractions world (M15), 8 bonus levels with whole-number answers ("½ of 12")
+  so the number pad still works; chosen over money, time, or stopping at the trails. To plan first.
