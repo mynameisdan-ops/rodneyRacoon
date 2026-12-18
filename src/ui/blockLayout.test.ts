@@ -90,6 +90,45 @@ describe('blockPicture', () => {
     expect(pic.frames.filter((f) => f.lit)).toHaveLength(1);
   });
 
+  it('a fraction of a number: the whole dealt into den groups, numerator groups lit', () => {
+    const p: Problem = {
+      a: 3,
+      op: 'of',
+      b: 12,
+      den: 4,
+      result: 9,
+      unknown: 'result',
+      answer: 9,
+      key: '3/4of12',
+      skill: 'part-of',
+    };
+    const pic = blockPicture(p)!;
+    expect(pic.blocks).toHaveLength(12);
+    expect(pic.frames).toHaveLength(4);
+    const byRow = new Map<number, number>();
+    for (const k of pic.blocks) byRow.set(k.y, (byRow.get(k.y) ?? 0) + 1);
+    expect([...byRow.values()]).toEqual([3, 3, 3, 3]);
+    expect(pic.blocks.filter((k) => k.lit)).toHaveLength(9);
+    expect(new Set(pic.blocks.filter((k) => k.lit).map((k) => k.y)).size).toBe(3);
+    expect(pic.frames.filter((f) => f.lit)).toHaveLength(3);
+  });
+
+  it('draws no blocks for a fraction with more than 20 in a group', () => {
+    const half = (b: number): Problem => ({
+      a: 1,
+      op: 'of',
+      b,
+      den: 2,
+      result: b / 2,
+      unknown: 'result',
+      answer: b / 2,
+      key: `1/2of${b}`,
+      skill: 'half-of',
+    });
+    expect(blockPicture(half(40))).not.toBeNull();
+    expect(blockPicture(half(64))).toBeNull();
+  });
+
   it('draws nothing for a zero product', () => {
     expect(blockPicture(make(0, '×', 7))).toBeNull();
   });
@@ -101,7 +140,8 @@ describe('blockPicture', () => {
         const pic = blockPicture(p);
         if (!pic) continue;
         // What's left at the end is worth the answer, or the total for a missing addend.
-        const expected = p.op === '÷' ? p.a : p.unknown === 'b' ? p.a : p.result;
+        const expected =
+          p.op === '÷' ? p.a : p.op === 'of' ? p.b : p.unknown === 'b' ? p.a : p.result;
         expect(worth(solid(pic)), `${skill} ${p.key}`).toBe(expected);
         for (const k of pic.blocks) {
           expect(inside(k.x, k.y, k.w, k.h), `${skill} ${p.key} end`).toBe(true);
@@ -110,7 +150,8 @@ describe('blockPicture', () => {
         }
         for (const f of pic.frames)
           expect(inside(f.x, f.y, f.w, f.h), `${skill} ${p.key} frame`).toBe(true);
-        if (p.op === '÷') expect(pic.blocks.filter((k) => k.lit)).toHaveLength(p.result);
+        if (p.op === '÷' || p.op === 'of')
+          expect(pic.blocks.filter((k) => k.lit)).toHaveLength(p.result);
         const ends = new Set(pic.blocks.map((k) => `${Math.round(k.x)},${Math.round(k.y)}`));
         expect(ends.size, `${skill} ${p.key} overlap`).toBe(pic.blocks.length);
       }

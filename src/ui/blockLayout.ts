@@ -12,6 +12,8 @@ import type { Problem } from '../game/problems';
  * - `×`: `a` groups of `b`, each group framed, all one color, dropping in one group at a time
  *   (rows, or columns when there are more groups than blocks in each).
  * - `÷`: a pile dealt into `b` framed groups; then one group lights up (that's the answer).
+ * - `of` (a fraction of a number, "¾ of 12"): the whole dealt into `den` framed groups like
+ *   `÷`; then `a` groups light up, and the lit blocks are the answer.
  *
  * Past 20, numbers are tens rods and ones. For taking away with borrowing, the first number is
  * drawn already regrouped (a rod fewer, ten more ones), so the only motion is taking away; for
@@ -116,7 +118,9 @@ export function blockPicture(p: Problem): BlockPicture | null {
     case '÷':
       return p.result === 0 ? null : share(p.a, p.b);
     case 'of':
-      return null; // M15 step 4 draws these (dealt onto plates, some lit).
+      // A group of more than 20 (½ of 64) would be blocks too small to count: none.
+      if (p.result === 0 || !p.den || p.b / p.den > MAX_GROUP) return null;
+      return share(p.b, p.den, p.a);
   }
 }
 
@@ -262,6 +266,9 @@ function subTens(a: number, b: number): BlockPicture {
 
 // ---- Times and sharing ----
 
+/** The most blocks in one shared group (a fraction's whole ÷ its denominator) worth drawing. */
+const MAX_GROUP = 20;
+
 /** Space between groups, in pitches, so each group's frame stands apart. */
 const GROUP_GAP = 0.4;
 /** How far a group slides in from, in pitches. */
@@ -324,9 +331,10 @@ const clampFrom = (from: { x: number; y: number }, end: { w: number; h: number }
 
 /**
  * A pile of `a` dealt into `b` equal groups (rows), each group framed, all one color. Then the
- * first group lights up: how many in one group is the answer.
+ * first `lit` groups light up: how many in one group is the answer to `a ÷ b`, and in `lit`
+ * groups the answer to `lit/b of a`.
  */
-function share(a: number, b: number): BlockPicture {
+function share(a: number, b: number, lit = 1): BlockPicture {
   const q = a / b;
   const pileCols = a > 50 ? 20 : 10;
   const pile = rows(a, pileCols);
@@ -336,6 +344,7 @@ function share(a: number, b: number): BlockPicture {
     BLOCK_BOX.h / (b + (b - 1) * spread + 0.3), // + room for the frames' padding
     BLOCK_BOX.h / size(pile).rows,
     BLOCK_BOX.w / pileCols,
+    BLOCK_BOX.w / (q + 0.3), // a group's row, with its frame
   );
   const px = center(BLOCK_BOX.w, Math.min(pileCols, a), pitch);
   const py = center(BLOCK_BOX.h, size(pile).rows, pitch);
@@ -352,7 +361,7 @@ function share(a: number, b: number): BlockPicture {
       ...end,
       from: { x: from.x, y: from.y },
       tone: 'b',
-      ...(group === 0 ? { lit: true } : {}),
+      ...(group < lit ? { lit: true } : {}),
     };
   });
   const pad = pitch * 0.12;
@@ -361,7 +370,7 @@ function share(a: number, b: number): BlockPicture {
     y: rowY(r) - pad,
     w: q * pitch - pitch * GAP + 2 * pad,
     h: pitch * (1 - GAP) + 2 * pad,
-    ...(r === 0 ? { lit: true } : {}),
+    ...(r < lit ? { lit: true } : {}),
   }));
   return { blocks, frames };
 }

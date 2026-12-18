@@ -161,11 +161,10 @@ pages have no stretch (nothing lies ahead of it). Each trail's progress map simp
   column), so every child gets the fair's scenes.
 - **× and ÷ in every page**: doesn't apply here (it mixes into levels 1–24 only, and fair pages
   are sharing already).
-- **Blocks**: yes. "¾ of 12" reuses ÷'s drawing: the 12 blocks are dealt onto 4 framed plates,
-  then 3 plates light up (one for a unit fraction); the answer is the lit blocks. A small pie
-  over the plates shades ¾. Past 20 the drawing follows ÷'s tens-and-ones rule; check
-  `blockLayout.ts` while building and show no blocks where the tens can't be dealt evenly
-  (above 100 there are none, as today).
+- **Blocks** (built in step 4): "¾ of 12" reuses ÷'s drawing: the 12 blocks are dealt into 4
+  framed rows, then 3 rows light up (one for a unit fraction); the answer is the lit blocks.
+  Ones only (no tens rods), so a fraction whose group would hold more than 20 (½ of 64) shows
+  no blocks. The pie over the rows was dropped: the stacked fraction above already shows ¾.
 - **Levels: all open** opens 41–48 too.
 
 **Art and sound.** Backdrop kind `fair`: painted bunting, striped tents, the Ferris wheel and his
@@ -316,7 +315,7 @@ branch, ⬜ not started.
 | M13 | Western Wagons: the 1849 trail game (store math, rivers, hunting, sourced history) | A child drives the wagon to Oregon from the menu's third tile | ✅ (built on `claude/project-thread-mqywm6`, Dec 2) |
 | — | Dec 2 feedback: "+ and − only" and the Harder/Faster trails (A Long Way Home) | A child walks home without × and ÷, then replays harder | ✅ (built on `claude/project-thread-6nbmtd`, Dec 2) |
 | M14 | Magpie on the Map: the world-geography detective game (60 places, 6 regions × 5 cases, 3 age bands, voices, parent tabs) | A child catches a thief from the menu's Magpie tile | ✅ (built on `claude/project-thread-lypi34`, Dec 2) |
-| M15 | The fractions world after level 40 (decided Dec 18): 8 bonus levels with whole-number answers ("½ of 12"), the Hometown Fair, on every trail (design: §3a) | A child who got home plays fractions at the fair | 🟡 (designed Dec 18; steps 1–3 of 8 on `m15-hometown-fair`) |
+| M15 | The fractions world after level 40 (decided Dec 18): 8 bonus levels with whole-number answers ("½ of 12"), the Hometown Fair, on every trail (design: §3a) | A child who got home plays fractions at the fair | 🟡 (designed Dec 18; steps 1–4 of 8 on `m15-hometown-fair`) |
 
 **Open gaps:** none for the deploy (live on Pages since Nov 6; every push to `main` deploys). The repainted scenes
 and the new audio haven't been checked on the tablet yet (M10); if the first frame of a scene

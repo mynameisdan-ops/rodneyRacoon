@@ -178,3 +178,11 @@ settings) and `docs/archive/decisions-2026-11.md` (Nov 6–13, 2026: Pages, the 
   "of" is a little smaller than the numbers. Checked at 1280×800 and 1024×768, with Blocks on.
 - A dev-only `skill` on the page screen lets `#demo/page/30/frac` play fractions before
   World 6 has level rows (step 5).
+
+## 2026-12-18: M15 step 4: Blocks for fractions
+
+- "¾ of 40" deals the 40 blocks into 4 framed rows like ÷, then lights 3 rows; the lit blocks
+  are the answer (`share` takes how many groups light). A row is capped to the box's width.
+- No blocks when a group would hold more than 20 (½ of 64): too small to count, and those are
+  the "halve the tens, halve the ones" facts. The planned pie was dropped (the fraction above
+  says ¾ already). Checked at 1280×800 and 1024×768 with the animations fast-forwarded.
