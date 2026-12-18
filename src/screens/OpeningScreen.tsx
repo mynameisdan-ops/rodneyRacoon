@@ -112,13 +112,14 @@ export function OpeningView({
 function Whirl({ k, t }: { k: number; t: number }) {
   const puffs = useMemo(() => {
     const list: { x: number; y: number; d: number }[] = [];
-    for (let y = -40; y <= 840; y += 170) {
-      for (let x = -40; x <= 1320; x += 190) {
+    for (let y = -380; y <= 1180; y += 170) {
+      for (let x = -360; x <= 1640; x += 190) {
         list.push({ x: x + ((y / 170) % 2) * 95, y, d: Math.hypot(x - 640, y - 400) / 760 });
       }
     }
     return list;
   }, []);
+  // The grid reaches past the screen so its turned corners still cover the screen's.
   // Puffs nearer the edges arrive first and leave last, so the middle opens and closes like a lens.
   const grow = (d: number) => Math.max(0, Math.min(1, (k - (1 - d) * 0.5) / 0.5));
   const spinDeg = (t / 6) % 360;
@@ -126,11 +127,11 @@ function Whirl({ k, t }: { k: number; t: number }) {
     <svg className="opening__whirl" viewBox="0 0 1280 800" aria-hidden>
       <g transform={`rotate(${spinDeg.toFixed(1)} 640 400)`}>
         <path
-          d={circles(puffs.map((p) => ({ x: p.x, y: p.y, r: 175 * grow(p.d) })))}
+          d={circles(puffs.map((p) => ({ x: p.x, y: p.y, r: 205 * grow(p.d) })))}
           fill={SAND_SHADE}
         />
         <path
-          d={circles(puffs.map((p) => ({ x: p.x - 18, y: p.y - 20, r: 150 * grow(p.d) })))}
+          d={circles(puffs.map((p) => ({ x: p.x - 18, y: p.y - 20, r: 180 * grow(p.d) })))}
           fill={SAND}
         />
         <g fill="none" stroke={INK} strokeWidth={8} strokeLinecap="round" opacity={k}>

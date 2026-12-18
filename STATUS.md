@@ -74,7 +74,7 @@ are playable with rewards, audio and parent settings.
   trip home, a **Harder** then a **Faster** trail picked on the world map
   (`#demo/worlds/5/home`, `#demo/page/30/addsub`). Needs a play-test: is Harder hard enough early on?
 - **M8 (avatars from the user's photos)** waits for the photos; it will be save v11 (`Player.avatar`).
-- **Checks:** 720 unit tests, lint and build pass; CI runs them on every push.
+- **Checks:** 732 unit tests, lint and build pass; CI runs them on every push.
 - **Live:** https://mynameisdan-ops.github.io/rodneyRacoon/ (public repo, Pages Source: GitHub
   Actions, since Nov 6). Every push to `main` deploys. The game, manifest, service worker and
   icons load there with no console errors.
@@ -109,6 +109,7 @@ are playable with rewards, audio and parent settings.
 
 ## Handoff
 
-- **Branch:** `main`, pushed; no unmerged branches. On the user's
+- **Branch:** `main`, pushed (the twister opening merged from `story-opening`); `m15-hometown-fair`
+  is unmerged (M15's build). On the user's
   PC, `handover.md` is the user's own old file (out of date; leave it).
 - **Waiting on the user:** installing and playing on the PC and the tablet, photos for M8.

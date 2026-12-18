@@ -12,7 +12,8 @@ import type { BackyardTheme } from './themes';
  * house, a big shady tree with a tire swing, the picket fence and the lawn) and, for the flight,
  * the green hills rolling away under the sky. One kind, two variants (`theme.variant`). No
  * outlines: only the hero and his props are lined. Each layer is a 1280px tile drawn once as an
- * image; anything at a tile's edge is drawn the same at both ends.
+ * image and twice side by side: nothing crosses a tile's edge (the house starts at x = 1, so its
+ * copy can't peek in at the right).
  */
 
 type P = LayerProps<BackyardTheme>;
@@ -23,7 +24,7 @@ export function BackyardClouds({ horizon, k, seed }: P) {
   const puffs = useMemo(() => {
     const rng = createRng(seed * 17);
     return Array.from({ length: 5 }, (_, i) => {
-      const x = 120 + i * 250 + rng.int(-40, 40);
+      const x = 230 + i * 220 + rng.int(-30, 30);
       const y = horizon - (150 + rng.int(0, 120)) * k;
       const s = (0.8 + rng.next() * 0.6) * k;
       return { x, y, s };
@@ -169,15 +170,15 @@ function YardMid({ groundTop }: P) {
         </g>
       ))}
       {/* The back of the house: walls of boards, a window with a flower box, the back door. */}
-      <rect x={-20} y={g - 330} width={380} height={330} fill={C.wall} />
+      <rect x={1} y={g - 330} width={359} height={330} fill={C.wall} />
       <rect x={300} y={g - 330} width={60} height={330} fill={C.wallShade} />
       <g stroke={C.wallShade} strokeWidth={2} opacity={0.6}>
         {Array.from({ length: 14 }, (_, i) => (
-          <path key={i} d={`M-20 ${g - 316 + i * 23} H360`} />
+          <path key={i} d={`M1 ${g - 316 + i * 23} H360`} />
         ))}
       </g>
-      <path d={`M-40 ${g - 326} L380 ${g - 326} L330 ${g - 400} L-40 ${g - 400} Z`} fill={C.roof} />
-      <path d={`M-40 ${g - 326} H380`} stroke={shade(C.roof, 0.35)} strokeWidth={10} />
+      <path d={`M1 ${g - 326} L380 ${g - 326} L330 ${g - 400} L1 ${g - 400} Z`} fill={C.roof} />
+      <path d={`M1 ${g - 326} H380`} stroke={shade(C.roof, 0.35)} strokeWidth={10} />
       <rect x={40} y={g - 250} width={110} height={90} rx={4} fill={C.trim} />
       <rect x={48} y={g - 242} width={94} height={74} rx={2} fill="#bfe2f6" />
       <path d={`M48 ${g - 242} L100 ${g - 242} L48 ${g - 200} Z`} fill="#e6f6ff" opacity={0.7} />
@@ -337,7 +338,7 @@ function HillsMid({ horizon, groundTop, height, seed }: P) {
   const hedges = useMemo(() => {
     const rng = createRng(seed * 41);
     return Array.from({ length: 9 }, (_, i) => ({
-      x: 70 + i * 132 + rng.int(-20, 20),
+      x: 180 + i * 120 + rng.int(-20, 20),
       y: horizon + 90 + rng.int(0, 60),
       w: 60 + rng.int(0, 50),
       c: C.fields[i % 4]!,
