@@ -40,6 +40,22 @@ if (import.meta.env.DEV && location.hash.startsWith('#gallery')) {
       </Stage>,
     ),
   );
+} else if (import.meta.env.DEV && location.hash.startsWith('#scene-opening')) {
+  // Dev-only: the story opening in the scrubber (#scene-opening), or one frame of it at a moment
+  // of real time without the controls (#scene-opening-6000, for screenshots).
+  const still = location.hash.split('-')[2];
+  void Promise.all([import('./screens/OpeningScreen'), import('./art/hero/avatar')]).then(
+    ([{ OpeningPreview }, { DEFAULT_AVATAR }]) =>
+      render(
+        <Stage>
+          <OpeningPreview
+            avatar={DEFAULT_AVATAR}
+            still={still === undefined ? undefined : Number(still)}
+            onClose={() => (location.hash = '#gallery')}
+          />
+        </Stage>,
+      ),
+  );
 } else if (import.meta.env.DEV && location.hash.startsWith('#scene-')) {
   // Dev-only: a level's cut scene in the scrubber (#scene-12), or one frame of it at a moment of
   // real time without the controls (#scene-12-2600, for screenshots).

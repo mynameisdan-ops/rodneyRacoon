@@ -62,6 +62,13 @@ export const SCENE_SOUNDS: SceneSounds = {
     b2: { sound: 'boing', n: 1 },
     b3: { sound: 'boing', n: 2 },
     grow: { sound: 'grow' },
+    // The story opening: a kick of his ball, the twister scooping him up, setting him down
+    // gently and whooshing away, and his ball dropping down beside him.
+    kick: { sound: 'boing', n: 0, size: 0.6 },
+    scoop: { sound: 'whoosh' },
+    setdown: { sound: 'land', size: 0.4 },
+    away: { sound: 'whoosh', size: 0.8 },
+    bonk: { sound: 'boing', n: 2, size: 0.7 },
     // Magic moments.
     fireflies: { sound: 'sparkle' },
     dawn: { sound: 'sparkle' },

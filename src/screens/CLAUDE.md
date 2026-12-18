@@ -37,8 +37,9 @@ coins and gear; Ava, 6, just starting). Nothing is saved. Reload after changing 
 `#demo/worlds/2` (walks on from world 2) · `#demo/shop` · `#demo/stickers/2` · `#demo/page/12` ·
 `#demo/results/9` · `#demo/retry/9` · `#demo/scene/16` · `#demo/settings` · `#demo/settings/sam`
 (Sam has made-up stats and missed facts) · `#demo/page/12/blocks`, `#demo/page/3/mix`,
-`#demo/page/3/mix+blocks` (Sam with those settings on), `#demo/page/30/frac` (fractions of a number
-on that page, until World 6 has its own levels)
+`#demo/page/3/mix+blocks` (Sam with those settings on) · `#demo/opening` (the story opening, as
+the map's twister button replays it) · `#demo/map/1/new` (Sam with nothing played: level 1 starts
+with the opening)
 
 Settings (⚙ on the players screen and the main menu) is for the parent: this device's sound;
 per player the age, name and delete, a Math page (every game's answers by family, the facts

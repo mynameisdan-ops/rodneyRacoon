@@ -1,6 +1,6 @@
 # Status: Mr. Rodgers' Neighborhood (rodneyRacoon)
 
-Last updated: Dec 18, 2026 (the title, the story opening and the fractions world decided; M15 designed).
+Last updated: Dec 18, 2026 (the play-test passed on the PC and the tablet; M8 no longer uses photos).
 History: `docs/decisions.md`.
 
 ## Goals
@@ -13,8 +13,7 @@ four operations); each level is a 60-second page of problems and then an obstacl
   on GitHub Pages. No network calls, analytics or trackers.
 - Adaptive difficulty with weak-fact practice, gentle retries and no "game over".
 - Rewards: coins, stars, combos, an avatar shop and a sticker book.
-- Each child's own avatar, drawn by Claude from photos the parent shares (no photo feature in
-  the app).
+- Each child's own look, built in the app from drawn parts (no photos, ever).
 
 **Done means:** M10 is finished: the game is installed on the PC and the tablet, and all 40 levels
 are playable with rewards, audio and parent settings.
@@ -73,15 +72,15 @@ are playable with rewards, audio and parent settings.
   only** setting (worlds 4–5 play making 100 and 3-digit + and − instead of × ÷) and, after the
   trip home, a **Harder** then a **Faster** trail picked on the world map
   (`#demo/worlds/5/home`, `#demo/page/30/addsub`). Needs a play-test: is Harder hard enough early on?
-- **M8 (avatars from the user's photos)** waits for the photos; it will be save v11 (`Player.avatar`).
-- **Checks:** 720 unit tests, lint and build pass; CI runs them on every push.
+- **M8 (a look built from drawn parts, no photos; decided Dec 18)** is ready to build; it will be
+  save v11 (`Player.avatar`).
+- **Checks:** 732 unit tests, lint and build pass; CI runs them on every push.
 - **Live:** https://mynameisdan-ops.github.io/rodneyRacoon/ (public repo, Pages Source: GitHub
   Actions, since Nov 6). Every push to `main` deploys. The game, manifest, service worker and
   icons load there with no console errors.
-- **Known gaps:** nothing has run on the tablet yet: the repainted scenes cost 15–20 ms a frame in
-  the dev build at 5× CPU throttle and their first frame hitches 0.5–0.8 s; the audio is
-  untested on a real tablet speaker. The main JS chunk is 760 kB (about 210 kB gzipped), fine
-  for a precached PWA.
+- **Play-tested Dec 18:** installed from the Pages URL on the PC and the Android tablet and played;
+  it went well (scenes, sound and Settings at tablet size raised no problems). The main JS chunk
+  is 760 kB (about 210 kB gzipped), fine for a precached PWA.
 - **Menu and leaving a game (on `claude/project-thread-1rtruf`):** the menu fits all four tiles
   (scrolls past four); a ☰ menu button (or Esc, or the back gesture) in every game asks "Back to the
   main menu?" and pauses the game's clock.
@@ -89,30 +88,25 @@ are playable with rewards, audio and parent settings.
   game "The Long Way Home". The story opens with a wordless twister scene (backyard → a silly
   twister → gently down the old mine shaft), mirroring the twister clearing at level 40. After
   level 40 comes a **fractions world** (8 bonus levels, whole-number answers such as "½ of 12"),
-  besides the Harder and Faster trails. Neither is built yet.
+  besides the Harder and Faster trails (M15, designed, not built).
+- **The twister opening (built Dec 18 on `story-opening`):** a wordless 16 s scene before level 1's
+  first page, once per player (`seenOpening`), skippable, replayed by the twister button on World
+  1's map (`#scene-opening`, `#demo/opening`, `#demo/map/1/new`). Needs a play-test: is it fun,
+  and does the first frame of each shot hitch on the tablet?
 
 ## Next steps
 
-0. Build the twister opening: a wordless 15–20 s cut scene before level 1, shown once per player,
-   skippable and replayable from the map (`src/content/cutscenes/`, `src/art/`).
-1. Install on the PC and the tablet from the Pages URL and play: scene frame rate and the
-   first-frame hitch, sound levels, Settings at tablet size. Notes go in `docs/feedback.md`.
-2. Try the new settings with the kids: is 30% × ÷ the right amount, does the 5 s wait stop
+1. Try the new settings with the kids: is 30% × ÷ the right amount, does the 5 s wait stop
    the counting, and are the blocks readable on the tablet (`config.ts` / `blockLayout.ts`)?
-3. M8 (avatars from the user's photos) when the photos are ready.
-4. Build M15, the Hometown Fair (fractions, levels 41–48, on every trail; home stays level 40):
+2. Build M8: the Look picker from drawn parts (PLAN §5), save v11.
+3. Build M15, the Hometown Fair (fractions, levels 41–48, on every trail; home stays level 40):
    designed Dec 18 in `docs/PLAN.md` §3a, which lists the 8 build steps. Branch
-   `m15-hometown-fair` (pushed): steps 1–5 done (home is `HOME_LEVEL` = 40; the `of` op and the
-   five fraction skills, two mixes, saves and stats; the stacked fraction and its Blocks, seen
-   in `#demo/page/30/frac+blocks`; levels 41–48 and stickers staged in `levels.ts` /
-   `stickers.ts`, the `world6` theme on `#sounds`; step 6's painted fair backdrop and pumpkin
-   chaser in `#gallery-worlds-6`, the overview's 6th card; step 7's 8 obstacles and scenes in
-   `obstacles/fair/` and `cutscenes/fair.ts`); step 8, into play (join the rows, merge `main`,
-   which moved on with the opening and M8), is next. Aimed at the 9-year-old.
-5. Swap the menu's raccoon stand-in (`src/suite/Host.tsx`) for Rodney's art.
+   `m15-hometown-fair`. Aimed at the 9-year-old.
+4. Swap the menu's raccoon stand-in (`src/suite/Host.tsx`) for Rodney's art.
 
 ## Handoff
 
-- **Branch:** `main`, pushed; no unmerged branches. On the user's
+- **Branch:** `main`, pushed (the twister opening merged from `story-opening`); `m15-hometown-fair`
+  is unmerged (M15's build). On the user's
   PC, `handover.md` is the user's own old file (out of date; leave it).
-- **Waiting on the user:** installing and playing on the PC and the tablet, photos for M8.
+- **Waiting on the user:** trying the new settings with the kids (next step 1).

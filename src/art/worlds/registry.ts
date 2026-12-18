@@ -1,9 +1,11 @@
 import { createElement, type FC, type ReactNode } from 'react';
 import { Bees, Boulder, DustDevil, PrizePumpkin, Snowball, Wave } from '../chasers';
-import { FairFar, FairFront, FairMid, FairNear, FairSky } from './fair';
-import { PAINTED_FAIR } from './fairPalette';
+import { BackyardClouds, BackyardFar, BackyardMid, BackyardNear } from './backyard';
+import { PAINTED_BACKYARD } from './backyardPalette';
 import { CanyonFar, CanyonFront, CanyonMid, CanyonNear, CanyonSky } from './canyon';
 import { PAINTED_CANYON } from './canyonPalette';
+import { FairFar, FairFront, FairMid, FairNear, FairSky } from './fair';
+import { PAINTED_FAIR } from './fairPalette';
 import { ForestCanopy, ForestFar, ForestFront, ForestMid, ForestNear } from './forest';
 import { PAINTED_FOREST } from './forestPalette';
 import { MineCeiling, MineFar, MineFront, MineMid, MineNear } from './mine';
@@ -13,7 +15,18 @@ import { PAINTED_MOUNTAIN } from './mountainPalette';
 import { RiverClouds, RiverFar, RiverFront, RiverMid, RiverNear } from './river';
 import { PAINTED_RIVER } from './riverPalette';
 import type { LayerProps } from './sceneryKit';
-import { CANYON, FAIR, FOREST, MINE, MOUNTAIN, RIVER, type WorldTheme } from './themes';
+import {
+  BACKYARD,
+  CANYON,
+  FAIR,
+  FOREST,
+  HILLS,
+  MINE,
+  MOUNTAIN,
+  RIVER,
+  type BackyardTheme,
+  type WorldTheme,
+} from './themes';
 
 /** The backdrop's layers, back to front. `clouds` is the slowest (sky, cave ceiling, canopy). */
 export type LayerName = 'clouds' | 'far' | 'mid' | 'near';
@@ -23,27 +36,32 @@ export type LayerBase = Omit<LayerProps<unknown>, 'theme'>;
 /** The layer drawings for one kind of theme; `front` is drawn in front of the hero in scenes. */
 type Layers<T> = Record<LayerName, FC<LayerProps<T>>> & { front?: FC<LayerProps<T>> };
 
-/** How a world looks: its colors, backdrop, the danger that chases the hero, and the timer. */
-export interface WorldArt {
-  theme: WorldTheme;
+/** What `WorldBackdrop` draws: a world's backdrop, or one of the story opening's. */
+export interface BackdropArt {
+  theme: WorldTheme | BackyardTheme;
   /** A painted world's sky (M7b): three stops, the middle one partway down to the horizon. */
   sky?: { top: string; mid: string; bottom: string };
   /** Draws the backdrop layers (each a 1280px tile; see WorldBackdrop), and any foreground. */
   layers: (base: LayerBase) => Record<LayerName, ReactNode> & { front?: ReactNode };
   /** The top layer drifts on its own (clouds), unlike a cave ceiling, canopy or low sun. */
   drift: boolean;
+}
+
+/** How a world looks: its colors, backdrop, the danger that chases the hero, and the timer. */
+export interface WorldArt extends BackdropArt {
+  theme: WorldTheme;
   /** The danger behind the hero on the page strip, drawn in `CHASER_BOX` (art/chasers.tsx). */
   chaser: FC;
   /** The page timer: the sun crossing the sky, or a lantern glow underground. */
   timer: 'sun' | 'lantern';
 }
 
-/** A world's art from a theme and the layer drawings made for that kind of theme. */
-function world<T extends WorldTheme>(
+/** A backdrop from a theme and the layer drawings made for that kind of theme. */
+function backdrop<T extends WorldTheme | BackyardTheme>(
   theme: T,
   layers: Layers<T>,
-  rest: Omit<WorldArt, 'theme' | 'layers'>,
-): WorldArt {
+  rest: Omit<BackdropArt, 'theme' | 'layers'>,
+): BackdropArt & { theme: T } {
   return {
     theme,
     layers: (base) => ({
@@ -63,6 +81,16 @@ const skyOf = (p: { skyTop: string; skyMid: string; skyBottom: string }) => ({
   mid: p.skyMid,
   bottom: p.skyBottom,
 });
+
+/** A world's art from a theme and the layer drawings made for that kind of theme. */
+function world<T extends WorldTheme>(
+  theme: T,
+  layers: Layers<T>,
+  rest: Omit<WorldArt, 'theme' | 'layers'>,
+): WorldArt {
+  const { chaser, timer, ...look } = rest;
+  return { ...backdrop(theme, layers, look), chaser, timer };
+}
 
 /** Each world's art, by world id (`content/levels.ts` lists the worlds). */
 export const WORLD_ART: Record<number, WorldArt> = {
@@ -109,3 +137,28 @@ export const WORLD_ART: Record<number, WorldArt> = {
 export function getWorldArt(worldId: number): WorldArt {
   return WORLD_ART[worldId] ?? (WORLD_ART[1] as WorldArt);
 }
+
+const BACKYARD_LAYERS = {
+  clouds: BackyardClouds,
+  far: BackyardFar,
+  mid: BackyardMid,
+  near: BackyardNear,
+};
+
+/** The story opening's backdrops, which aren't worlds: the backyard and the hills of the flight. */
+export const OPENING_BACKDROPS = {
+  backyard: backdrop(BACKYARD, BACKYARD_LAYERS, { drift: true, sky: skyOf(PAINTED_BACKYARD) }),
+  hills: backdrop(HILLS, BACKYARD_LAYERS, { drift: true, sky: skyOf(PAINTED_BACKYARD) }),
+} satisfies Record<string, BackdropArt>;
+
+/** A world's id, or one of the story opening's backdrops. */
+export type BackdropId = number | keyof typeof OPENING_BACKDROPS;
+
+/** What a backdrop id draws (an unknown world id gets the first world's). */
+export function getBackdropArt(id: BackdropId): BackdropArt {
+  return typeof id === 'number' ? getWorldArt(id) : OPENING_BACKDROPS[id];
+}
+
+/** A backdrop's seed for its scenery (a world's id; the opening's get their own). */
+export const backdropSeed = (id: BackdropId): number =>
+  typeof id === 'number' ? id : id === 'backyard' ? 11 : 12;

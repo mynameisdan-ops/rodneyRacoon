@@ -43,7 +43,8 @@ npm run icons      # redraw the PNG icons in public/ from #icon-… (needs the d
 Dev-only pages: `#demo/<screen>` opens any screen with made-up players in memory (list in
 `src/screens/CLAUDE.md`; `#demo/magpie/europe/2` opens a Magpie on the Map case, `#demo/library/play`
 Library After Dark's halls); `#gallery` (or one section, e.g. `#gallery-gear`) shows all the art;
-`#scene-12` scrubs a level's scene and `#scene-12-2600` shows one frame; `#strip` plays the page
+`#scene-12` scrubs a level's scene and `#scene-12-2600` shows one frame (`#scene-opening`,
+`#scene-opening-6000`: the story opening; `#demo/opening` plays it in the game); `#strip` plays the page
 strip by itself; `#moments-1-4` is the sticker contact sheet (details in `src/art/CLAUDE.md`);
 `#sounds` plays and measures every sound effect, theme and sting (`src/audio/CLAUDE.md`);
 `#icon-round-512` / `#icon-full-180` draw the app icon alone (`npm run icons` screenshots them).
@@ -89,9 +90,9 @@ strip by itself; `#moments-1-4` is the sticker contact sheet (details in `src/ar
 
 **Privacy (hard requirements)**
 - No runtime network calls, analytics or trackers. The app works fully offline once installed.
-- The app has no photo feature: avatars are drawn from photos the parent shares (M8). Never
-  commit, store or log those photos, and keep the children's names out of the repo (presets are
-  unnamed). Never commit real photos of the children.
+- No photos of the children, ever: the app has no photo feature, and avatars are built in the
+  app from drawn parts (M8). Never ask for, commit, store or log photos of the children, and keep
+  their names out of the repo (presets are unnamed).
 
 ## Working conventions
 

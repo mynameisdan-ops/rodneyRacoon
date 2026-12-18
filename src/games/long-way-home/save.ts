@@ -50,6 +50,8 @@ export interface LwhSave {
   trail: number;
   /** Progress on the later trails, by trail number (trail 0's is `progress`). */
   trailProgress: Record<number, ProgressMap>;
+  /** The story opening (the twister) has played once; it plays before level 1 until then. */
+  seenOpening: boolean;
 }
 
 /** What the game's screens read: the shared player and this game's save in one record. */
@@ -94,6 +96,7 @@ export function emptyLwhSave(player: Pick<PlayerView, 'age'>): LwhSave {
     addSubOnly: false,
     trail: 0,
     trailProgress: {},
+    seenOpening: false,
   };
 }
 
@@ -107,7 +110,21 @@ export function resetLwhSave(save: LwhSave): LwhSave {
     stats: emptyStats(),
     trail: 0,
     trailProgress: {},
+    // Back to level 1, so the story opening plays again before it.
+    seenOpening: false,
   };
+}
+
+/**
+ * Whether playing `levelId` on `trail` starts with the story opening: only level 1 of the first
+ * trip home, until it has played once.
+ */
+export function opensWithStory(
+  save: Pick<LwhSave, 'seenOpening'>,
+  levelId: number,
+  trail: number,
+): boolean {
+  return levelId === 1 && trail === 0 && !save.seenOpening;
 }
 
 /**
@@ -146,6 +163,11 @@ export function migrateLwhSave(raw: unknown, _fromVersion: number, player: Playe
     addSubOnly: raw.addSubOnly === true,
     trail: clampTrail(raw.trail),
     trailProgress,
+    // Saves from before the opening: a player already on their way has seen the start of it.
+    seenOpening:
+      typeof raw.seenOpening === 'boolean'
+        ? raw.seenOpening
+        : Object.keys(progress).length > 0 || Object.keys(trailProgress).length > 0,
   };
 }
 

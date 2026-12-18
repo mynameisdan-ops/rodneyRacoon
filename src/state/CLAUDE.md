@@ -23,10 +23,12 @@
   note "(added in vN)", fill it in `sanitizePlayer` and `createPlayer`, extend `migrate()`'s
   comment.
 - `schema.test.ts`: an old save loads with the default, and damaged values are cleaned up.
+  (A Long Way Home's `seenOpening`, Dec 18: a default, no bump; an old save with progress counts
+  the opening as seen.)
 
 ## Privacy
 
-The app has no photo feature: M8's avatars are drawn from photos the parent shares, as unnamed
+The app has no photo feature and uses no photos: M8's avatars are built from drawn parts and unnamed
 presets (save v11 will add `avatar` to `Player`; v6 added the device's `audio` settings, v7 each player's
-timer, difficulty settings and `stats`, v8 `mixMulDiv` and `blocks`, v9 `blocksDelay`). Never commit, store or
-log those photos, and keep the children's names out of the repo. No network calls, ever.
+timer, difficulty settings and `stats`, v8 `mixMulDiv` and `blocks`, v9 `blocksDelay`). Never ask for, commit, store or
+log photos of the children, and keep the children's names out of the repo. No network calls, ever.

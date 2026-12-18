@@ -18,7 +18,7 @@ each finished page ends in a cut scene where he gets past a big obstacle on his 
 | Platforms | Windows PC and Android tablet, as one installable web app (PWA) that works offline |
 | Stack | Vite, TypeScript, React; art drawn in code as SVG; CSS animation; cut scenes sample a pure timeline on a `requestAnimationFrame` clock (no animation library) |
 | Art style | **Saturday-morning cartoon** (M7b, Oct 2, 2026; Pokémon is the reference), replacing M4b's cel-shaded adventure: painted, detailed backgrounds (drawn once as images) with only the hero and his props lined; directed scenes with squash and stretch, crouches and leans, wind in his cape and hair, smears and afterimages, impact bursts and freeze frames, focus lines, close-ups and tilts, slow motion, emotes and anime cut-ins. No `filter`. It should engage a 9-year-old, not look preschool |
-| Avatar | **Drawn from photos the parent provides** (decided Oct 2, 2026, replacing an in-app builder with a photo-face crop). The likenesses become generic art parts and unnamed presets; a small Look picker chooses one and the clothing colors. The photos are never committed or stored by the app |
+| Avatar | **Built in the app from drawn parts** (decided Dec 18, 2026, replacing Oct 2's "drawn from the parent's photos"): each child picks a face shape, hair, eyes, skin tone, glasses and freckles, then the clothing colors, in a small Look picker. No photos are used anywhere |
 | Profiles | Local profiles on each device (IndexedDB). No accounts, no cloud |
 | Page | A fixed number of problems in a **60-second** page; the count grows across levels |
 | Failing | **Gentle retry**: the hero is knocked back, sees an encouraging message and replays the level with new problems. No lives, no game over |
@@ -230,15 +230,15 @@ labelled "Fractions of a number" in the Math tab), and M8 keeps v11.
 
 Numbers in `CONFIG.adaptive`.
 
-## 5. Avatar (M8, changed Oct 2, 2026)
+## 5. Avatar (M8, changed Dec 18, 2026)
 
-- **Drawn from photos**: the parent shares photos of each child with Claude (in chat, or from a
-  folder outside the repo). Claude draws each child's head in the M7b style from what reads at
-  cartoon size (face shape, hair, eyes, brows, skin tone, freckles, glasses, smile), and the
-  parent approves each one in `#gallery`. The likenesses become generic art parts (hair styles,
-  eye shapes, glasses, freckles) and unnamed presets in `content/avatar.ts`, so no names or photos
-  are in the repo. The app has no camera or photo feature.
-- **Look picker** in the player editor: pick a preset, then the shirt, pants and shoe colors.
+- **Drawn parts, no photos** (Dec 18, replacing Oct 2's plan to draw each child from photos):
+  Claude draws a set of generic head parts in the M7b style (face shapes, hair styles and colors,
+  eyes, brows, skin tones, freckles, glasses, smiles) and a few unnamed starting presets in
+  `content/avatar.ts`; the parent approves them in `#gallery`. No photos are taken, shared or
+  used, and the app has no camera or photo feature.
+- **Look picker** in the player editor: start from a preset, change each part with big picture
+  buttons (no reading), then the shirt, pants and shoe colors.
   Shop items (hats, glasses, capes, packs, shoes, pets) are extra layers on top. A new save version adds
   `avatar` (v6 went to M9's sound settings, v8 to the × ÷ and blocks settings, v9 to the
   blocks' wait, v10 to the suite, so it is v11).
@@ -296,7 +296,7 @@ Numbers in `CONFIG.adaptive`.
   landscape, and relative `start_url`/`scope` so any base path works. Chrome reports it
   installable with no errors. A new version installs in the background and takes over on the
   next launch, never mid-page.
-- **Privacy**: no analytics, no network calls at runtime, photos only in local IndexedDB.
+- **Privacy**: no analytics, no network calls at runtime, no photos; saves only in local IndexedDB.
 
 ## 9. Milestones
 
@@ -316,7 +316,7 @@ branch, ⬜ not started.
 | M6 | Adaptive difficulty, weak facts, the age setting | Difficulty adjusts for each kid | ✅ (parent controls in M10) |
 | M7 | Rewards: coins, stars, combos, shop, sticker book | Full reward loop | ✅ |
 | M7b | Saturday-morning cartoon look: style test (approved) → the new hero and animation beats (Phase B) → each world's backdrop, obstacles, chaser and scenes repainted (Phase C) → the UI to match (D) → the tablet check (E) | The game looks and moves like a cartoon | ✅ (Phase E, the tablet check, moved to M10's tablet testing at the user's request) |
-| M8 | Avatars drawn from the parent's photos, a Look picker, a new save version | Kids play as themselves | ⬜ (waits for the photos; M9 and M10 went first, Oct 3) |
+| M8 | A Look picker of drawn parts (no photos), a new save version | Kids make a hero that looks like them | ⬜ (ready to build; photos dropped Dec 18) |
 | M9 | Audio: synthesized SFX and music loops, the map's speaker button, save v6 | Sound on | ✅ |
 | M10 | Settings and stats (with the unlock switch), PWA polish (PNG icons 192/512, Pages `base` path), final deploy, tablet testing (including M7b's: scene frame rate and the first-frame hitch) | Installed on PC and tablet | 🟡 Settings, stats and PWA polish merged (Oct 3); deployed to GitHub Pages (public repo, Nov 6); the tablet test is the user's |
 | M11 | The suite: main menu, game contract, shared players, wallet, shop and math stats, save v10 | The Long Way Home opens from a menu tile | ✅ (built on `claude/project-thread-fd3ej7`, Dec 2) |
@@ -333,10 +333,12 @@ hitches there, warm its backdrop images during the results screen.
 ## 10. Open items
 
 - Names (final, Dec 18): the suite is "Mr. Rodgers' Neighborhood", the game "The Long Way Home".
-- Story opening (decided Dec 18, not built): a wordless 15–20 s cut scene before level 1, shown
+- Story opening (decided Dec 18, built the same day: `content/cutscenes/opening.ts`): a wordless
+  16 s scene before level 1's first page (three shots with dust whirls between), shown
   once per player, skippable and replayable from the map. He plays in his backyard, a silly
   cartoon twister scoops him up and spins him over the hills, and sets him down gently in the old
-  mine shaft. It mirrors level 40, where a twister clears and he is home. Never scary.
+  mine shaft. It mirrors level 40, where a twister clears and he is home. Never scary. Its
+  backyard backdrop (`art/worlds/backyard.tsx`) can serve M15's ending in his own backyard.
 - After level 40: the Harder and Faster trails (Dec 2), then a **fractions world** (M15, Dec 18):
   8 bonus levels unlocked by reaching home, whole-number answers on the number pad (½, ¼, ⅓ of a
   number, then ¾ and ⅔ of), aimed at the 9-year-old. Designed Dec 18 (§3a): the Hometown Fair,

@@ -11,7 +11,9 @@ The big obstacle in each level's cut scene. One folder per world (`mine/`, `fore
 | `parts.tsx` | The world's shared drawings (pits, rails, rivers, rocks, waves) |
 | `index.ts` | The world's obstacles by id: drawings, `width` (from the anchor) and `focus` |
 
-`registry.ts` merges the worlds and derives `ObstacleId`; `sceneKit.ts` has helpers for every
+`twister.tsx` is the twister shared by level 40 and the story opening (which gives it a face).
+`opening/` holds the story opening's three shots, drawn like obstacles but kept out of the
+registry (`OPENING_PROPS`). `registry.ts` merges the worlds and derives `ObstacleId`; `sceneKit.ts` has helpers for every
 world: motion (`since`, `progress`, `fallen`, `bump`, eases, `noise`, `rollAngle`),
 `heroPasses`, `roundPath`, and `circles()` / `ellipses()`.
 
