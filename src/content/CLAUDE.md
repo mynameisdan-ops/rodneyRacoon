@@ -21,7 +21,8 @@ item id. New levels go at the end (in a new world).
 
 1. `levels.ts`: a `WORLDS` row and its level rows (ids continue from the last level; the last
    one has `boss: true`). Home stays `HOME_LEVEL` (40): a world after it is a bonus world, and
-   trail unlocks and stretch never look past home. New skills first: `src/game/CLAUDE.md`.
+   trail unlocks and stretch never look past home. A world can be staged first (like
+   `FAIR_LEVELS`, `FAIR_STICKERS`) and join `LEVELS` once its art and scenes exist. New skills first: `src/game/CLAUDE.md`.
 2. `stickers.ts`: a row per level (pick moments later with the `#moments-<from>-<to>` sheet).
 3. `cutscenes/<world>.ts`: a script per level, added to `cutscenes/index.ts`.
 4. `art/obstacles/<world>/`: the obstacle art, added to `art/obstacles/registry.ts`

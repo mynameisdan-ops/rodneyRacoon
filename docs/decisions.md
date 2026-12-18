@@ -186,3 +186,11 @@ settings) and `docs/archive/decisions-2026-11.md` (Nov 6–13, 2026: Pages, the 
 - No blocks when a group would hold more than 20 (½ of 64): too small to count, and those are
   the "halve the tens, halve the ones" facts. The planned pie was dropped (the fraction above
   says ¾ already). Checked at 1280×800 and 1024×768 with the animations fast-forwarded.
+
+## 2026-12-18: M15 step 5: the fair's rows, staged
+
+- Levels 41–48 (PLAN §3a's table, `addSub` on 43–48), the world row and 8 stickers are written
+  but staged (`FAIR_WORLD`, `FAIR_LEVELS`, `FAIR_STICKERS`), because every level in `LEVELS`
+  must have its scene and art. They join in step 8; tests check them now.
+- The `world6` theme: a calliope-style tune in C (bell lead, oom-pah bass, off-beat chords);
+  the notation is 4/4 only, so no waltz. Scene sounds move to step 7, with the scripts.

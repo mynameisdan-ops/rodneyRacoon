@@ -142,6 +142,7 @@ describe('the songs', () => {
   it('gives each world its theme', () => {
     expect(worldSong(1)).toBe('world1');
     expect(worldSong(5)).toBe('world5');
+    expect(worldSong(6)).toBe('world6');
     expect(worldSong(9)).toBe('title');
   });
 });

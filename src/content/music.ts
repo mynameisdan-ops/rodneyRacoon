@@ -13,6 +13,7 @@ export type SongId =
   | 'world3'
   | 'world4'
   | 'world5'
+  | 'world6'
   | 'crunchy'
   | 'wagons'
   | 'magpie'
@@ -102,6 +103,21 @@ export const SONGS: Record<SongId, Song> = {
       B: {
         chords: 'G | D | C | B7',
         lead: 'B5 - - - G5 - B5 - | A5 - - - F#5 - D5 - | E5 - G5 - C6 - B5 A5 | B5 - - - D#5 - F#5 -',
+      },
+    },
+  },
+  // World 6, the Hometown Fair: a calliope-style fairground tune in C, an oom-pah bass with
+  // off-beat chords (the notation is 4/4 only, so a bouncy two-step rather than a waltz).
+  world6: {
+    bpm: 138, form: 'AABA', lead: 'bell', bass: 'pulse', arp: 'stab', drums: 'beat',
+    sections: {
+      A: {
+        chords: 'C | G | G | C',
+        lead: 'E5 - G5 - C6 - G5 . | F5 - D5 - B4 - D5 . | G5 - F5 E5 D5 - B4 . | C5 - E5 - G5 - - .',
+      },
+      B: {
+        chords: 'F | C | D7 | G',
+        lead: 'A5 - C6 - A5 - F5 . | G5 - E5 - C5 - E5 . | F#5 - A5 - D6 - C6 . | B5 - - - G5 - . .',
       },
     },
   },
@@ -199,5 +215,5 @@ export const STINGS: Record<StingId, Song> = {
 
 /** The theme for a world (the title theme for anything else). */
 export function worldSong(worldId: number): SongId {
-  return worldId >= 1 && worldId <= 5 ? (`world${worldId}` as SongId) : 'title';
+  return worldId >= 1 && worldId <= 6 ? (`world${worldId}` as SongId) : 'title';
 }

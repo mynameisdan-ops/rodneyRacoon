@@ -102,6 +102,26 @@ export const LEVELS: LevelDef[] = [
 ];
 
 /**
+ * World 6, the Hometown Fair (M15, PLAN §3a): a bonus world of fractions of a number after
+ * home, on every trail. Staged: these rows join `WORLDS` and `LEVELS` once the fair's art
+ * (`art/worlds`, `art/obstacles/fair/`) and scene scripts (`cutscenes/fair.ts`) exist, so every
+ * level in play always has a scene. Until then only tests read them.
+ */
+export const FAIR_WORLD: WorldDef = { id: 6, name: 'Hometown Fair' };
+
+// prettier-ignore
+export const FAIR_LEVELS: LevelDef[] = [
+  { id: 41, world: 6, skill: 'half-of', problems: [10, 14], band: [0, 0.5], obstacle: 'Runaway pie cart', caption: 'Catch the pies!' },
+  { id: 42, world: 6, skill: 'half-of', problems: [11, 15], band: [0.4, 1], obstacle: 'Bumper cars', caption: 'Bump through!' },
+  { id: 43, world: 6, skill: 'quarter-of', problems: [10, 14], band: [0, 1], obstacle: 'Corn maze', caption: 'Through the maze!', addSub: { skill: 'add-to-100', problems: [12, 16], band: [0.6, 1] } },
+  { id: 44, world: 6, skill: 'third-of', problems: [10, 14], band: [0, 1], obstacle: 'Piglet stampede', caption: 'Ride the hay!', addSub: { skill: 'add-3digit', problems: [9, 13], band: [0.6, 1] } },
+  { id: 45, world: 6, skill: 'unit-fractions', problems: [11, 15], band: [0.2, 1], obstacle: 'Runaway Ferris wheel', caption: 'Roll the wheel!', addSub: { skill: 'sub-3digit', problems: [9, 13], band: [0.6, 1] } },
+  { id: 46, world: 6, skill: 'part-of', problems: [9, 13], band: [0, 0.5], obstacle: 'Pumpkin catapult', caption: 'Fly!', addSub: { skill: 'big-add-sub-review', problems: [10, 14], band: [0.6, 1] } },
+  { id: 47, world: 6, skill: 'part-of', problems: [10, 14], band: [0.4, 1], obstacle: 'Coaster loop', caption: 'Loop the loop!', addSub: { skill: 'add-sub-all', problems: [11, 15], band: [0.6, 1] } },
+  { id: 48, world: 6, skill: 'fractions-review', problems: [11, 15], band: [0.3, 1], obstacle: 'Balloon over the fair', caption: 'Fireworks!', boss: true, addSub: { skill: 'add-sub-all', problems: [12, 16], band: [0.7, 1] } },
+];
+
+/**
  * The homecoming: the end of the trip home (level 40's scene). Passing it on a trail opens the
  * next trail. Levels after it are bonus worlds (M15's fair), so "home" is never "the last level".
  */
