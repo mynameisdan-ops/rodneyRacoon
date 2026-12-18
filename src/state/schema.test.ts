@@ -77,7 +77,14 @@ describe('migrate', () => {
     expect(out.lastPlayerId).toBe('a');
     expect(out.audio).toEqual(save.audio);
     expect(profiles(out)).toEqual([
-      { ...save.profiles[0], ratedAge: 9, addSubOnly: false, trail: 0, trailProgress: {} },
+      {
+        ...save.profiles[0],
+        ratedAge: 9,
+        addSubOnly: false,
+        trail: 0,
+        trailProgress: {},
+        seenOpening: true,
+      },
     ]);
     // The shared math stats start from the old stats and missed facts.
     expect(out.facts.a).toEqual({
@@ -345,6 +352,31 @@ describe('migrate', () => {
         addSubOnly: false,
         trail: 0,
         trailProgress: {},
+      });
+    });
+
+    it('the story opening: plays for a new player, not for one already on the way', () => {
+      // v10() has no progress, so its player hasn't seen the opening yet.
+      expect(migrate(v10()).games['long-way-home']!.players.a).toMatchObject({
+        seenOpening: false,
+      });
+      const raw = structuredClone(v10()) as unknown as {
+        games: Record<string, { players: Record<string, Record<string, unknown>> }>;
+      };
+      const lwh = raw.games['long-way-home']!.players.a!;
+      delete lwh.seenOpening;
+      lwh.progress = { 1: { bestStars: 2, plays: 1, passes: 1, lastPlayedAt: 4 } };
+      expect(migrate(structuredClone(raw)).games['long-way-home']!.players.a).toMatchObject({
+        seenOpening: true,
+      });
+      // A stored answer wins, and junk counts as not stored.
+      lwh.seenOpening = false;
+      expect(migrate(structuredClone(raw)).games['long-way-home']!.players.a).toMatchObject({
+        seenOpening: false,
+      });
+      lwh.seenOpening = 'yes';
+      expect(migrate(structuredClone(raw)).games['long-way-home']!.players.a).toMatchObject({
+        seenOpening: true,
       });
     });
 

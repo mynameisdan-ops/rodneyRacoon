@@ -59,6 +59,9 @@ painted. **No CSS or SVG `filter`**, blur or drop shadows: they are slow on tabl
 - Scenes and the page strip draw each layer once as an image (`WorldBackdrop raster`), so detail
   costs nothing per frame. The `front` layer (big leaves, dark rocks, reeds) passes in front of
   him in scenes only; a scene that leaves its world sets `foreground: false`.
+- The story opening's backdrops aren't worlds: `OPENING_BACKDROPS` in `registry.ts` (the
+  `backyard` kind, `backyard.tsx`, in two variants: `backyard` and `hills`). `WorldBackdrop`
+  takes a world id or one of their names (`BackdropId`).
 - Chasers (`chasers.tsx`) are the dangers behind him on the page strip, drawn in `CHASER_BOX`
   and animated with CSS only. Thrilling, never scary.
 

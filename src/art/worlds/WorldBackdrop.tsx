@@ -1,11 +1,12 @@
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
-import { getWorldArt } from './registry';
+import { backdropSeed, getBackdropArt, type BackdropId } from './registry';
 import './backdrop.css';
 
 const W = 1280;
 
 interface Props {
-  worldId: number;
+  /** A world's id, or one of the story opening's backdrops (`'backyard'`, `'hills'`). */
+  worldId: BackdropId;
   /** Backdrop height in design px (240 for the page strip, 800 for the map). */
   height: number;
   /** y of the far horizon. */
@@ -56,12 +57,13 @@ export function WorldBackdrop({
   children,
 }: Props) {
   const speed = { ...PARALLAX, ...parallax };
-  const art = getWorldArt(worldId);
+  const art = getBackdropArt(worldId);
+  const seed = backdropSeed(worldId);
   const { theme, sky: paintedSky } = art;
   const skyId = useId();
   const layers = useMemo(
-    () => art.layers({ horizon, groundTop, height, pathY, k: detail, seed: worldId }),
-    [art, horizon, groundTop, height, pathY, detail, worldId],
+    () => art.layers({ horizon, groundTop, height, pathY, k: detail, seed }),
+    [art, horizon, groundTop, height, pathY, detail, seed],
   );
 
   return (

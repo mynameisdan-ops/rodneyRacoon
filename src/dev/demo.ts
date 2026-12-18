@@ -31,6 +31,8 @@ import { DEFAULT_AUDIO, migrate } from '../state/schema';
  *   #demo/library  #demo/library/intro  #demo/library/play  #demo/library/read  #demo/library/album
  *     #demo/library/caught  #demo/library/midnight  (Library After Dark; add /easy, /medium or /hard)
  *   #demo/page/12/blocks, #demo/page/3/mix, #demo/page/3/mix+blocks (Sam with those settings on)
+ *   #demo/opening (the story opening, as the map's replay button plays it), #demo/map/1/new (Sam
+ *     with nothing played: level 1 starts with the opening)
  *   #demo/page/30/addsub (Sam on "+ and − only"), #demo/worlds/5/home (Sam home, the Harder
  *     trail open), #demo/map/1/trail1 (Sam on the Harder trail); flags join with +
  */
@@ -93,8 +95,11 @@ function history(levels: number[], age: number): { stats: PlayerStats; weakFacts
   return { stats, weakFacts };
 }
 
-/** A player as a v9 save stored them (the demo save goes through the real migration). */
-type DemoProfile = Profile & { createdAt: number; owned: string[] };
+/**
+ * A player as a v9 save stored them (the demo save goes through the real migration, which
+ * marks the story opening seen for a player with progress).
+ */
+type DemoProfile = Omit<Profile, 'seenOpening'> & { createdAt: number; owned: string[] };
 
 const SAM: DemoProfile = {
   ...base,
@@ -178,6 +183,8 @@ function screenFor(hash: string, sam: Profile): Screen {
       return game(results(levelId, false));
     case 'scene':
       return game({ name: 'scene', levelId });
+    case 'opening':
+      return game({ name: 'opening' });
     case 'crunchy': {
       // #demo/crunchy (its start screen), #demo/crunchy/12 (board 12), #demo/crunchy/12/primes.
       const family = hash.split('/')[3];
@@ -225,12 +232,14 @@ export function startDemo(hash: string): Screen {
   const flags = hash.split('/')[3] ?? '';
   const home = flags.includes('home') || flags.includes('trail');
   const trail = flags.includes('trail2') ? 2 : flags.includes('trail1') ? 1 : 0;
+  // `new`: Sam has played nothing yet, so level 1 starts with the story opening.
+  const fresh = flags.includes('new');
   const sam = {
     ...SAM,
     blocks: flags.includes('blocks'),
     mixMulDiv: flags.includes('mix'),
     addSubOnly: flags.includes('addsub'),
-    progress: home ? passed(40) : SAM.progress,
+    progress: fresh ? {} : home ? passed(40) : SAM.progress,
     trail,
     trailProgress: (trail === 2
       ? { 1: passed(40) }
@@ -245,5 +254,5 @@ export function startDemo(hash: string): Screen {
     audio: DEFAULT_AUDIO,
   });
   useSuite.setState({ status: 'ready', persist: false, data, activePlayerId: SAM.id });
-  return screenFor(hash, sam);
+  return screenFor(hash, { ...sam, seenOpening: !fresh });
 }

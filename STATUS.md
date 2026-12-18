@@ -1,6 +1,6 @@
 # Status: Mr. Rodgers' Neighborhood (rodneyRacoon)
 
-Last updated: Dec 18, 2026 (the title, the story opening and the fractions world decided; M15 designed).
+Last updated: Dec 18, 2026 (the title and the fractions world decided, M15 designed; the twister opening built).
 History: `docs/decisions.md`.
 
 ## Goals
@@ -74,7 +74,7 @@ are playable with rewards, audio and parent settings.
   trip home, a **Harder** then a **Faster** trail picked on the world map
   (`#demo/worlds/5/home`, `#demo/page/30/addsub`). Needs a play-test: is Harder hard enough early on?
 - **M8 (avatars from the user's photos)** waits for the photos; it will be save v11 (`Player.avatar`).
-- **Checks:** 720 unit tests, lint and build pass; CI runs them on every push.
+- **Checks:** 732 unit tests, lint and build pass; CI runs them on every push.
 - **Live:** https://mynameisdan-ops.github.io/rodneyRacoon/ (public repo, Pages Source: GitHub
   Actions, since Nov 6). Every push to `main` deploys. The game, manifest, service worker and
   icons load there with no console errors.
@@ -89,12 +89,14 @@ are playable with rewards, audio and parent settings.
   game "The Long Way Home". The story opens with a wordless twister scene (backyard → a silly
   twister → gently down the old mine shaft), mirroring the twister clearing at level 40. After
   level 40 comes a **fractions world** (8 bonus levels, whole-number answers such as "½ of 12"),
-  besides the Harder and Faster trails. Neither is built yet.
+  besides the Harder and Faster trails (M15, designed, not built).
+- **The twister opening (built Dec 18 on `story-opening`):** a wordless 16 s scene before level 1's
+  first page, once per player (`seenOpening`), skippable, replayed by the twister button on World
+  1's map (`#scene-opening`, `#demo/opening`, `#demo/map/1/new`). Needs a play-test: is it fun,
+  and does the first frame of each shot hitch on the tablet?
 
 ## Next steps
 
-0. Build the twister opening: a wordless 15–20 s cut scene before level 1, shown once per player,
-   skippable and replayable from the map (`src/content/cutscenes/`, `src/art/`).
 1. Install on the PC and the tablet from the Pages URL and play: scene frame rate and the
    first-frame hitch, sound levels, Settings at tablet size. Notes go in `docs/feedback.md`.
 2. Try the new settings with the kids: is 30% × ÷ the right amount, does the 5 s wait stop
@@ -107,6 +109,7 @@ are playable with rewards, audio and parent settings.
 
 ## Handoff
 
-- **Branch:** `main`, pushed; no unmerged branches. On the user's
+- **Branch:** `main`, pushed (the twister opening merged from `story-opening`); `m15-hometown-fair`
+  is unmerged (M15's build). On the user's
   PC, `handover.md` is the user's own old file (out of date; leave it).
 - **Waiting on the user:** installing and playing on the PC and the tablet, photos for M8.
