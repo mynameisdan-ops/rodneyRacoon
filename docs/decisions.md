@@ -194,3 +194,13 @@ settings) and `docs/archive/decisions-2026-11.md` (Nov 6–13, 2026: Pages, the 
   must have its scene and art. They join in step 8; tests check them now.
 - The `world6` theme: a calliope-style tune in C (bell lead, oom-pah bass, off-beat chords);
   the notation is 4/4 only, so no waltz. Scene sounds move to step 7, with the scripts.
+
+## 2026-12-18: M15 step 6: the fair's art
+
+- The `fair` backdrop, painted: a fair-day sky with a tethered balloon (it gets loose at 48), far
+  hills with his own house on one, the fairground (a Ferris wheel, striped tents, booths, bunting)
+  and a meadow with the dirt midway, sunflowers, hay bales and pumpkins. Seen in `#gallery-worlds-6`.
+- The chaser is the fair's runaway prize pumpkin, ribbon and all: silly, not scary.
+- The overview puts World 6's card up the trail past the house, shown once he's home; the hero
+  walks on to it. Sticker-book tabs got narrower so six fit with the count at 1024×768.
+- The 8 obstacles move to step 7, drawn with their scripts, as obstacle motion follows the props.

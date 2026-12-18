@@ -49,7 +49,13 @@ export interface CanyonTheme extends BaseTheme {
   kind: 'canyon';
 }
 
-export type WorldTheme = MineTheme | ForestTheme | RiverTheme | MountainTheme | CanyonTheme;
+/** The Hometown Fair (World 6, M15) is painted: its layers take their colors from `PAINTED_FAIR`. */
+export interface FairTheme extends BaseTheme {
+  kind: 'fair';
+}
+
+export type WorldTheme =
+  MineTheme | ForestTheme | RiverTheme | MountainTheme | CanyonTheme | FairTheme;
 
 export const MINE: MineTheme = {
   kind: 'mine',
@@ -98,6 +104,16 @@ export const MOUNTAIN: MountainTheme = {
   groundLight: '#f8fbff',
   path: '#aa9a8b',
   pathEdge: '#7a6b61',
+};
+
+export const FAIR: FairTheme = {
+  kind: 'fair',
+  skyTop: '#3f9de6',
+  skyBottom: '#e6f6ff',
+  ground: '#82c25a',
+  groundLight: '#a6d86e',
+  path: '#d8b47c',
+  pathEdge: '#a8824e',
 };
 
 export const CANYON: CanyonTheme = {

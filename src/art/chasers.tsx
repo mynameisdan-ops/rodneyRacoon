@@ -334,6 +334,67 @@ export function DustDevil() {
   );
 }
 
+/** The prize pumpkin's ribs: arcs from top to bottom across the ball, at four widths. */
+const PUMPKIN_RIBS = [-30, -12, 12, 30].map((dx) => `M72 24 Q${72 + dx * 1.9} 72 72 120`).join(' ');
+
+/**
+ * World 6: the fair's giant prize pumpkin, rolled loose from the contest stand and bowling down
+ * the midway after him, its blue ribbon flapping and grass clippings flying. Silly, not scary.
+ */
+export function PrizePumpkin() {
+  const body = '#f08a2e';
+  return (
+    <g>
+      <DustPuffs color="#bfe08a" />
+      <g stroke="#fff6d6" strokeWidth={4} strokeLinecap="round" opacity={0.7}>
+        <path d="M4 48 h-20 M0 74 h-26 M6 100 h-16" />
+      </g>
+      <g className="chaser__spin" style={{ transformOrigin: '72px 72px' }}>
+        <ellipse cx={72} cy={72} rx={52} ry={48} fill={body} {...ink(4)} />
+        <path d={PUMPKIN_RIBS} fill="none" stroke={shade(body, 0.35)} strokeWidth={3} />
+        <path
+          d="M70 26 q-2 -10 6 -16"
+          stroke={INK}
+          strokeWidth={10}
+          fill="none"
+          strokeLinecap="round"
+        />
+        <path
+          d="M70 26 q-2 -10 6 -16"
+          stroke="#5a8a3a"
+          strokeWidth={6}
+          fill="none"
+          strokeLinecap="round"
+        />
+        {/* The prize ribbon pinned on its side. */}
+        <g transform="translate(104 86)">
+          <path d="M-6 6 L-12 24 L-4 20 L0 28 L4 10 Z" fill="#3a6ad8" {...ink(1.8)} />
+          <path d="M6 6 L12 24 L4 20 L0 28 L-4 10 Z" fill="#2f58b8" {...ink(1.8)} />
+          <circle cx={0} cy={0} r={10} fill="#3a8ee0" {...ink(2)} />
+          <circle cx={0} cy={0} r={4.5} fill="#ffd23f" />
+        </g>
+      </g>
+      {/* Light and shadow stay put while it rolls: a crisp shadow, a rim light, a shine. */}
+      <path d="M24 84 A50 46 0 0 0 92 118 Q48 112 24 84 Z" fill={shade(body, 0.3)} />
+      <path
+        d="M82 30 A42 40 0 0 1 114 64"
+        fill="none"
+        stroke={tint(body, 0.45)}
+        strokeWidth={5.5}
+        strokeLinecap="round"
+      />
+      <ellipse cx={92} cy={44} rx={7} ry={4} transform="rotate(40 92 44)" fill={tint(body, 0.7)} />
+      {/* Grass clippings kicked up in front of it. */}
+      <g className="chaser__hop">
+        <path d="M128 118 q4 -8 8 -2 q-4 4 -8 2 Z" fill="#82c25a" {...ink(1.4)} />
+      </g>
+      <g className="chaser__hop" style={{ animationDelay: '-0.25s' }}>
+        <path d="M142 112 q4 -8 8 -2 q-4 4 -8 2 Z" fill="#a6d86e" {...ink(1.4)} />
+      </g>
+    </g>
+  );
+}
+
 /** Puffs kicked up behind something rolling. */
 function DustPuffs({ color }: { color: string }) {
   return (

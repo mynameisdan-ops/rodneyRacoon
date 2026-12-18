@@ -1,5 +1,7 @@
 import { createElement, type FC, type ReactNode } from 'react';
-import { Bees, Boulder, DustDevil, Snowball, Wave } from '../chasers';
+import { Bees, Boulder, DustDevil, PrizePumpkin, Snowball, Wave } from '../chasers';
+import { FairFar, FairFront, FairMid, FairNear, FairSky } from './fair';
+import { PAINTED_FAIR } from './fairPalette';
 import { CanyonFar, CanyonFront, CanyonMid, CanyonNear, CanyonSky } from './canyon';
 import { PAINTED_CANYON } from './canyonPalette';
 import { ForestCanopy, ForestFar, ForestFront, ForestMid, ForestNear } from './forest';
@@ -11,7 +13,7 @@ import { PAINTED_MOUNTAIN } from './mountainPalette';
 import { RiverClouds, RiverFar, RiverFront, RiverMid, RiverNear } from './river';
 import { PAINTED_RIVER } from './riverPalette';
 import type { LayerProps } from './sceneryKit';
-import { CANYON, FOREST, MINE, MOUNTAIN, RIVER, type WorldTheme } from './themes';
+import { CANYON, FAIR, FOREST, MINE, MOUNTAIN, RIVER, type WorldTheme } from './themes';
 
 /** The backdrop's layers, back to front. `clouds` is the slowest (sky, cave ceiling, canopy). */
 export type LayerName = 'clouds' | 'far' | 'mid' | 'near';
@@ -94,6 +96,12 @@ export const WORLD_ART: Record<number, WorldArt> = {
     CANYON,
     { clouds: CanyonSky, far: CanyonFar, mid: CanyonMid, near: CanyonNear, front: CanyonFront },
     { drift: false, chaser: DustDevil, timer: 'sun', sky: skyOf(PAINTED_CANYON) },
+  ),
+  // World 6, the Hometown Fair (M15): staged in `content/levels.ts` until its scenes exist.
+  6: world(
+    FAIR,
+    { clouds: FairSky, far: FairFar, mid: FairMid, near: FairNear, front: FairFront },
+    { drift: true, chaser: PrizePumpkin, timer: 'sun', sky: skyOf(PAINTED_FAIR) },
   ),
 };
 

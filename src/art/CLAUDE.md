@@ -48,9 +48,9 @@ painted. **No CSS or SVG `filter`**, blur or drop shadows: they are slow on tabl
   (`clouds`, `far`, `mid`, `near`, and an optional `front`), a painted sky (three stops), whether
   the top layer drifts, its chaser, and the timer (sun or lantern). An unknown id gets World 1's.
 - Layers live in one file per kind (`mine.tsx`, `forest.tsx`, `river.tsx`, `mountain.tsx`,
-  `canyon.tsx`); each gets `LayerProps<Theme>` (`sceneryKit.ts`). All five are painted and take
+  `canyon.tsx`, and `fair.tsx` for the bonus World 6); each gets `LayerProps<Theme>` (`sceneryKit.ts`). All are painted and take
   their colors from a palette file (`minePalette.ts`, `forestPalette.ts`, `riverPalette.ts`,
-  `mountainPalette.ts`, `canyonPalette.ts`; the obstacles' `kit.ts` reads the same palette). A
+  `mountainPalette.ts`, `canyonPalette.ts`, `fairPalette.ts`; the obstacles' `kit.ts` reads the same palette). A
   new world can reuse a kind with a new theme, or add a kind: a theme in
   `themes.ts`, a palette, the layers in `<kind>.tsx`, and a `world(...)` entry in `registry.ts`.
 - Each layer is a 1280px tile drawn twice side by side: ridges start and end at the same height,

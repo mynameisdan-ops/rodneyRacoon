@@ -16,11 +16,12 @@
   flex: 1;
   display: flex;
   justify-content: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .book__tab {
-  width: 104px;
+  /* Six worlds' tabs fit beside the title and the count (the fair is the sixth). */
+  width: 96px;
   height: 80px;
   display: flex;
   flex-direction: column;
@@ -57,6 +58,8 @@
   color: var(--ink);
   font-size: 32px;
   font-weight: 900;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .book__page {

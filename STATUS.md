@@ -105,7 +105,9 @@ are playable with rewards, audio and parent settings.
    `m15-hometown-fair` (pushed): steps 1–5 done (home is `HOME_LEVEL` = 40; the `of` op and the
    five fraction skills, two mixes, saves and stats; the stacked fraction and its Blocks, seen
    in `#demo/page/30/frac+blocks`; levels 41–48 and stickers staged in `levels.ts` /
-   `stickers.ts`, the `world6` theme on `#sounds`); step 6, the fair's art, is next. Aimed at the 9-year-old.
+   `stickers.ts`, the `world6` theme on `#sounds`; step 6's painted fair backdrop and pumpkin
+   chaser in `#gallery-worlds-6`, the overview's 6th card); step 7, the obstacles and cut
+   scenes, is next. Aimed at the 9-year-old.
 5. Swap the menu's raccoon stand-in (`src/suite/Host.tsx`) for Rodney's art.
 
 ## Handoff

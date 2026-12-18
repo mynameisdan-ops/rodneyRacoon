@@ -4,9 +4,11 @@ import { DEFAULT_AVATAR } from '../art/hero/avatar';
 import { Hero } from '../art/hero/Hero';
 import { ItemIcon } from '../art/hero/ItemIcon';
 import { HERO_POSES, type HeroPose } from '../art/hero/poses';
+import { Chaser } from '../art/chasers';
+import { getWorldArt } from '../art/worlds/registry';
 import { WorldBackdrop } from '../art/worlds/WorldBackdrop';
 import { getCutScene } from '../content/cutscenes';
-import { getLevel, LEVELS, WORLDS } from '../content/levels';
+import { FAIR_WORLD, getLevel, LEVELS, WORLDS } from '../content/levels';
 import { SHOP_ITEMS } from '../content/shop';
 import { STICKERS } from '../content/stickers';
 import { Sticker } from '../ui/Sticker';
@@ -38,6 +40,11 @@ const GEAR_SETS = [
   },
 ];
 
+/** Every world, and the fair while it's staged (M15), so its backdrop can be checked. */
+const GALLERY_WORLDS = WORLDS.some((w) => w.id === FAIR_WORLD.id)
+  ? WORLDS
+  : [...WORLDS, FAIR_WORLD];
+
 export function ArtGallery({ section }: { section?: string }) {
   const show = (name: string) => !section || section === name;
   // #gallery-worlds-1 shows one world's backdrops.
@@ -53,7 +60,7 @@ export function ArtGallery({ section }: { section?: string }) {
       {(show('worlds') || onlyWorld) && (
         <>
           <h1>World backdrops: scene, map, page strip</h1>
-          {WORLDS.filter((w) => !onlyWorld || w.id === onlyWorld).map((w) => (
+          {GALLERY_WORLDS.filter((w) => !onlyWorld || w.id === onlyWorld).map((w) => (
             <div key={w.id} className="gallery__row">
               <BackdropFrame w={1280} h={800} scale={0.6}>
                 <WorldBackdrop
@@ -80,6 +87,8 @@ export function ArtGallery({ section }: { section?: string }) {
                   smooth={false}
                 />
               </BackdropFrame>
+              {/* The world's chaser, as it runs on the page strip. */}
+              <Chaser art={getWorldArt(w.id).chaser} scale={1.2} />
             </div>
           ))}
         </>

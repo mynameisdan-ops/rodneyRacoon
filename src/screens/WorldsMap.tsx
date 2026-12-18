@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { playSfx } from '../audio/engine';
 import { useMusic } from '../audio/hooks';
-import { HOME_LEVEL, LEVELS, TRAILS, WORLDS, getLevel } from '../content/levels';
+import { HOME_LEVEL, isBonusLevel, LEVELS, TRAILS, WORLDS, getLevel } from '../content/levels';
 import { currentLevel, isPassed, isUnlocked, totalStars } from '../game/progress';
 import type { Profile } from '../games/long-way-home/save';
 import { avatarForProfile } from '../art/hero/avatar';
@@ -34,6 +34,8 @@ const CARDS: Point[] = [
   [1080, 590],
 ];
 const HOME: Point = [1170, 200];
+/** Bonus worlds after home (World 6, the fair): up the trail past the house, top middle. */
+const BONUS_CARDS: Point[] = [[790, 166]];
 
 /** Thumbnail size; the backdrop is drawn at the full 1280×800 and scaled down. */
 const THUMB_W = 230;
@@ -41,13 +43,25 @@ const THUMB_SCALE = THUMB_W / 1280;
 const THUMB_H = 800 * THUMB_SCALE;
 
 const ALL_IDS = LEVELS.map((l) => l.id);
-/** The overview's stop for home: one past the world home is in. */
-const HOME_STOP = getLevel(HOME_LEVEL)!.world + 1;
+const BONUS_IDS = ALL_IDS.filter(isBonusLevel);
+/** The worlds of the trip home (1–5); any after them are bonus worlds. */
+const HOME_WORLD = getLevel(HOME_LEVEL)!.world;
+/**
+ * The hero's stops along the trail: a world's card (1–5), home (6), then the bonus worlds'
+ * cards (World 6 is stop 7).
+ */
+const HOME_STOP = HOME_WORLD + 1;
+const stopOf = (worldId: number) => (worldId > HOME_WORLD ? worldId + 1 : worldId);
+
+/** The center of a world's card. */
+const cardAt = (worldId: number): Point =>
+  (worldId > HOME_WORLD ? BONUS_CARDS[worldId - HOME_WORLD - 1] : CARDS[worldId - 1]) ?? HOME;
 
 /** Where the hero stands at a stop: just left of a world's card, or in front of home. */
 function heroSpot(stop: number): Point {
-  const [x, y] = CARDS[stop - 1] ?? HOME;
-  return stop > CARDS.length ? [x - 150, y - 20] : [x - THUMB_W / 2 - 70, y - 40];
+  if (stop === HOME_STOP) return [HOME[0] - 150, HOME[1] - 20];
+  const [x, y] = cardAt(stop > HOME_STOP ? stop - 1 : stop);
+  return [x - THUMB_W / 2 - 70, y - 40];
 }
 
 export function WorldsMap({
@@ -61,9 +75,14 @@ export function WorldsMap({
 }: Props) {
   const { progress, unlockAll } = profile;
   const home = isPassed(progress, HOME_LEVEL);
-  // The hero's stop: the world he is up to, or home (one past the last world) at the end.
-  const here = home ? HOME_STOP : (getLevel(currentLevel(progress, ALL_IDS))?.world ?? 1);
-  const [stop, setStop] = useState(from ?? here);
+  // Bonus worlds (the fair) show once he's home (or every level is open).
+  const bonus = BONUS_IDS.length > 0 && (home || unlockAll);
+  const bonusDone = bonus && BONUS_IDS.every((id) => isPassed(progress, id));
+  // The hero's stop: the world he is up to; at the end, home, or the bonus world he is up to.
+  const worldOf = (ids: number[]) => getLevel(currentLevel(progress, ids))?.world ?? 1;
+  const here = !home ? stopOf(worldOf(ALL_IDS)) : bonus ? stopOf(worldOf(BONUS_IDS)) : HOME_STOP;
+  const fromStop = from === undefined ? undefined : stopOf(from);
+  const [stop, setStop] = useState(fromStop ?? here);
   const walking = stop !== here;
   useMusic('title');
 
@@ -72,13 +91,13 @@ export function WorldsMap({
     // (A timer, not requestAnimationFrame, which stops while the window is hidden.)
     const id = window.setTimeout(() => {
       setStop(here);
-      if (from !== undefined && from !== here) playSfx('steps');
+      if (fromStop !== undefined && fromStop !== here) playSfx('steps');
     }, 400);
     return () => window.clearTimeout(id);
-  }, [here, from]);
+  }, [here, fromStop]);
 
   const [hx, hy] = heroSpot(stop);
-  const path = [...CARDS, HOME];
+  const path = [...CARDS, HOME, ...(bonus ? BONUS_CARDS : [])];
   const trailPath = path.map(([x, y], i) => `${i ? 'L' : 'M'} ${x} ${y}`).join(' ');
 
   return (
@@ -126,8 +145,9 @@ export function WorldsMap({
         <div className="map__stars">★ {totalStars(progress)}</div>
       </div>
 
-      {WORLDS.map((world, i) => {
-        const [x, y] = CARDS[i]!;
+      {WORLDS.map((world) => {
+        if (world.id > HOME_WORLD && !bonus) return null;
+        const [x, y] = cardAt(world.id);
         const levels = LEVELS.filter((l) => l.world === world.id);
         const first = levels[0];
         const open = first !== undefined && isUnlocked(progress, first.id, unlockAll);
@@ -137,7 +157,7 @@ export function WorldsMap({
           'world-card',
           open ? '' : 'world-card--locked',
           done ? 'world-card--done' : '',
-          world.id === here && !walking ? 'world-card--here' : '',
+          stopOf(world.id) === here && !walking ? 'world-card--here' : '',
         ].join(' ');
         return (
           <button
@@ -193,7 +213,7 @@ export function WorldsMap({
       <div className="worlds__hero" style={{ transform: `translate(${hx}px, ${hy}px)` }}>
         <Hero
           avatar={avatarForProfile(profile)}
-          pose={walking ? 'walk' : home ? 'cheer' : 'idle'}
+          pose={walking ? 'walk' : (home && !bonus) || bonusDone ? 'cheer' : 'idle'}
           size={130}
         />
       </div>

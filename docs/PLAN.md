@@ -200,10 +200,13 @@ labelled "Fractions of a number" in the Math tab), and M8 keeps v11.
    staged as `FAIR_WORLD`, `FAIR_LEVELS` and `FAIR_STICKERS` (tested, not yet in play, since
    every level in `LEVELS` needs its scene and art); the `world6` theme (a 4/4 calliope tune).
    Scene-sound rows move to step 7, as they follow the scripts' props.
-6. **Art**: the `fair` backdrop and theme, the pumpkin chaser, 8 obstacles, the overview's 6th
-   card (shown after home) and the sticker book's 6th page.
-7. **Cut scenes**: `fair.ts` and its scene-sound rows, checked frame by frame with
-   `#scene-41` … `#scene-48`.
+6. **Art** (done): the painted `fair` backdrop (`fair.tsx`, `fairPalette.ts`: the Ferris wheel,
+   striped tents, bunting, his house on the far hill, sunflowers and hay bales on the midway) and
+   theme, the prize-pumpkin chaser, the overview's 6th card (up the trail past home, shown once
+   he's home or every level is open) and room for a 6th tab in the sticker book; checked in
+   `#gallery-worlds-6`. The 8 obstacles move to step 7: their motion follows the scripts' props.
+7. **Cut scenes**: the 8 obstacles in `obstacles/fair/`, `fair.ts` and its scene-sound rows,
+   checked frame by frame with `#scene-41` … `#scene-48`.
 8. **Into play**: the staged rows join `WORLDS`, `LEVELS` and `STICKERS` (drop the `frac`
    demo override); browser check, decisions entry, STATUS, merge.
 
@@ -319,7 +322,7 @@ branch, ⬜ not started.
 | M13 | Western Wagons: the 1849 trail game (store math, rivers, hunting, sourced history) | A child drives the wagon to Oregon from the menu's third tile | ✅ (built on `claude/project-thread-mqywm6`, Dec 2) |
 | — | Dec 2 feedback: "+ and − only" and the Harder/Faster trails (A Long Way Home) | A child walks home without × and ÷, then replays harder | ✅ (built on `claude/project-thread-6nbmtd`, Dec 2) |
 | M14 | Magpie on the Map: the world-geography detective game (60 places, 6 regions × 5 cases, 3 age bands, voices, parent tabs) | A child catches a thief from the menu's Magpie tile | ✅ (built on `claude/project-thread-lypi34`, Dec 2) |
-| M15 | The fractions world after level 40 (decided Dec 18): 8 bonus levels with whole-number answers ("½ of 12"), the Hometown Fair, on every trail (design: §3a) | A child who got home plays fractions at the fair | 🟡 (designed Dec 18; steps 1–5 of 8 on `m15-hometown-fair`) |
+| M15 | The fractions world after level 40 (decided Dec 18): 8 bonus levels with whole-number answers ("½ of 12"), the Hometown Fair, on every trail (design: §3a) | A child who got home plays fractions at the fair | 🟡 (designed Dec 18; steps 1–6 of 8 on `m15-hometown-fair`) |
 
 **Open gaps:** none for the deploy (live on Pages since Nov 6; every push to `main` deploys). The repainted scenes
 and the new audio haven't been checked on the tablet yet (M10); if the first frame of a scene
