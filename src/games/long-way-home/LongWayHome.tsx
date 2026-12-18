@@ -16,13 +16,21 @@ import {
   trailSeconds,
 } from '../../game/trails';
 import { CutSceneScreen } from '../../screens/CutSceneScreen';
+import { OpeningScreen } from '../../screens/OpeningScreen';
 import { PageScreen } from '../../screens/PageScreen';
 import { ResultsScreen } from '../../screens/ResultsScreen';
 import { StickerBook } from '../../screens/StickerBook';
 import { TrailMap } from '../../screens/TrailMap';
 import { WorldsMap } from '../../screens/WorldsMap';
 import type { GameProps } from '../../suite/contract';
-import { asProfile, factAnswers, progressOn, withProgressOn, type LwhSave } from './save';
+import {
+  asProfile,
+  factAnswers,
+  opensWithStory,
+  progressOn,
+  withProgressOn,
+  type LwhSave,
+} from './save';
 
 /** A Long Way Home's own screens (the suite's main menu is outside). */
 export type LwhScreen =
@@ -41,6 +49,11 @@ export type LwhScreen =
       newSticker: boolean;
     }
   | { name: 'scene'; levelId: number }
+  /**
+   * The story opening (the twister): before level 1's first page (`then` = 1, which it plays
+   * next), or replayed from the map.
+   */
+  | { name: 'opening'; then?: number }
   /** The sticker book goes back to the trail map of `worldId`. */
   | { name: 'stickers'; worldId: number };
 
@@ -77,16 +90,26 @@ export default function LongWayHome({
   const [screen, setScreen] = useState<LwhScreen>(() => devStart ?? { name: 'map' });
 
   const play = useCallback(
-    (levelId: number) => {
+    (levelId: number, afterOpening = false) => {
       const level = getLevel(levelId);
       if (!level) return;
+      // The first time, level 1 starts with the story of how he got so far from home.
+      if (!afterOpening && opensWithStory(profile, levelId, trail)) {
+        setScreen({ name: 'opening', then: levelId });
+        return;
+      }
       // The plan is fixed when the page starts, from the player's current ratings.
       const { plan } = planTrailPage(level, profile, createRng(randomSeed()));
       setScreen({ name: 'page', levelId, attempt: Date.now(), plan });
     },
-    [profile],
+    [profile, trail],
   );
   const toMap = useCallback(() => setScreen({ name: 'map' }), []);
+
+  const sawOpening = useCallback(
+    () => update((s) => (s.seenOpening ? s : { ...s, seenOpening: true })),
+    [update],
+  );
 
   const levelId = screen.name === 'page' ? screen.levelId : undefined;
   const finish = useCallback(
@@ -128,8 +151,22 @@ export default function LongWayHome({
           onWorlds={() => setScreen({ name: 'worlds' })}
           onStickers={(worldId) => setScreen({ name: 'stickers', worldId })}
           onHome={exit}
+          onOpening={() => setScreen({ name: 'opening' })}
         />
       );
+
+    case 'opening': {
+      const then = screen.then;
+      return (
+        <OpeningScreen
+          avatar={avatarForProfile(profile)}
+          playLabel={then !== undefined ? `Level ${then} ▶` : undefined}
+          onPlay={then !== undefined ? () => play(then, true) : undefined}
+          onMap={() => setScreen({ name: 'map', worldId: 1 })}
+          onEnd={sawOpening}
+        />
+      );
+    }
 
     case 'stickers':
       return (

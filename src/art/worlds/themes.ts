@@ -51,6 +51,28 @@ export interface CanyonTheme extends BaseTheme {
 
 export type WorldTheme = MineTheme | ForestTheme | RiverTheme | MountainTheme | CanyonTheme;
 
+/**
+ * The story opening's backdrops (not a world): painted from `PAINTED_BACKYARD`. The `yard` is
+ * the hero's backyard at home; `hills` is the countryside the twister carries him over.
+ */
+export interface BackyardTheme extends BaseTheme {
+  kind: 'backyard';
+  variant: 'yard' | 'hills';
+}
+
+const BACKYARD_BASE = {
+  kind: 'backyard',
+  skyTop: '#3c8fdc',
+  skyBottom: '#f2fbff',
+  ground: '#6cbc4c',
+  groundLight: '#a2dc66',
+  path: '#d8d2c4',
+  pathEdge: '#aea692',
+} as const;
+
+export const BACKYARD: BackyardTheme = { ...BACKYARD_BASE, variant: 'yard' };
+export const HILLS: BackyardTheme = { ...BACKYARD_BASE, variant: 'hills' };
+
 export const MINE: MineTheme = {
   kind: 'mine',
   skyTop: '#120c1a',

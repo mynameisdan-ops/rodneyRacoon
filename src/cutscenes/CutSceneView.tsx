@@ -12,10 +12,13 @@ import {
   MotionTrail,
   Smear,
 } from '../art/fx';
+import { OPENING_PROPS } from '../art/obstacles/opening';
 import { OBSTACLES } from '../art/obstacles/registry';
+import type { BackdropId } from '../art/worlds/registry';
 import { WorldBackdrop } from '../art/worlds/WorldBackdrop';
 import { wornItem } from '../content/shop';
 import type { CutScene } from '../content/cutscenes';
+import type { OpeningShot } from '../content/cutscenes/opening';
 import { cameraFor, sampleTimeline, type SceneFrame, type Timeline } from './timeline';
 import './cutscene.css';
 
@@ -46,9 +49,11 @@ const GHOSTS = [
 const DUST = '#dcc89a';
 
 interface Props {
-  scene: CutScene;
+  /** A level's scene, or one shot of the story opening. */
+  scene: CutScene | OpeningShot;
   timeline: Timeline;
-  worldId: number;
+  /** The backdrop: a world's id, or one of the opening's (`'backyard'`, `'hills'`). */
+  worldId: BackdropId;
   avatar: AvatarConfig;
   /** Draw the backdrop layers as images (see WorldBackdrop); a still (a sticker) needn't. */
   raster?: boolean;
@@ -71,7 +76,7 @@ export function CutSceneView({
 }: Props) {
   const frame = sampleTimeline(timeline, t);
   const cam = cameraFor(frame.x, scene.width);
-  const art = OBSTACLES[scene.obstacle];
+  const art = 'prop' in scene ? OPENING_PROPS[scene.prop] : OBSTACLES[scene.obstacle];
   const propArgs = {
     t,
     state: frame.propState,

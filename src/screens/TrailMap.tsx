@@ -28,6 +28,8 @@ interface Props {
   onStickers: (worldId: number) => void;
   /** Back to the main menu. */
   onHome: () => void;
+  /** Replay the story opening (a button on the first world's map). */
+  onOpening?: () => void;
 }
 
 type Point = readonly [number, number];
@@ -74,6 +76,7 @@ export function TrailMap({
   onWorlds,
   onStickers,
   onHome,
+  onOpening,
 }: Props) {
   const here = currentLevel(profile.progress, ALL_IDS);
   const [worldId, setWorldId] = useState(() => initialWorld ?? getLevel(here)?.world ?? 1);
@@ -211,6 +214,16 @@ export function TrailMap({
         >
           <BookIcon size={56} />
         </button>
+        {onOpening && worldIndex === 0 && (
+          <button
+            type="button"
+            className="dock-button"
+            aria-label="How it began"
+            onClick={onOpening}
+          >
+            <TwisterIcon />
+          </button>
+        )}
         <div className="dock-button dock-button--coins" aria-label={`${profile.coins} coins`}>
           <Coin size={40} />
           {profile.coins}
@@ -221,6 +234,39 @@ export function TrailMap({
         <div className="save-warning">Progress can't be saved on this device right now.</div>
       )}
     </div>
+  );
+}
+
+/** A little grinning twister: replays the story opening. */
+function TwisterIcon() {
+  return (
+    <svg width={52} height={56} viewBox="0 0 52 56" aria-hidden>
+      <path
+        d="M4 6 Q26 0 48 6 Q44 18 36 24 Q38 32 30 38 Q32 46 26 52 Q22 46 22 40 Q14 34 16 26 Q6 18 4 6 Z"
+        fill="#f2cc90"
+        stroke="currentColor"
+        strokeWidth={3}
+        strokeLinejoin="round"
+      />
+      <path
+        d="M10 13 Q26 18 42 12 M16 26 Q26 29 34 25"
+        fill="none"
+        stroke="#d49a68"
+        strokeWidth={3}
+        strokeLinecap="round"
+      />
+      <circle cx={20} cy={11} r={4} fill="#fff" stroke="currentColor" strokeWidth={2} />
+      <circle cx={32} cy={11} r={4} fill="#fff" stroke="currentColor" strokeWidth={2} />
+      <circle cx={21} cy={12} r={1.6} fill="currentColor" />
+      <circle cx={31} cy={10} r={1.6} fill="currentColor" />
+      <path
+        d="M21 19 Q26 23 31 19"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={2.4}
+        strokeLinecap="round"
+      />
+    </svg>
   );
 }
 
