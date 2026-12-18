@@ -212,7 +212,7 @@ const Fence = memo(function Fence() {
 });
 
 /** Someone from his family (lined), facing left toward him, waving. `look` picks hair and clothes. */
-function Person({ x, wave, t, look }: { x: number; wave: number; t: number; look: 0 | 1 }) {
+export function Person({ x, wave, t, look }: { x: number; wave: number; t: number; look: 0 | 1 }) {
   const shirt = look ? '#3a7ac8' : '#2e9a62';
   const pants = look ? '#4a4a6a' : '#6a4a8a';
   const hair = look ? '#3a2a22' : '#7a4a2a';
@@ -347,7 +347,7 @@ function Person({ x, wave, t, look }: { x: number; wave: number; t: number; look
 }
 
 /** The dog (lined): fluffy and golden, tongue out, tail wagging, bounding along. */
-function Dog({ x, t, run }: { x: number; t: number; run: boolean }) {
+export function Dog({ x, t, run }: { x: number; t: number; run: boolean }) {
   const hop = run ? 22 * Math.abs(Math.sin(t / 110)) : 10 * Math.abs(Math.sin(t / 160));
   const fur = '#e0a858';
   const wag = 20 * Math.sin(t / 60);
@@ -399,7 +399,7 @@ const FIREWORKS = [
 ];
 
 /** A firework bursting in the sky (cel): sparks flying out on trails, then twinkling as they fall. */
-function Firework({ x, y, dt, color }: { x: number; y: number; dt: number; color: string }) {
+export function Firework({ x, y, dt, color }: { x: number; y: number; dt: number; color: string }) {
   if (!(dt >= -400 && dt < 1500)) return null;
   if (dt < 0) {
     // The rocket going up.

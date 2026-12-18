@@ -56,12 +56,12 @@ export const STICKERS: readonly StickerDef[] = [
 export const FAIR_STICKERS: readonly StickerDef[] = [
   { level: 41, name: 'Pie Catcher', moment: 0.6 },
   { level: 42, name: 'Bumper Bounce', moment: 0.6 },
-  { level: 43, name: 'Corn Maze Vault', moment: 0.6 },
+  { level: 43, name: 'Corn Maze Vault', moment: 0.5 },
   { level: 44, name: 'Hay Bale Ride', moment: 0.5 },
-  { level: 45, name: 'Ferris Wheel Roll', moment: 0.6 },
+  { level: 45, name: 'Ferris Wheel Roll', moment: 0.5 },
   { level: 46, name: 'Pumpkin Flight', moment: 0.5 },
   { level: 47, name: 'Loop the Loop', moment: 0.6 },
-  { level: 48, name: 'Blue Ribbon', moment: 0.8 },
+  { level: 48, name: 'Blue Ribbon', moment: 0.88 },
 ];
 
 export function getSticker(levelId: number): StickerDef | undefined {

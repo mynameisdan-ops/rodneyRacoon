@@ -1,4 +1,5 @@
 import { CANYON_OBSTACLES } from './canyon';
+import { FAIR_OBSTACLES } from './fair';
 import { FOREST_OBSTACLES } from './forest';
 import { MINE_OBSTACLES } from './mine';
 import { MOUNTAIN_OBSTACLES } from './mountain';
@@ -12,6 +13,7 @@ const ALL = {
   ...RIVER_OBSTACLES,
   ...MOUNTAIN_OBSTACLES,
   ...CANYON_OBSTACLES,
+  ...FAIR_OBSTACLES,
 };
 
 export type ObstacleId = keyof typeof ALL;

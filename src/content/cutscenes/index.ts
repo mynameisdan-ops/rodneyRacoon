@@ -1,4 +1,5 @@
 import { CANYON_SCENES } from './canyon';
+import { FAIR_SCENES } from './fair';
 import { FOREST_SCENES } from './forest';
 import { MINE_SCENES } from './mine';
 import { MOUNTAIN_SCENES } from './mountain';
@@ -14,6 +15,7 @@ export const CUT_SCENES: Record<number, CutScene> = {
   ...RIVER_SCENES,
   ...MOUNTAIN_SCENES,
   ...CANYON_SCENES,
+  ...FAIR_SCENES,
 };
 
 export function getCutScene(levelId: number): CutScene | undefined {

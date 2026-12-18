@@ -1,6 +1,6 @@
 # Cut-scene scripts
 
-One file per world (`mine.ts` … `canyon.ts`), merged in `index.ts`: a `CutScene` per level id.
+One file per world (`mine.ts` … `canyon.ts`, `fair.ts`), merged in `index.ts`: a `CutScene` per level id.
 The pure `src/cutscenes/timeline.ts` compiles a script into a timeline; `CutSceneView` draws any
 moment of it, so every frame can be drawn exactly. No per-level animation code: the obstacle's
 motion is computed from scene time in its art (`src/art/obstacles/CLAUDE.md`).

@@ -31,7 +31,8 @@ describe('mysteries', () => {
         else expect(m.clues.some((c) => c.not)).toBe(true);
       }
     }
-  });
+    // 900 mysteries: about 2.5 s alone, more when the whole suite runs at once.
+  }, 20_000);
 });
 
 describe('passages', () => {

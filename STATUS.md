@@ -106,8 +106,9 @@ are playable with rewards, audio and parent settings.
    five fraction skills, two mixes, saves and stats; the stacked fraction and its Blocks, seen
    in `#demo/page/30/frac+blocks`; levels 41–48 and stickers staged in `levels.ts` /
    `stickers.ts`, the `world6` theme on `#sounds`; step 6's painted fair backdrop and pumpkin
-   chaser in `#gallery-worlds-6`, the overview's 6th card); step 7, the obstacles and cut
-   scenes, is next. Aimed at the 9-year-old.
+   chaser in `#gallery-worlds-6`, the overview's 6th card; step 7's 8 obstacles and scenes in
+   `obstacles/fair/` and `cutscenes/fair.ts`); step 8, into play (join the rows, merge `main`,
+   which moved on with the opening and M8), is next. Aimed at the 9-year-old.
 5. Swap the menu's raccoon stand-in (`src/suite/Host.tsx`) for Rodney's art.
 
 ## Handoff

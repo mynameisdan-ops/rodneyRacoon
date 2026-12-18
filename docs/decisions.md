@@ -204,3 +204,14 @@ settings) and `docs/archive/decisions-2026-11.md` (Nov 6–13, 2026: Pages, the 
 - The overview puts World 6's card up the trail past the house, shown once he's home; the hero
   walks on to it. Sticker-book tabs got narrower so six fit with the count at 1024×768.
 - The 8 obstacles move to step 7, drawn with their scripts, as obstacle motion follows the props.
+
+## 2026-12-18: M15 step 7: the fair's scenes
+
+- 8 obstacles (`obstacles/fair/`) and scripts (`cutscenes/fair.ts`), every anchor at 300: the
+  pie cart (pies stack on his head), bumper cars, the corn-maze pole vault, the hay-bale ride with
+  the piglets, the Ferris wheel he runs inside, the catapult onto a bouncy castle, the coaster,
+  and the balloon at dusk through fireworks into his backyard (family, dog, a blue ribbon).
+- Level 47: the hero can't turn upside down, so the empty car runs the loop and he rides it over
+  a broken gap instead. The canyon home's `Person`, `Dog` and `Firework` are now exported for 48.
+- The backdrop's tall front post is now low pumpkins: scenes ending at the right had it over him.
+- The Library After Dark mystery test gets 20 s: 2.5 s alone, it timed out with the suite.

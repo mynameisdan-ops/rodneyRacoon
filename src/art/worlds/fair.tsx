@@ -588,8 +588,9 @@ export function FairNear({ groundTop, height, pathY, k, seed }: P) {
 }
 
 /**
- * Right in front of the camera at the bottom corners: a hay bale with a pumpkin on it, and a
- * fence post strung with bunting, in shade with lit edges. They slide past faster than the ground.
+ * Right in front of the camera at the bottom corners: a hay bale with a pumpkin on it, and low
+ * pumpkins (nothing tall, since many fair scenes end with him on the right). They slide past
+ * faster than the ground.
  */
 export function FairFront({ height, k }: P) {
   return (
@@ -614,21 +615,24 @@ export function FairFront({ height, k }: P) {
           />
         </g>
       </g>
-      <g transform={`translate(${W - 120 * k} ${height + 6 * k}) scale(${k})`}>
-        <rect x={-12} y={-230} width={24} height={236} fill={shade(C.wood, 0.4)} />
-        <rect x={6} y={-230} width={6} height={236} fill={shade(C.wood, 0.15)} />
-        <path
-          d="M12 -200 Q80 -160 150 -190"
-          stroke={shade(C.woodDark, 0.2)}
-          strokeWidth={2}
-          fill="none"
-        />
-        {[30, 58, 86, 114, 140].map((fx, i) => (
-          <path
-            key={fx}
-            d={`M${fx - 10} ${-190 + (fx > 80 ? 4 : 10)} l20 0 l-10 22 Z`}
-            fill={shade(C.bunting[i % 5]!, 0.25)}
-          />
+      {/* Low pumpkins in the other corner (nothing tall: scenes end with him at this side). */}
+      <g transform={`translate(${W - 150 * k} ${height + 10 * k}) scale(${2 * k})`}>
+        {[
+          [-26, 0, 1],
+          [22, 4, 0.8],
+        ].map(([x, y, s], i) => (
+          <g key={i} transform={`translate(${x} ${y}) scale(${s})`}>
+            <ellipse cx={0} cy={-14} rx={24} ry={16} fill={shade(C.pumpkin, 0.3)} />
+            <ellipse cx={4} cy={-16} rx={14} ry={13} fill={shade(C.pumpkin, 0.1)} />
+            <ellipse cx={9} cy={-22} rx={6} ry={4} fill={C.pumpkinLit} />
+            <path
+              d="M2 -30 q1 -6 5 -9"
+              stroke={shade(C.stem, 0.2)}
+              strokeWidth={3.4}
+              fill="none"
+              strokeLinecap="round"
+            />
+          </g>
         ))}
       </g>
     </g>

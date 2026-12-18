@@ -1,7 +1,7 @@
 # Obstacle art
 
 The big obstacle in each level's cut scene. One folder per world (`mine/`, `forest/`, `river/`,
-`mountain/`, `canyon/`), each with:
+`mountain/`, `canyon/`, `fair/`), each with:
 
 | File | What |
 | --- | --- |
