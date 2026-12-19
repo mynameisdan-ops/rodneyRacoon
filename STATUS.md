@@ -1,6 +1,6 @@
 # Status: Mr. Rodgers' Neighborhood (rodneyRacoon)
 
-Last updated: Dec 19, 2026 (M15 and M8 merged Dec 18; lint skips `.claude`).
+Last updated: Dec 19, 2026 (M15 and M8 merged Dec 18; lint skips `.claude`; merged branches pruned).
 History: `docs/decisions.md`.
 
 ## Goals
@@ -22,7 +22,8 @@ rewards, audio and parent settings. (Met Dec 18; what's left is play-testing and
 ## Current state
 
 - **Everything is on `main`** and live at https://mynameisdan-ops.github.io/rodneyRacoon/ (every
-  push to `main` deploys). No open PRs, no branch waiting to merge.
+  push to `main` deploys). No open PRs; `main` is the only branch, local and on GitHub (the merged
+  ones were deleted Dec 19).
 - **A suite of five games** behind a main menu, sharing players, one wallet, the shop, the hero,
   sound and math stats (save v11): The Long Way Home, Crunchy Numbers, Magpie on the Map, Western
   Wagons and Library After Dark (each has a `CLAUDE.md` in `src/games/<id>/`).
@@ -57,7 +58,8 @@ rewards, audio and parent settings. (Met Dec 18; what's left is play-testing and
 
 ## Handoff
 
-- Nothing in flight: `main` is at the wrap-up commit, pushed. On the user's PC, `handover.md` is
+- Nothing in flight: `main` is at the branch-pruning commit, pushed. New work starts a fresh
+  branch from `main`. On the user's PC, `handover.md` is
   the user's own old file (out of date; leave it). Lint ignores `.claude`, so leftover
   session worktrees there don't break `npm run check`.
 - Gotchas: in a worktree the dev server can't load the bundled font (a harmless 403); run
