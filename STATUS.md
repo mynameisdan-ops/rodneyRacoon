@@ -58,10 +58,10 @@ rewards, audio and parent settings. (Met Dec 18; what's left is play-testing and
 
 ## Handoff
 
-- Nothing in flight: `main` is at the branch-pruning commit, pushed. New work starts a fresh
-  branch from `main`. On the user's PC, `handover.md` is
-  the user's own old file (out of date; leave it). Lint ignores `.claude`, so leftover
-  session worktrees there don't break `npm run check`.
+- Nothing in flight: `main` is pushed and is the only branch. New work starts a fresh branch
+  from `main`. On the user's PC, the untracked `handover.md` (out of date) and
+  `m7b-worlds-4-5.png` are the user's own: leave them. `.claude/worktrees/` was cleared Dec 19;
+  lint ignores `.claude`, so future session worktrees there don't break `npm run check`.
 - Gotchas: in a worktree the dev server can't load the bundled font (a harmless 403); run
   `npx prettier --write` on the files you changed only, since some files in `src/` aren't
   formatted and a folder-wide run reformats them.

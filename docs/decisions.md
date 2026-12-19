@@ -46,3 +46,5 @@ settings), `docs/archive/decisions-2026-11.md` (Nov 6–13, 2026: Pages, the blo
   the `fb-` feedback branches, `story-opening` and old `claude/` session branches. Only `main`
   is left. Their history is all in `main`.
 - Archived the Dec 18 entries (final names to M15) to `docs/archive/decisions-2026-12-18.md`.
+- Also removed the leftover session worktrees in `.claude/worktrees/` (amazing-wright, whose
+  commit was in `main` and held only build output, and an empty interesting-goldberg folder).
