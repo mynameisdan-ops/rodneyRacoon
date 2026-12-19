@@ -323,7 +323,7 @@ branch, ⬜ not started.
 | M6 | Adaptive difficulty, weak facts, the age setting | Difficulty adjusts for each kid | ✅ (parent controls in M10) |
 | M7 | Rewards: coins, stars, combos, shop, sticker book | Full reward loop | ✅ |
 | M7b | Saturday-morning cartoon look: style test (approved) → the new hero and animation beats (Phase B) → each world's backdrop, obstacles, chaser and scenes repainted (Phase C) → the UI to match (D) → the tablet check (E) | The game looks and moves like a cartoon | ✅ (Phase E, the tablet check, moved to M10's tablet testing at the user's request) |
-| M8 | A Look picker of drawn parts (no photos), a new save version | Kids make a hero that looks like them | 🟡 (built Dec 18 on `m8-look-picker`; waiting for the parent to approve the parts in `#gallery-look`) |
+| M8 | A Look picker of drawn parts (no photos), a new save version | Kids make a hero that looks like them | ✅ (built Dec 18 on `m8-look-picker`; parts approved and merged Dec 18) |
 | M9 | Audio: synthesized SFX and music loops, the map's speaker button, save v6 | Sound on | ✅ |
 | M10 | Settings and stats (with the unlock switch), PWA polish (PNG icons 192/512, Pages `base` path), final deploy, tablet testing (including M7b's: scene frame rate and the first-frame hitch) | Installed on PC and tablet | 🟡 Settings, stats and PWA polish merged (Oct 3); deployed to GitHub Pages (public repo, Nov 6); the tablet test is the user's |
 | M11 | The suite: main menu, game contract, shared players, wallet, shop and math stats, save v10 | The Long Way Home opens from a menu tile | ✅ (built on `claude/project-thread-fd3ej7`, Dec 2) |
