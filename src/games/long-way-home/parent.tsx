@@ -139,7 +139,9 @@ export function LwhProgress({ player: view, save }: { player: PlayerView; save: 
     <div className="progress">
       <div className="progress__summary">
         <Stat label="Levels passed" value={`${passed} / ${HOME_LEVEL}`} />
-        {bonusCount > 0 && <Stat label="Bonus levels" value={`${bonusPassed} / ${bonusCount}`} />}
+        {bonusCount > 0 && (
+          <Stat label="Bonus levels" value={`${bonusPassed} / ${bonusCount}`} />
+        )}
         <Stat label="Stars" value={`★ ${totalStars(player.progress)}`} />
         {trails.map((r) => (
           <Stat
@@ -197,7 +199,9 @@ export function LwhProgress({ player: view, save }: { player: PlayerView; save: 
             <ul className="progress__facts">
               {weak.map((w) => (
                 <li key={w.problem.key}>
-                  <span className="progress__fact">{factText(w.problem)}</span>
+                  <span className="progress__fact">
+                    {factText(w.problem)}
+                  </span>
                   <span className="progress__misses">{w.misses}×</span>
                 </li>
               ))}

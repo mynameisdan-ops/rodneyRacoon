@@ -4,7 +4,7 @@
   (`createPlayer`, `updatePlayer`, `buyItem`, `updateGameSave`, `earn`, `logFacts`,
   `resetGame`, …). Every change goes through `commit`, which writes the save (writes are
   skipped for the dev-only `#demo` players).
-- `schema.ts`: the suite's save format (`SAVE_VERSION` 10: `players`, device `audio`, shared
+- `schema.ts`: the suite's save format (`SAVE_VERSION` 11: `players` (each with a `look`, v11), device `audio`, shared
   `facts`, and `games`, a slot per game with its own version and each player's save) and
   `migrate()`, which turns whatever was stored into a valid current save and runs each game's
   own migration. Saves v1 to v9 (A Long Way Home alone) split into a `Player` and A Long Way
@@ -29,6 +29,6 @@
 ## Privacy
 
 The app has no photo feature and uses no photos: M8's avatars are built from drawn parts and unnamed
-presets (save v11 will add `avatar` to `Player`; v6 added the device's `audio` settings, v7 each player's
+presets (save v11 added `look` to `Player`, checked part by part in `sanitizeLook`; v6 added the device's `audio` settings, v7 each player's
 timer, difficulty settings and `stats`, v8 `mixMulDiv` and `blocks`, v9 `blocksDelay`). Never ask for, commit, store or
 log photos of the children, and keep the children's names out of the repo. No network calls, ever.

@@ -6,9 +6,14 @@ import { MAX_NAME_LENGTH, type Player } from '../state/schema';
 import { cleanName, type PlayerFields } from '../state/store';
 import { avatarForProfile } from '../art/hero/avatar';
 import { Hero } from '../art/hero/Hero';
+import { DEFAULT_LOOK, type Look } from '../content/avatar';
+import { LookPicker } from './LookPicker';
 
-/** What the editor sets: name and color, and the age for a new player. */
-export type EditorFields = Pick<PlayerFields, 'name' | 'color'> & { age?: number | null };
+/** What the editor sets: name, color and look, and the age for a new player. */
+export type EditorFields = Pick<PlayerFields, 'name' | 'color'> & {
+  look: Look;
+  age?: number | null;
+};
 
 interface Props {
   /** Undefined when creating a new player. */
@@ -22,8 +27,9 @@ interface Props {
 }
 
 /**
- * A player's name and color (the kids can change these). A new player also gets an age, which
- * sets where the difficulty starts; the parent's other settings are in Settings.
+ * A player's name, color and look (the kids can change these; the look is the Look picker, M8).
+ * A new player also gets an age, which sets where the difficulty starts; the parent's other
+ * settings are in Settings.
  */
 export function ProfileEditor({ profile, takenColors, canCancel, onSave, onCancel }: Props) {
   const [name, setName] = useState(profile?.name ?? '');
@@ -32,6 +38,7 @@ export function ProfileEditor({ profile, takenColors, canCancel, onSave, onCance
       profile?.color ??
       (PROFILE_COLORS.find((c) => !takenColors.includes(c.value)) ?? PROFILE_COLORS[0]).value,
   );
+  const [look, setLook] = useState<Look>(profile?.look ?? DEFAULT_LOOK);
   const [age, setAge] = useState<number>(DEFAULT_AGE);
   useMusic('title');
   const valid = cleanName(name).length > 0;
@@ -41,7 +48,7 @@ export function ProfileEditor({ profile, takenColors, canCancel, onSave, onCance
       className="editor"
       onSubmit={(e) => {
         e.preventDefault();
-        if (valid) onSave(profile ? { name, color } : { name, color, age });
+        if (valid) onSave(profile ? { name, color, look } : { name, color, look, age });
       }}
     >
       {/* Name sits at the top so a tablet's on-screen keyboard doesn't cover it. */}
@@ -63,46 +70,39 @@ export function ProfileEditor({ profile, takenColors, canCancel, onSave, onCance
 
       <div className="editor__middle">
         <div className="editor__preview">
-          <Hero avatar={avatarForProfile({ color })} pose="cheer" size={280} />
+          <Hero avatar={avatarForProfile({ color, look })} pose="cheer" size={330} pet={false} />
         </div>
-        <div>
-          <div className="editor__label">Pick a color</div>
-          <div className="editor__colors" role="radiogroup" aria-label="Color">
-            {PROFILE_COLORS.map((c) => (
-              <button
-                key={c.value}
-                type="button"
-                role="radio"
-                aria-checked={c.value === color}
-                aria-label={c.name}
-                className={c.value === color ? 'swatch swatch--on' : 'swatch'}
-                style={{ background: c.value }}
-                onClick={() => setColor(c.value)}
-              />
-            ))}
-          </div>
-          {!profile && (
-            <>
-              {/* For the parent: the age sets where each skill's difficulty starts. */}
-              <div className="editor__label editor__label--gap">Age</div>
-              <div className="editor__ages" role="radiogroup" aria-label="Age">
-                {AGES.map((a, i) => (
-                  <button
-                    key={a}
-                    type="button"
-                    role="radio"
-                    aria-checked={age === a}
-                    className={age === a ? 'choice choice--age choice--on' : 'choice choice--age'}
-                    onClick={() => setAge(a)}
-                  >
-                    {i === AGES.length - 1 ? `${a}+` : a}
-                  </button>
-                ))}
+        <LookPicker
+          look={look}
+          color={color}
+          onLook={setLook}
+          onColor={setColor}
+          age={
+            profile ? undefined : (
+              <div>
+                {/* For the parent: the age sets where each skill's difficulty starts. */}
+                <div className="editor__label">Age</div>
+                <div className="editor__ages" role="radiogroup" aria-label="Age">
+                  {AGES.map((a, i) => (
+                    <button
+                      key={a}
+                      type="button"
+                      role="radio"
+                      aria-checked={age === a}
+                      className={age === a ? 'choice choice--age choice--on' : 'choice choice--age'}
+                      onClick={() => setAge(a)}
+                    >
+                      {i === AGES.length - 1 ? `${a}+` : a}
+                    </button>
+                  ))}
+                </div>
+                <p className="editor__hint">
+                  More settings for grown-ups: ⚙ on the players screen.
+                </p>
               </div>
-              <p className="editor__hint">More settings for grown-ups: ⚙ on the players screen.</p>
-            </>
-          )}
-        </div>
+            )
+          }
+        />
       </div>
 
       <div className="editor__actions">

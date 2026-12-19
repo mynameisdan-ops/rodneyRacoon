@@ -311,11 +311,7 @@ function PetBody({ art, c, a }: { art: Item<'pet'>['art']; c: string; a: string 
     case 'penguin':
       return (
         <>
-          <path
-            d="M90 161 L84 163 L92 163 Z M100 161 L98 163 L106 163 Z"
-            fill="#f2a93b"
-            {...ink(1.2)}
-          />
+          <path d="M90 161 L84 163 L92 163 Z M100 161 L98 163 L106 163 Z" fill="#f2a93b" {...ink(1.2)} />
           <ellipse cx={96} cy={147} rx={11} ry={15} fill={c} {...ink(LW)} />
           <ellipse cx={99} cy={150} rx={7} ry={11} fill={a} />
           <circle cx={100} cy={132} r={8} fill={c} {...ink(LW)} />
@@ -368,13 +364,7 @@ function PetBody({ art, c, a }: { art: Item<'pet'>['art']; c: string; a: string 
     case 'robot':
       return (
         <>
-          <path
-            className="pet-tail"
-            d="M84 146 L78 136"
-            stroke="#5a6170"
-            strokeWidth={2.4}
-            strokeLinecap="round"
-          />
+          <path className="pet-tail" d="M84 146 L78 136" stroke="#5a6170" strokeWidth={2.4} strokeLinecap="round" />
           <circle className="pet-tail" cx={78} cy={135} r={2.4} fill={a} {...ink(1)} />
           <Legs c={shade(c, 0.15)} />
           <rect x={82} y={141} width={26} height={14} rx={4} fill={c} {...ink(LW)} />

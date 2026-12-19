@@ -239,6 +239,13 @@ Numbers in `CONFIG.adaptive`.
   used, and the app has no camera or photo feature.
 - **Look picker** in the player editor: start from a preset, change each part with big picture
   buttons (no reading), then the shirt, pants and shoe colors.
+- **Built Dec 18** (`m8-look-picker`): skin (5), hair styles (8: short, spiky, curly, buzz, bob,
+  long, ponytail, pigtails), hair colors (5), eye colors (5), lashes, freckles and their own
+  glasses (shop specs replace them while worn), pants and shoes; the shirt stays the player's
+  color. Six unnamed presets set the face and hair only. The picker is a row of icon tabs (start
+  from, skin, hair, hair color, eyes, extras, clothes, and age for a new player) over picture
+  buttons. Left out: face shapes (hats, glasses and the ear are placed on the one face) and brows
+  (the bangs hide them); smiles stay with the expressions. Saved as `look` in v11.
   Shop items (hats, glasses, capes, packs, shoes, pets) are extra layers on top. A new save version adds
   `avatar` (v6 went to M9's sound settings, v8 to the × ÷ and blocks settings, v9 to the
   blocks' wait, v10 to the suite, so it is v11).
@@ -316,7 +323,7 @@ branch, ⬜ not started.
 | M6 | Adaptive difficulty, weak facts, the age setting | Difficulty adjusts for each kid | ✅ (parent controls in M10) |
 | M7 | Rewards: coins, stars, combos, shop, sticker book | Full reward loop | ✅ |
 | M7b | Saturday-morning cartoon look: style test (approved) → the new hero and animation beats (Phase B) → each world's backdrop, obstacles, chaser and scenes repainted (Phase C) → the UI to match (D) → the tablet check (E) | The game looks and moves like a cartoon | ✅ (Phase E, the tablet check, moved to M10's tablet testing at the user's request) |
-| M8 | A Look picker of drawn parts (no photos), a new save version | Kids make a hero that looks like them | ⬜ (ready to build; photos dropped Dec 18) |
+| M8 | A Look picker of drawn parts (no photos), a new save version | Kids make a hero that looks like them | 🟡 (built Dec 18 on `m8-look-picker`; waiting for the parent to approve the parts in `#gallery-look`) |
 | M9 | Audio: synthesized SFX and music loops, the map's speaker button, save v6 | Sound on | ✅ |
 | M10 | Settings and stats (with the unlock switch), PWA polish (PNG icons 192/512, Pages `base` path), final deploy, tablet testing (including M7b's: scene frame rate and the first-frame hitch) | Installed on PC and tablet | 🟡 Settings, stats and PWA polish merged (Oct 3); deployed to GitHub Pages (public repo, Nov 6); the tablet test is the user's |
 | M11 | The suite: main menu, game contract, shared players, wallet, shop and math stats, save v10 | The Long Way Home opens from a menu tile | ✅ (built on `claude/project-thread-fd3ej7`, Dec 2) |

@@ -107,7 +107,11 @@ export function Specs({
             strokeWidth={lw * 2.6}
             strokeLinecap="round"
           />
-          <path d="M-9.4 -5 Q-10 7 -2 9.6 Q6 11 9.6 3 Q11 -2 9.6 -5 Z" fill={a} {...o} />
+          <path
+            d="M-9.4 -5 Q-10 7 -2 9.6 Q6 11 9.6 3 Q11 -2 9.6 -5 Z"
+            fill={a}
+            {...o}
+          />
           <path d="M13.6 -5 Q13 6 18 9 Q23.6 10 25.4 2 Q26 -2 25.6 -5 Z" fill={a} {...o} />
           <path d="M-9 -4 Q-9 2 -6 5 L4 -4.4 Z" fill={tint(a, 0.25)} />
           <path d="M-4.4 3 L2.6 -3.4 M-1 5.4 L5.4 -0.6" {...shine} />
@@ -124,15 +128,7 @@ export function Specs({
             {...o}
           />
           <rect x={-7.4} y={-3.6} width={14.4} height={10.6} rx={1.6} fill={a} opacity={0.75} />
-          <rect
-            x={14.2}
-            y={-3.6}
-            width={9.4}
-            height={10.6}
-            rx={1.6}
-            fill="#3ad1ff"
-            opacity={0.75}
-          />
+          <rect x={14.2} y={-3.6} width={9.4} height={10.6} rx={1.6} fill="#3ad1ff" opacity={0.75} />
           <path d="M-4.6 2.6 L0.6 -2" {...shine} />
           <path d="M16.6 2.6 L19.6 -1.4" {...shine} />
         </g>
@@ -217,7 +213,11 @@ export function Specs({
             strokeWidth={lw * 5}
             strokeLinecap="round"
           />
-          <path d="M-14 -2.8 L-14 -0.6 M-19 -3.4 L-19 -1" stroke={shade(c, 0.4)} strokeWidth={lw} />
+          <path
+            d="M-14 -2.8 L-14 -0.6 M-19 -3.4 L-19 -1"
+            stroke={shade(c, 0.4)}
+            strokeWidth={lw}
+          />
           <path d="M9.4 0.4 Q11.3 -2.4 13.4 0.4" fill="none" stroke={BRASS} strokeWidth={lw * 3} />
           <Pair
             d={(side) => roundLens(side, 1.6)}
@@ -244,7 +244,17 @@ export function Specs({
 }
 
 /** A hero's domino mask: one band over both eyes, with eye holes, tied at the back. */
-function Mask({ c, a, o, lw }: { c: string; a: string; o: Record<string, unknown>; lw: number }) {
+function Mask({
+  c,
+  a,
+  o,
+  lw,
+}: {
+  c: string;
+  a: string;
+  o: Record<string, unknown>;
+  lw: number;
+}) {
   const clip = useId();
   const band =
     'M-12 -4 Q-4 -10 6 -6.4 Q11 -4.6 16 -6.6 Q23 -9 27.4 -5 Q27.6 4 23 10.6 Q17 12 12.6 6.6 Q11 5 9.4 6.6 Q3 13 -6 11.6 Q-13 7 -12 -4 Z';
@@ -260,7 +270,13 @@ function Mask({ c, a, o, lw }: { c: string; a: string; o: Record<string, unknown
       <g clipPath={`url(#${clip})`}>
         <path d="M-12 -4 Q-4 -10 6 -6.4 L4 -4.4 Q-4 -7.6 -11 -2 Z" fill={tint(c, 0.3)} />
       </g>
-      <path d={holes} fill="none" stroke={a} strokeWidth={lw * 0.9} opacity={0.8} />
+      <path
+        d={holes}
+        fill="none"
+        stroke={a}
+        strokeWidth={lw * 0.9}
+        opacity={0.8}
+      />
     </g>
   );
 }

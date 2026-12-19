@@ -117,3 +117,14 @@ settings) `docs/archive/decisions-2026-11.md` (Nov 6–13, 2026: Pages, the bloc
   It now skips pages of fractions (`FRACTION_SKILLS`), as §3a says (they are sharing already).
 - Checked in the game at 1280×800 and 915×412: the walk on to the 6th card, World 6's map, a
   ⅓-of page with Blocks, the sticker tab, and 48's ending ("Hometown Fair complete!").
+
+## 2026-12-18: M8 built: the Look picker (`m8-look-picker`, not merged)
+
+- Parts: 8 hair styles (5 new), 5 skin, hair and eye colors, lashes, freckles, own glasses (shop
+  specs replace them), pants, shoes; the shirt stays the player's color. 6 unnamed presets set the
+  face and hair only. Saved as `Player.look` in v11; an old player gets `DEFAULT_LOOK`, the hero
+  they already had, and a damaged part falls back to the default's.
+- Left out: face shapes (hats, glasses, ear and eyes are placed on the one face) and brows (the
+  bangs hide them at button size); smiles stay with the expressions.
+- The picker: icon tabs (no reading) over picture buttons drawn by `LookHead`; age is a tab for a
+  new player. Merge waits for the parent's approval of `#gallery-look` (PLAN §5).

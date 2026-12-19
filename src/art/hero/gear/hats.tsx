@@ -245,11 +245,12 @@ export function Hat({ item, s, weight = 1 }: { item: Item<'hat'>; s: number; wei
     case 'beanie':
       return (
         <g className="gear-hat">
-          <path d="M-27 -20 C-29 -43 -13 -52 2 -52 C20 -52 32 -42 30 -20 Z" fill={c} {...o} />
           <path
-            d="M-27 -20 C-29 -43 -13 -52 2 -52 C-9 -46 -14 -34 -13 -20 Z"
-            fill={shade(c, 0.28)}
+            d="M-27 -20 C-29 -43 -13 -52 2 -52 C20 -52 32 -42 30 -20 Z"
+            fill={c}
+            {...o}
           />
+          <path d="M-27 -20 C-29 -43 -13 -52 2 -52 C-9 -46 -14 -34 -13 -20 Z" fill={shade(c, 0.28)} />
           <path
             d="M-12 -46 V-26 M-3 -50 V-26 M6 -51 V-26 M15 -49 V-26 M23 -45 V-26"
             stroke={shade(c, 0.22)}
@@ -370,12 +371,7 @@ export function Hat({ item, s, weight = 1 }: { item: Item<'hat'>; s: number; wei
             fill={tint(c, 0.12)}
           />
           {/* A friendly skull and crossbones. */}
-          <path
-            d="M-3 -25 L13 -37 M-3 -37 L13 -25"
-            stroke="#fffaf0"
-            strokeWidth={lw * 2.4}
-            strokeLinecap="round"
-          />
+          <path d="M-3 -25 L13 -37 M-3 -37 L13 -25" stroke="#fffaf0" strokeWidth={lw * 2.4} strokeLinecap="round" />
           <circle cx={5} cy={-36} r={6} fill="#fffaf0" {...i} />
           <rect x={1.5} y={-33} width={7} height={5} rx={1.6} fill="#fffaf0" {...i} />
           <circle cx={2.6} cy={-36.5} r={1.5} fill={c} />
@@ -387,10 +383,7 @@ export function Hat({ item, s, weight = 1 }: { item: Item<'hat'>; s: number; wei
         <g className="gear-hat">
           <ellipse cx={3} cy={-20} rx={35} ry={7} fill={tint(c, 0.12)} {...o} />
           <path d="M-20 -22 L-18 -74 Q4 -80 26 -74 L26 -22 Q3 -16 -20 -22 Z" fill={c} {...o} />
-          <path
-            d="M-20 -22 L-18 -74 Q-10 -76.5 -6 -76.8 L-6 -19.4 Q-14 -20 -20 -22 Z"
-            fill={shade(c, 0.3)}
-          />
+          <path d="M-20 -22 L-18 -74 Q-10 -76.5 -6 -76.8 L-6 -19.4 Q-14 -20 -20 -22 Z" fill={shade(c, 0.3)} />
           <ellipse cx={4} cy={-75} rx={22} ry={4.4} fill={tint(c, 0.15)} {...i} />
           <path d="M-20 -26 Q3 -21 26 -26 L26 -34 Q3 -29 -19.6 -34 Z" fill={a} {...i} />
           <path
@@ -422,12 +415,7 @@ export function Hat({ item, s, weight = 1 }: { item: Item<'hat'>; s: number; wei
             fill={shade(c, 0.28)}
           />
           {/* The ridge and the nose guard. */}
-          <path
-            d="M2 -50 Q9 -36 7 -14"
-            fill="none"
-            stroke={shade(c, 0.35)}
-            strokeWidth={lw * 1.6}
-          />
+          <path d="M2 -50 Q9 -36 7 -14" fill="none" stroke={shade(c, 0.35)} strokeWidth={lw * 1.6} />
           <path d="M14.5 -22 L21.5 -22 L20 -4 Q18 -1 16 -4 Z" fill={c} {...i} />
           <path d="M-28.4 -20 Q2 -14 31 -20" fill="none" stroke={shade(c, 0.3)} strokeWidth={lw} />
           <g fill={shade(c, 0.4)}>

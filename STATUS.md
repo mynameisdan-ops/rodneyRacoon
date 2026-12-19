@@ -1,6 +1,6 @@
 # Status: Mr. Rodgers' Neighborhood (rodneyRacoon)
 
-Last updated: Dec 18, 2026 (M15, the Hometown Fair, built and merged).
+Last updated: Dec 18, 2026 (M15 merged; M8's Look picker built, waiting for approval).
 History: `docs/decisions.md`.
 
 ## Goals
@@ -72,9 +72,12 @@ are playable with rewards, audio and parent settings.
   only** setting (worlds 4–5 play making 100 and 3-digit + and − instead of × ÷) and, after the
   trip home, a **Harder** then a **Faster** trail picked on the world map
   (`#demo/worlds/5/home`, `#demo/page/30/addsub`). Needs a play-test: is Harder hard enough early on?
-- **M8 (a look built from drawn parts, no photos; decided Dec 18)** is ready to build; it will be
-  save v11 (`Player.avatar`).
-- **Checks:** 732 unit tests, lint and build pass; CI runs them on every push.
+- **M8, the Look picker (built Dec 18 on `m8-look-picker`, pushed, not merged):** the player
+  editor builds the hero from drawn parts (8 hair styles, skin, hair and eye colors, lashes,
+  freckles, glasses, pants, shoes) with icon tabs and picture buttons, starting from 6 unnamed
+  presets; save v11 adds `Player.look` (older players keep the hero they had). Waiting on the
+  parent to approve the parts in `#gallery-look` before it merges.
+- **Checks:** 805 unit tests, lint and build pass; CI runs them on every push.
 - **Live:** https://mynameisdan-ops.github.io/rodneyRacoon/ (public repo, Pages Source: GitHub
   Actions, since Nov 6). Every push to `main` deploys. The game, manifest, service worker and
   icons load there with no console errors.
@@ -103,7 +106,8 @@ are playable with rewards, audio and parent settings.
 
 1. Try the new settings with the kids: is 30% × ÷ the right amount, does the 5 s wait stop
    the counting, and are the blocks readable on the tablet (`config.ts` / `blockLayout.ts`)?
-2. Build M8: the Look picker from drawn parts (PLAN §5), save v11.
+2. M8: look over the parts in `#gallery-look` (and the picker in `#demo/new`); on approval, merge
+   `m8-look-picker` to `main`, or note what to redraw.
 3. Play-test the Hometown Fair (levels 41–48) with the 9-year-old; note it in `docs/feedback.md`.
 4. Swap the menu's raccoon stand-in (`src/suite/Host.tsx`) for Rodney's art.
 

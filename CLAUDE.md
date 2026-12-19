@@ -66,7 +66,7 @@ strip by itself; `#moments-1-4` is the sticker contact sheet (details in `src/ar
 | `src/art/obstacles/` | Obstacle art: a folder per world, one file per obstacle |
 | `src/audio/` | Synthesized sound effects and music: pure notation and scene cues, the Web Audio engine |
 | `src/screens/`, `src/ui/` | Screens and shared UI, each with its own CSS file (order: `src/styles.css`) |
-| `src/state/` | zustand store (`useSuite`), save schema (v10: players, facts, a slot per game) and migrations, IndexedDB |
+| `src/state/` | zustand store (`useSuite`), save schema (v11: players and their looks, facts, a slot per game) and migrations, IndexedDB |
 | `src/dev/`, `scripts/` | Dev-only helpers (`#demo`), the icon renderer |
 
 ## Rules that always apply

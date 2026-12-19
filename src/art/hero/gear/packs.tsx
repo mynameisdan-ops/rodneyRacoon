@@ -99,10 +99,7 @@ export function Pack({ item }: { item: Item<'pack'> }) {
       return (
         <g className="gear-pack">
           <path d="M42 50 Q12 52 12 76 Q12 100 42 100 Z" fill={c} {...ink(OUT)} />
-          <path
-            d="M42 50 Q18 52 16 76 Q16 98 42 100 Q26 92 25 76 Q26 58 42 50 Z"
-            fill={shade(c, 0.25)}
-          />
+          <path d="M42 50 Q18 52 16 76 Q16 98 42 100 Q26 92 25 76 Q26 58 42 50 Z" fill={shade(c, 0.25)} />
           <g fill={a} {...ink(IN)}>
             <path d="M30 66 L36 62 L41 66 L41 74 L36 78 L30 74 Z" />
             <path d="M30 80 L36 78 L41 82 L41 90 L36 94 L30 90 Z" />
@@ -121,13 +118,12 @@ export function Pack({ item }: { item: Item<'pack'> }) {
     case 'boombox':
       return (
         <g className="gear-pack">
-          <path d="M18 62 Q18 52 26 52 H36 Q44 52 44 62" fill="none" {...ink(OUT + 1.6)} />
           <path
             d="M18 62 Q18 52 26 52 H36 Q44 52 44 62"
             fill="none"
-            stroke="#9aa7b4"
-            strokeWidth={2}
+            {...ink(OUT + 1.6)}
           />
+          <path d="M18 62 Q18 52 26 52 H36 Q44 52 44 62" fill="none" stroke="#9aa7b4" strokeWidth={2} />
           <rect x={10} y={60} width={36} height={24} rx={4} fill={c} {...ink(OUT)} />
           <rect x={11} y={61} width={6} height={22} rx={3} fill={shade(c, 0.3)} />
           <circle cx={19} cy={73} r={6.4} fill={shade(c, 0.4)} {...ink(IN)} />
@@ -142,25 +138,14 @@ export function Pack({ item }: { item: Item<'pack'> }) {
     case 'guitar':
       return (
         <g className="gear-pack" transform="translate(32 76) rotate(24)">
-          <rect
-            x={-2.6}
-            y={-44}
-            width={5.2}
-            height={36}
-            rx={1.4}
-            fill="#6b4226"
-            {...ink(IN + 0.4)}
-          />
+          <rect x={-2.6} y={-44} width={5.2} height={36} rx={1.4} fill="#6b4226" {...ink(IN + 0.4)} />
           <path d="M-4 -52 L4 -52 L3.4 -43 L-3.4 -43 Z" fill="#3b2a20" {...ink(IN)} />
           <path
             d="M0 -12 C-9 -14 -11 -4 -7 1 C-13 6 -12 20 0 20 C12 20 13 6 7 1 C11 -4 9 -14 0 -12 Z"
             fill={c}
             {...ink(OUT)}
           />
-          <path
-            d="M0 -12 C-9 -14 -11 -4 -7 1 C-13 6 -12 20 0 20 C-6 16 -7 6 -3 1 C-6 -4 -5 -10 0 -12 Z"
-            fill={shade(c, 0.3)}
-          />
+          <path d="M0 -12 C-9 -14 -11 -4 -7 1 C-13 6 -12 20 0 20 C-6 16 -7 6 -3 1 C-6 -4 -5 -10 0 -12 Z" fill={shade(c, 0.3)} />
           <circle cx={0} cy={0} r={3.4} fill="#2b1e18" />
           <rect x={-4} y={10} width={8} height={2.6} rx={1} fill={a} {...ink(1)} />
           <path d="M-1 -42 V10 M1 -42 V10" stroke={a} strokeWidth={0.6} />
@@ -169,8 +154,16 @@ export function Pack({ item }: { item: Item<'pack'> }) {
     case 'butterfly':
       return (
         <g className="gear-pack gear-wings">
-          <path d="M38 62 Q20 30 6 38 Q0 52 16 64 Q24 66 38 64 Z" fill={c} {...ink(OUT)} />
-          <path d="M38 66 Q18 70 12 86 Q18 96 30 88 Q36 80 38 68 Z" fill={c} {...ink(OUT)} />
+          <path
+            d="M38 62 Q20 30 6 38 Q0 52 16 64 Q24 66 38 64 Z"
+            fill={c}
+            {...ink(OUT)}
+          />
+          <path
+            d="M38 66 Q18 70 12 86 Q18 96 30 88 Q36 80 38 68 Z"
+            fill={c}
+            {...ink(OUT)}
+          />
           <g fill={a}>
             <ellipse cx={16} cy={50} rx={5.6} ry={7} transform="rotate(-30 16 50)" />
             <ellipse cx={22} cy={80} rx={4} ry={5.4} />

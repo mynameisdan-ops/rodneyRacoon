@@ -41,11 +41,11 @@
 .editor__middle {
   display: flex;
   align-items: center;
-  gap: 80px;
+  gap: 40px;
 }
 
 .editor__preview {
-  width: 260px;
+  width: 200px;
   display: flex;
   justify-content: center;
 }
@@ -128,4 +128,90 @@
   font-size: 22px;
   font-weight: 700;
   color: var(--ink-soft);
+}
+
+/* The Look picker (M8): icon tabs over big picture buttons, in a fixed-size panel so switching
+   tabs never moves anything. */
+.look {
+  width: 880px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.look__tabs {
+  display: flex;
+  gap: 12px;
+}
+
+.look__tab {
+  width: 96px;
+  height: 84px;
+  border: 5px solid #fff;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.6);
+  font-size: 44px;
+  line-height: 1;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.12);
+}
+
+.look__tab--on {
+  background: #fff;
+  outline: 6px solid var(--ink);
+}
+
+.look__body {
+  height: 330px;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 14px;
+  padding: 20px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.look-pick {
+  position: relative;
+  min-width: 96px;
+  min-height: 96px;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 5px solid #fff;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.15);
+}
+
+.look-pick--on {
+  outline: 6px solid var(--ink);
+}
+
+.look-pick__check {
+  position: absolute;
+  right: 6px;
+  bottom: 2px;
+  font-size: 34px;
+  font-weight: 900;
+  color: #2a9d5c;
+}
+
+.look-clothes {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.look-swatches {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.look-swatches__icon {
+  width: 56px;
+  font-size: 44px;
+  text-align: center;
 }

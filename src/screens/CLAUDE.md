@@ -44,8 +44,9 @@ with the opening)
 Settings (⚙ on the players screen and the main menu) is for the parent: this device's sound;
 per player the age, name and delete, a Math page (every game's answers by family, the facts
 missed most), and a page per game with its own settings, progress and start over; and
-installing the app. The player editor (✎) only changes a name and color (and an age when
-creating a player).
+installing the app. The player editor (✎) changes a name, color and look (and an age when
+creating a player): `LookPicker.tsx` is the Look picker (M8), icon tabs over big picture
+buttons drawn with `LookHead`, so it needs no reading.
 
 Check at 1280×800 and a phone size such as 915×412. Kid-UX rules are in the root `CLAUDE.md`.
 Art-only dev pages (`#gallery-<section>`, `#scene-<level>-<ms>`, `#strip`) are listed in

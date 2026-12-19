@@ -1,7 +1,15 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { HAIR_COLORS, HAIR_STYLES, PANTS_COLORS, SHOE_COLORS, SKIN_TONES } from '../content/avatar';
+import {
+  EYE_COLORS,
+  HAIR_COLORS,
+  HAIR_STYLES,
+  LOOK_PRESETS,
+  PANTS_COLORS,
+  SHOE_COLORS,
+  SKIN_TONES,
+} from '../content/avatar';
 import { PROFILE_COLORS } from '../content/profiles';
 import { SHOP_ITEMS } from '../content/shop';
 import { avatarForProfile, DEFAULT_AVATAR } from './hero/avatar';
@@ -31,6 +39,23 @@ describe('avatar', () => {
       const avatar = avatarForProfile({ color: color.value });
       expect(avatar.shirt).toBe(color.value);
       expect({ ...avatar, shirt: DEFAULT_AVATAR.shirt }).toEqual(DEFAULT_AVATAR);
+    }
+  });
+
+  it("draws a player's own look (M8), with their color as the shirt", () => {
+    for (const look of LOOK_PRESETS) {
+      const avatar = avatarForProfile({ color: '#123456', look, gear: { hat: 'bandana' } });
+      expect(avatar).toEqual({ ...look, shirt: '#123456', gear: { hat: 'bandana' } });
+      for (const [part, options] of [
+        ['skin', SKIN_TONES.map((t) => t.value)],
+        ['hairColor', HAIR_COLORS.map((c) => c.value)],
+        ['eyes', EYE_COLORS.map((c) => c.value)],
+        ['pants', PANTS_COLORS],
+        ['shoes', SHOE_COLORS],
+      ] as const) {
+        expect(options as readonly string[]).toContain(look[part]);
+      }
+      expect(HAIR_STYLES).toContain(look.hairStyle);
     }
   });
 

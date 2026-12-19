@@ -134,12 +134,12 @@ function Suite({ start }: { start?: Screen }) {
           profile={editing}
           takenColors={players.map((p) => p.color)}
           canCancel={players.length > 0}
-          onSave={({ name, color, age }) => {
+          onSave={({ name, color, look, age }) => {
             if (editing) {
-              store.updatePlayer(editing.id, { name, color });
+              store.updatePlayer(editing.id, { name, color, look });
               back();
             } else {
-              store.createPlayer({ name, color, age: age ?? null });
+              store.createPlayer({ name, color, look, age: age ?? null });
               toMenu();
             }
           }}

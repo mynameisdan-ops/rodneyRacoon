@@ -29,6 +29,10 @@ painted. **No CSS or SVG `filter`**, blur or drop shadows: they are slow on tabl
 - Poses (`poses.ts`) are CSS rotations of limbs hanging from their joints (`hero.css`). A new
   pose: add it to `HERO_POSES` and `POSE_EXPRESSION`, then its keyframes in `hero.css`.
 - `CutIn.tsx` is the anime cut-in (a close-up of his face), pure in `dt`.
+- The Look (M8): `Head` takes a `face` (skin, hair style and color, eye color, lashes,
+  freckles); a new hair style needs all of `HairDef` (`back`, `front`, `crown`, `shade`,
+  `shine`, optional `tie`) and must look right under every hat. `heroSpecs` puts on his own
+  glasses unless shop specs are worn. `LookHead.tsx` draws the head alone (picker buttons).
 - Shop gear is one file per slot in `hero/gear/` (hats, specs, capes, packs, boots, pets; shared
   sizes in `kit.ts`, placement and icon frames in `layout.ts`). Hats and specs (glasses, goggles,
   the mask) are drawn in head units and ride inside `Head`, so they show in the cut-in too;
@@ -77,6 +81,7 @@ sticker moments. Obstacles: `obstacles/CLAUDE.md`.
 - `#gallery` shows everything; `#gallery-<section>` shows one section small enough for a 1280×800
   shot: `gear`, `poses`, `icons`, `gear-poses`, `hair`, `stickers`, `scenes`, `worlds`.
   `#gallery-worlds-1` shows World 1's backdrop as the scene, the map and the page strip draw it.
+  `#gallery-look` shows the Look's presets, hair styles and parts.
 - `#scene-12` opens level 12's scene in the scrubber; `#scene-12-2600` is its frame at 2.6s of
   real time, without controls.
 - `#strip` plays a page of answers on the page strip; `#strip-combo-300` holds one moment

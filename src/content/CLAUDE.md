@@ -10,7 +10,7 @@ change. `content.test.ts` checks that every world and level has everything it ne
 | `stickers.ts` | One sticker per level: a name and a `moment` (0..1 through the level's cut scene) |
 | `shop.ts` | One row per shop item: slot, `art` (which drawing), name, price, colors |
 | `cutscenes/` | One cut-scene script file per world (see `cutscenes/CLAUDE.md`) |
-| `avatar.ts`, `profiles.ts` | Avatar options and player colors |
+| `avatar.ts`, `profiles.ts` | The Look's parts (skin, hair styles and colors, eyes, lashes, freckles, glasses, pants, shoes), `DEFAULT_LOOK` and the unnamed `LOOK_PRESETS`; player colors |
 | `music.ts` | The themes (title and one per world) and stings, in the notation of `audio/notation.ts` |
 | `sounds.ts` | What each cut-scene prop state and emote sounds like (every prop state needs a row) |
 
