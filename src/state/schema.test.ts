@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_AUDIO, migrate, NewerSaveError, SAVE_VERSION, type SaveData } from './schema';
+import { DEFAULT_LOOK, LOOK_PRESETS } from '../content/avatar';
 import { CONFIG } from '../game/config';
 import type { LwhSave } from '../games/long-way-home/save';
 
@@ -84,6 +85,7 @@ describe('migrate', () => {
         trail: 0,
         trailProgress: {},
         seenOpening: true,
+        look: DEFAULT_LOOK,
       },
     ]);
     // The shared math stats start from the old stats and missed facts.
@@ -450,6 +452,31 @@ describe('migrate', () => {
       };
       raw.games['long-way-home']!.version = 99;
       expect(() => migrate(raw)).toThrow(NewerSaveError);
+    });
+
+    it('gives a v10 player the default look, the hero they already had (v11)', () => {
+      const out = migrate(structuredClone(v10()));
+      expect(
+        out.players.every((p) => JSON.stringify(p.look) === JSON.stringify(DEFAULT_LOOK)),
+      ).toBe(true);
+    });
+
+    it('keeps a saved look, and swaps a damaged part for the default one', () => {
+      const look = LOOK_PRESETS[4]!;
+      const out = migrate({
+        version: 11,
+        players: [
+          { id: 'a', name: 'Sam', look },
+          { id: 'b', name: 'Ava', look: { ...look, hairStyle: 'mohawk', eyes: 7, glasses: 'yes' } },
+        ],
+      });
+      expect(out.players[0]!.look).toEqual(look);
+      expect(out.players[1]!.look).toEqual({
+        ...look,
+        hairStyle: DEFAULT_LOOK.hairStyle,
+        eyes: DEFAULT_LOOK.eyes,
+        glasses: DEFAULT_LOOK.glasses,
+      });
     });
 
     it('cleans up damaged players, facts and game slots', () => {

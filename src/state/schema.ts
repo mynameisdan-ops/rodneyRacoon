@@ -1,3 +1,13 @@
+import {
+  DEFAULT_LOOK,
+  EYE_COLORS,
+  HAIR_COLORS,
+  HAIR_STYLES,
+  PANTS_COLORS,
+  SHOE_COLORS,
+  SKIN_TONES,
+  type Look,
+} from '../content/avatar';
 import { AGES } from '../content/skills';
 import { GEAR_SLOTS, getItem, type Gear } from '../content/shop';
 import { BASE_SKILL_IDS, type Problem } from '../game/problems';
@@ -11,13 +21,13 @@ import { factText, LWH_SAVE_VERSION, skillFamily } from '../games/long-way-home/
  * changes. Each game's own save has its own version (`GameDefinition.save`), so a game can
  * change without touching this file.
  */
-export const SAVE_VERSION = 10;
+export const SAVE_VERSION = 11;
 
 /** A player, shared by every game. */
 export interface Player {
   id: string;
   name: string;
-  /** The hero's color (until the avatar presets of M8). */
+  /** The player's color: their hero's shirt, and their chip and Rodney's scarf. */
   color: string;
   createdAt: number;
   /** Set by a parent (5 to 10, 10 meaning 10 and over); null until then. */
@@ -28,6 +38,8 @@ export interface Player {
   owned: string[];
   /** What the hero wears, from `owned`. */
   gear: Gear;
+  /** The hero's look, built from drawn parts (added in v11; the default look before). */
+  look: Look;
 }
 
 /** A volume step: 0 is off, 3 is loudest. */
@@ -75,7 +87,15 @@ export function emptySave(): SaveData {
 }
 
 export function playerView(p: Player): PlayerView {
-  return { id: p.id, name: p.name, color: p.color, age: p.age, gear: p.gear, coins: p.coins };
+  return {
+    id: p.id,
+    name: p.name,
+    color: p.color,
+    age: p.age,
+    gear: p.gear,
+    coins: p.coins,
+    look: p.look,
+  };
 }
 
 /** Thrown when the save (or a game's part of it) was written by a newer version of the app. */
@@ -93,7 +113,8 @@ export class NewerSaveError extends Error {
  * `autoSubmit`, v3 `age` `ratings` `weakFacts`, v4 `unlockAll`, v5 `coins` `owned` `gear`, v6
  * `audio`, v7 `pageSeconds` `adapts` `hardest` `stats`, v8 `mixMulDiv` `blocks`, v9
  * `blocksDelay`). v10 made the suite: each profile splits into a shared `Player` and A Long Way
- * Home's save (its version 1), and the shared math stats start from the old stats.
+ * Home's save (its version 1), and the shared math stats start from the old stats. v11 added
+ * each player's `look` (M8): older players get the default look, the hero they already had.
  */
 export function migrate(raw: unknown, games: readonly AnyGame[] = GAMES): SaveData {
   if (!isObject(raw)) return withGames(emptySave(), games);
@@ -197,6 +218,7 @@ function sanitizePlayer(raw: unknown): Player | null {
     createdAt: typeof raw.createdAt === 'number' ? raw.createdAt : 0,
     age: sanitizeAge(raw.age),
     ...sanitizeShop(raw),
+    look: sanitizeLook(raw.look),
   };
 }
 
@@ -246,6 +268,30 @@ function sanitizeAudio(raw: unknown): AudioSettings {
     sound: level(raw.sound, DEFAULT_AUDIO.sound),
     music: level(raw.music, DEFAULT_AUDIO.music),
     muted: raw.muted === true,
+  };
+}
+
+const values = (list: readonly ({ value: string } | string)[]) =>
+  list.map((o) => (typeof o === 'string' ? o : o.value));
+
+/** A saved look, each part checked against its options; a damaged part gets the default's. */
+export function sanitizeLook(raw: unknown): Look {
+  const r = isObject(raw) ? raw : {};
+  const pick = <T>(value: unknown, options: readonly T[], fallback: T): T =>
+    options.includes(value as T) ? (value as T) : fallback;
+  const flag = (value: unknown, fallback: boolean) =>
+    typeof value === 'boolean' ? value : fallback;
+  const d = DEFAULT_LOOK;
+  return {
+    skin: pick(r.skin, values(SKIN_TONES), d.skin),
+    hairStyle: pick(r.hairStyle, HAIR_STYLES, d.hairStyle),
+    hairColor: pick(r.hairColor, values(HAIR_COLORS), d.hairColor),
+    eyes: pick(r.eyes, values(EYE_COLORS), d.eyes),
+    lashes: flag(r.lashes, d.lashes),
+    freckles: flag(r.freckles, d.freckles),
+    glasses: flag(r.glasses, d.glasses),
+    pants: pick(r.pants, values(PANTS_COLORS), d.pants),
+    shoes: pick(r.shoes, values(SHOE_COLORS), d.shoes),
   };
 }
 

@@ -5,7 +5,7 @@ import { INK, shade, tint } from '../style';
 import type { AvatarConfig } from './avatar';
 import { BODY } from './body';
 import type { Expression } from './expressions';
-import { Head } from './Hero';
+import { Head, heroSpecs } from './Hero';
 import './CutIn.css';
 
 /*
@@ -102,15 +102,13 @@ export function CutIn({
           >
             <Shoulders avatar={avatar} />
             <Head
-              skin={avatar.skin}
-              hairColor={avatar.hairColor}
-              hairStyle={avatar.hairStyle}
+              face={avatar}
               expr={expr}
               s={BODY.head.s}
               weight={0.36}
               wind={0.5}
               hat={wornItem(avatar.gear, 'hat')}
-              specs={wornItem(avatar.gear, 'specs')}
+              specs={heroSpecs(avatar)}
             />
           </g>
           {sweep > -300 && sweep < 1500 && (

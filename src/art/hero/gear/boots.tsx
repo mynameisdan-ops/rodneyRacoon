@@ -65,11 +65,7 @@ export function Boot({ item, shin, far }: { item: Item<'boots'>; shin: number; f
             strokeWidth={1.8}
             strokeLinecap="round"
           />
-          <path
-            d={`M-7.2 ${top - 4} H7.2 V${top + 0.6} H-7.2 Z`}
-            fill={a}
-            {...ink(IN + 0.2)}
-          />
+          <path d={`M-7.2 ${top - 4} H7.2 V${top + 0.6} H-7.2 Z`} fill={a} {...ink(IN + 0.2)} />
           <path d={`M-6.4 ${y - 1.6} H15.4`} stroke={shade(c, 0.45)} strokeWidth={2.2} />
         </g>
       );
@@ -140,11 +136,7 @@ export function Boot({ item, shin, far }: { item: Item<'boots'>; shin: number; f
             {...ink(OUT)}
           />
           <path d={`M-6 ${top + 7} V${y - 2} H-2 V${top + 7} Z`} fill={shade(c, 0.4)} />
-          <path
-            d={`M-6.6 ${top + 2} H6.6 V${top + 6} H-6.6 Z`}
-            fill={a}
-            {...ink(IN)}
-          />
+          <path d={`M-6.6 ${top + 2} H6.6 V${top + 6} H-6.6 Z`} fill={a} {...ink(IN)} />
         </g>
       );
     case 'skates':
@@ -168,15 +160,26 @@ export function Boot({ item, shin, far }: { item: Item<'boots'>; shin: number; f
             strokeWidth={1.3}
             strokeLinecap="round"
           />
-          <path d={`M14 ${y - 2} L18 ${y - 1}`} stroke="#e63946" strokeWidth={2.6} strokeLinecap="round" />
+          <path
+            d={`M14 ${y - 2} L18 ${y - 1}`}
+            stroke="#e63946"
+            strokeWidth={2.6}
+            strokeLinecap="round"
+          />
         </g>
       );
     case 'rocket-boots':
       return (
         <g className="gear-boot">
           <g className="gear-boot-flame">
-            <path d={`M-4 ${y + 1} Q-1 ${y + 10} 1 ${y + 13} Q3 ${y + 10} 6 ${y + 1} Z`} fill="#ffb02e" />
-            <path d={`M-1.4 ${y + 1} Q0.5 ${y + 6} 1 ${y + 8} Q1.6 ${y + 6} 3.4 ${y + 1} Z`} fill="#ffe36b" />
+            <path
+              d={`M-4 ${y + 1} Q-1 ${y + 10} 1 ${y + 13} Q3 ${y + 10} 6 ${y + 1} Z`}
+              fill="#ffb02e"
+            />
+            <path
+              d={`M-1.4 ${y + 1} Q0.5 ${y + 6} 1 ${y + 8} Q1.6 ${y + 6} 3.4 ${y + 1} Z`}
+              fill="#ffe36b"
+            />
           </g>
           <path
             d={`M-6.6 ${top - 1} H6.6 V${y - 8} Q14.6 ${y - 8.6} 16.4 ${y - 3} V${y} H-6.6 Z`}

@@ -1,5 +1,5 @@
 import { memo, useId } from 'react';
-import type { HairStyle } from '../../content/avatar';
+import type { HairStyle, Look } from '../../content/avatar';
 import { wornItem, type ShopItem } from '../../content/shop';
 import { INK, ink, shade, tint } from '../style';
 import type { AvatarConfig } from './avatar';
@@ -29,12 +29,33 @@ const OUT = 2.5;
 const IN = 1.3;
 const LEATHER = '#7a4a2a';
 const BRASS = '#f0c050';
-const EYE = '#5a3620';
 const MOUTH = '#6a1d24';
 
 type HatItem = Extract<ShopItem, { slot: 'hat' }>;
 type SpecsItem = Extract<ShopItem, { slot: 'specs' }>;
 type BootsItem = Extract<ShopItem, { slot: 'boots' }>;
+
+/** The parts of a look the head draws. */
+export type FaceLook = Pick<
+  Look,
+  'skin' | 'hairStyle' | 'hairColor' | 'eyes' | 'lashes' | 'freckles'
+>;
+
+/** Their own glasses (M8): thin dark round frames, drawn like the shop's round specs. */
+const OWN_GLASSES: SpecsItem = {
+  id: 'own-glasses',
+  slot: 'specs',
+  art: 'round',
+  name: 'Glasses',
+  price: 0,
+  color: '#3a2e3e',
+  accent: '#d8ecff',
+};
+
+/** What sits on his nose: shop specs when worn, else his own glasses, if he has them. */
+export function heroSpecs(avatar: Pick<AvatarConfig, 'gear' | 'glasses'>): SpecsItem | undefined {
+  return wornItem(avatar.gear, 'specs') ?? (avatar.glasses ? OWN_GLASSES : undefined);
+}
 
 interface Props {
   avatar: AvatarConfig;
@@ -133,14 +154,12 @@ function HeroArt({
         <g className="hero-head">
           <g transform={`translate(${b.head.x} ${b.head.y}) scale(${b.head.s})`}>
             <Head
-              skin={skin}
-              hairColor={avatar.hairColor}
-              hairStyle={avatar.hairStyle}
+              face={avatar}
               expr={expr}
               s={b.head.s}
               wind={wind}
               hat={hat}
-              specs={wornItem(gear, 'specs')}
+              specs={heroSpecs(avatar)}
             />
           </g>
         </g>
@@ -159,6 +178,10 @@ const sameAvatar = (a: AvatarConfig, b: AvatarConfig) =>
   (a.skin === b.skin &&
     a.hairStyle === b.hairStyle &&
     a.hairColor === b.hairColor &&
+    a.eyes === b.eyes &&
+    a.lashes === b.lashes &&
+    a.freckles === b.freckles &&
+    a.glasses === b.glasses &&
     a.shirt === b.shirt &&
     a.pants === b.pants &&
     a.shoes === b.shoes &&
@@ -348,25 +371,25 @@ function Leg({
 function OwnBoot({ top, shin, boots }: { top: number; shin: number; boots: string }) {
   return (
     <>
-          <path
-            d={`M-6 ${top} H6 V${shin - 8} Q13.5 ${shin - 8.6} 15.4 ${shin - 3.4} V${shin} H-6 Z`}
-            fill={boots}
-            {...ink(OUT)}
-          />
-          <path d={`M-6 ${top + 4} V${shin} H-1 V${top + 4} Z`} fill={shade(boots, 0.3)} />
-          <path
-            d={`M-6.8 ${top - 1} H6.8 V${top + 4.6} H-6.8 Z`}
-            fill={tint(boots, 0.22)}
-            {...ink(IN + 0.2)}
-          />
-          <path d={`M-6 ${shin - 1.6} H15`} stroke={shade(boots, 0.5)} strokeWidth={2} />
-          <path
-            d={`M8 ${shin - 7.6} Q12 ${shin - 7.4} 13.6 ${shin - 5}`}
-            fill="none"
-            stroke={tint(boots, 0.45)}
-            strokeWidth={1.4}
-            strokeLinecap="round"
-          />
+      <path
+        d={`M-6 ${top} H6 V${shin - 8} Q13.5 ${shin - 8.6} 15.4 ${shin - 3.4} V${shin} H-6 Z`}
+        fill={boots}
+        {...ink(OUT)}
+      />
+      <path d={`M-6 ${top + 4} V${shin} H-1 V${top + 4} Z`} fill={shade(boots, 0.3)} />
+      <path
+        d={`M-6.8 ${top - 1} H6.8 V${top + 4.6} H-6.8 Z`}
+        fill={tint(boots, 0.22)}
+        {...ink(IN + 0.2)}
+      />
+      <path d={`M-6 ${shin - 1.6} H15`} stroke={shade(boots, 0.5)} strokeWidth={2} />
+      <path
+        d={`M8 ${shin - 7.6} Q12 ${shin - 7.4} 13.6 ${shin - 5}`}
+        fill="none"
+        stroke={tint(boots, 0.45)}
+        strokeWidth={1.4}
+        strokeLinecap="round"
+      />
     </>
   );
 }
@@ -381,6 +404,19 @@ const FACE_SHADE =
   'M-22 -2 C-22 4 -21 8 -19 13 C-16 22 -8 28 2 28 C-5 25 -10 19 -12 11 C-13.5 5 -12 -2 -14 -8 Z';
 const NEAR_EYE = { x: 0, y: 2, w: 7, h: 9.6, outer: -1 } as const;
 const FAR_EYE = { x: 17.6, y: 2, w: 4.6, h: 9, outer: 1 } as const;
+/** Freckles across the nose and both cheeks: one path of small dots. */
+const FRECKLES = [
+  [-4, 10],
+  [-1, 12],
+  [2, 9.6],
+  [-6.4, 13],
+  [11.6, 8.8],
+  [14, 10.4],
+  [20.6, 9.4],
+  [22.6, 11.2],
+]
+  .map(([x, y]) => `M${x! + 1} ${y} a1 1 0 1 0 -2 0 a1 1 0 1 0 2 0 Z`)
+  .join(' ');
 
 /**
  * His head, around the middle of the skull. `s` is the scale it's drawn at (lines are sized to
@@ -388,9 +424,7 @@ const FAR_EYE = { x: 17.6, y: 2, w: 4.6, h: 9, outer: 1 } as const;
  * `wind` streams locks of hair back. A hat sits on it; hair above a hat's band is tucked under.
  */
 export function Head({
-  skin,
-  hairColor,
-  hairStyle,
+  face,
   expr,
   s,
   weight = 1,
@@ -398,9 +432,7 @@ export function Head({
   hat,
   specs,
 }: {
-  skin: string;
-  hairColor: string;
-  hairStyle: HairStyle;
+  face: FaceLook;
   expr: Expression;
   s: number;
   weight?: number;
@@ -408,6 +440,7 @@ export function Head({
   hat?: HatItem;
   specs?: SpecsItem;
 }) {
+  const { skin, hairColor, hairStyle } = face;
   const faceClip = useId();
   const hairClip = useId();
   const hair = HAIR[hairStyle];
@@ -445,6 +478,7 @@ export function Head({
             );
           })}
         <path d={hair.back} fill={shade(hairColor, 0.3)} {...line} />
+        {hair.tie && <path d={hair.tie} fill={shade(hairColor, 0.6)} {...line} />}
       </g>
       <path d={FACE} fill={skin} {...line} />
       <g clipPath={`url(#${faceClip})`}>
@@ -467,9 +501,10 @@ export function Head({
       />
       <ellipse cx={-1} cy={13} rx={5} ry={2.4} fill="#ff7d7d" opacity={0.28} />
       <ellipse cx={20} cy={12} rx={2.6} ry={2} fill="#ff7d7d" opacity={0.28} />
+      {face.freckles && <path d={FRECKLES} fill={shade(skin, 0.5)} />}
       <g className="hero-eyes">
-        <Eye eye={NEAR_EYE} expr={expr} skin={skin} s={s} weight={weight} />
-        <Eye eye={FAR_EYE} expr={expr} skin={skin} s={s} weight={weight} />
+        <Eye eye={NEAR_EYE} expr={expr} face={face} s={s} weight={weight} />
+        <Eye eye={FAR_EYE} expr={expr} face={face} s={s} weight={weight} />
       </g>
       {/* A small nose: just its shadow. */}
       <path d="M16.6 8.6 L18.6 12.2 L15.6 12.6 Z" fill={shade(skin, 0.3)} />
@@ -509,28 +544,32 @@ type EyeDef = { x: number; y: number; w: number; h: number; outer: -1 | 1 };
 function Eye({
   eye,
   expr,
-  skin,
+  face,
   s,
   weight,
 }: {
   eye: EyeDef;
   expr: Expression;
-  skin: string;
+  face: FaceLook;
   s: number;
   weight: number;
 }) {
   const clip = useId();
+  const { skin, eyes: EYE, lashes } = face;
   const { x, y, w, h, outer } = eye;
   if (expr === 'happy') {
     // Closed, smiling eyes.
+    const end = x + outer * w;
     return (
-      <path
-        d={`M${x - w} ${y + 1} Q${x} ${y - h * 0.9} ${x + w} ${y + 1}`}
-        fill="none"
-        stroke={INK}
-        strokeWidth={(2.6 / s) * weight}
-        strokeLinecap="round"
-      />
+      <g fill="none" stroke={INK} strokeLinecap="round">
+        <path
+          d={`M${x - w} ${y + 1} Q${x} ${y - h * 0.9} ${x + w} ${y + 1}`}
+          strokeWidth={(2.6 / s) * weight}
+        />
+        {lashes && (
+          <path d={`M${end} ${y + 1} l${outer * 2.2} ${0.6}`} strokeWidth={(2 / s) * weight} />
+        )}
+      </g>
     );
   }
   const white = `M${x - w} ${y - h * 0.3} C${x - w * 0.6} ${y - h * 0.95} ${x + w * 0.6} ${y - h * 1.02} ${x + w} ${y - h * 0.4} C${x + w * 1.06} ${y + h * 0.4} ${x + w * 0.5} ${y + h} ${x} ${y + h} C${x - w * 0.6} ${y + h} ${x - w * 1.06} ${y + h * 0.4} ${x - w} ${y - h * 0.3} Z`;
@@ -578,16 +617,21 @@ function Eye({
         d={`M${xo} ${yo} Q${x} ${Math.min(yo, yi) - h * 0.14} ${xi} ${yi}`}
         fill="none"
         stroke={INK}
-        strokeWidth={(3 / s) * weight}
+        strokeWidth={((lashes ? 3.8 : 3) / s) * weight}
         strokeLinecap="round"
       />
-      {/* A flick of lashes at the outer corner, and the lower lid. */}
-      <path
-        d={`M${xo} ${yo} l${outer * 2.4} ${-1.6}`}
-        stroke={INK}
-        strokeWidth={(2.2 / s) * weight}
-        strokeLinecap="round"
-      />
+      {/* A flick of lashes at the outer corner (three, longer, with `lashes`), and the lower lid. */}
+      <g stroke={INK} strokeWidth={(2.2 / s) * weight} strokeLinecap="round">
+        {lashes ? (
+          <>
+            <path d={`M${xo} ${yo} l${outer * 4.6} ${-3}`} strokeWidth={(2.8 / s) * weight} />
+            <path d={`M${xo - outer * 1.2} ${yo - 1} l${outer * 2.6} ${-4.4}`} />
+            <path d={`M${xo} ${yo + 1.2} l${outer * 4.4} ${-0.4}`} />
+          </>
+        ) : (
+          <path d={`M${xo} ${yo} l${outer * 2.4} ${-1.6}`} />
+        )}
+      </g>
       <path
         d={`M${x + outer * w * 0.75} ${y + h * 0.78} Q${x + outer * w * 0.3} ${y + h * 1.02} ${x - outer * w * 0.1} ${y + h * 1.02}`}
         fill="none"
@@ -670,11 +714,25 @@ function Mouth({ expr, weight }: { expr: Expression; weight: number }) {
 
 interface HairDef {
   back: string;
+  /** A hair tie, for tied-up styles. */
+  tie?: string;
   front: string;
   crown: string;
   shade: string;
   shine: string;
 }
+
+/** The short style's bangs and crown, shared by the longer styles that hang behind. */
+const FRINGE = {
+  front:
+    'M-24.5 -5 C-29 -16 -20 -35 4 -37 C18 -37 28 -29 29.5 -15 Q30 -10 26 -5 Q24.5 -11 19.5 -15.5 Q19 -6 13.5 -1 Q12 -10 7.5 -15.5 Q6 -8 1.5 -4 Q-0.5 -11 -4.5 -15 Q-8 -4 -13.5 9 Q-15 -1 -17.5 -4.5 Q-21 -3 -24.5 -5 Z',
+  crown:
+    'M-17.5 -4.5 Q-21 -3 -24.5 -5 C-29 -16 -20 -35 4 -37 C18 -37 28 -29 29.5 -15 Q30 -10 26 -5',
+  shade:
+    'M-24.5 -5 C-29 -16 -20 -35 4 -37 C-9 -32 -15 -22 -15.5 -10 Q-16.5 -6 -17.5 -4.5 Q-21 -3 -24.5 -5 Z',
+  shine:
+    'M-14 -26 Q3 -35.5 21 -28.5 L19 -24.5 L14 -27.6 L11 -22.5 L7 -27.8 L1 -24 L-3 -28.2 L-9 -23.5 Z',
+};
 
 const HAIR: Record<HairStyle, HairDef> = {
   short: {
@@ -709,5 +767,33 @@ const HAIR: Record<HairStyle, HairDef> = {
       'M-24.5 -5 C-31 -6 -32 -16 -26 -19 C-31 -28 -22 -36 -14 -33 C-18 -26 -17 -16 -16 -10 L-17.5 -4.5 Q-21 -3 -24.5 -5 Z',
     shine:
       'M-8 -31 C-4 -36 4 -36 7 -32 C3 -33 -1 -32.5 -3.5 -30 C-5 -31 -6.5 -31 -8 -31 Z M12 -33 C16 -35 21 -33 22.5 -29 C19 -31 16 -31 14 -30.5 Z',
+  },
+  buzz: {
+    back: 'M-24 -10 C-28 -4 -27 5 -23 10 L-17 6 Z',
+    front:
+      'M-24 -6 C-28 -18 -19 -31 3 -32 C17 -32 27 -25 28 -12 Q27 -11 25.5 -10 Q22 -21 8 -25 Q-6 -26 -14 -17 Q-16 -10 -17.5 -4.5 Q-21 -3 -24 -6 Z',
+    crown:
+      'M-17.5 -4.5 Q-21 -3 -24 -6 C-28 -18 -19 -31 3 -32 C17 -32 27 -25 28 -12 Q27 -11 25.5 -10',
+    shade:
+      'M-24 -6 C-28 -18 -19 -31 3 -32 C-8 -29 -13 -23 -14 -17 Q-16 -10 -17.5 -4.5 Q-21 -3 -24 -6 Z',
+    shine: 'M-10 -26 Q4 -31 18 -26 L16 -24 Q4 -28 -8 -24 Z',
+  },
+  bob: {
+    ...FRINGE,
+    back: 'M-24 -12 C-33 -6 -33 12 -28 22 Q-22 25 -15 21 L-14 8 Z M25 -12 C31 -4 31 10 28 20 Q25 22 22 20 Q25 8 22 -4 Z',
+  },
+  long: {
+    ...FRINGE,
+    back: 'M-24 -14 C-35 -8 -36 16 -33 40 Q-24 46 -13 41 Q-16 28 -14 10 Z M25 -12 C32 -2 33 18 30 36 Q25 39 20 35 Q25 18 22 -2 Z',
+  },
+  ponytail: {
+    ...FRINGE,
+    back: 'M-24 -10 C-29 -4 -28 6 -23 12 L-16 8 Z M-27 -20 C-36 -22 -42 -12 -42 0 C-42 12 -38 22 -33 28 C-34 18 -33 8 -30 0 C-28 -6 -25 -10 -22 -12 Z',
+    tie: 'M-30 -22 Q-24 -23 -23 -16 Q-25 -11 -30 -12 Q-32 -17 -30 -22 Z',
+  },
+  pigtails: {
+    ...FRINGE,
+    back: 'M-24 -10 C-29 -4 -28 4 -24 8 L-16 6 Z M-24 2 C-32 -1 -40 8 -39 20 C-38 30 -31 34 -27 31 C-30 22 -28 12 -21 9 Z M24 -4 C32 -6 38 4 37 14 C36 22 31 26 28 24 C30 16 28 8 23 4 Z',
+    tie: 'M-27 1 Q-22 0 -21 5 Q-22 9 -26 9 Q-29 5 -27 1 Z M23 -5 Q27 -6 28 -1 Q27 3 24 3 Q21 -1 23 -5 Z',
   },
 };

@@ -87,7 +87,16 @@ function PhotoCredits() {
   if (!rows.length) return null;
   return (
     <details style={{ marginTop: 16 }}>
-      <summary style={{ minHeight: 72, display: 'flex', alignItems: 'center', fontWeight: 700, fontSize: 20, cursor: 'pointer' }}>
+      <summary
+        style={{
+          minHeight: 72,
+          display: 'flex',
+          alignItems: 'center',
+          fontWeight: 700,
+          fontSize: 20,
+          cursor: 'pointer',
+        }}
+      >
         Photo credits ({rows.length})
       </summary>
       <p className="settings__note">

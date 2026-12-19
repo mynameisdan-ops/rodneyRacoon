@@ -1,3 +1,4 @@
+import { DEFAULT_LOOK, type Look } from '../content/avatar';
 import { create } from 'zustand';
 import { getItem } from '../content/shop';
 import { CONFIG } from '../game/config';
@@ -17,7 +18,7 @@ import {
 } from './schema';
 
 /** What can be changed about a player in the editor and Settings. */
-export type PlayerFields = Pick<Player, 'name' | 'color' | 'age'>;
+export type PlayerFields = Pick<Player, 'name' | 'color' | 'age'> & { look?: Look };
 
 interface SuiteStore {
   status: 'loading' | 'ready' | 'blocked';
@@ -112,7 +113,7 @@ export const useSuite = create<SuiteStore>()((set, get) => {
       }
     },
 
-    createPlayer({ name, color, age }) {
+    createPlayer({ name, color, age, look }) {
       const id = newId();
       const player: Player = {
         id,
@@ -123,6 +124,7 @@ export const useSuite = create<SuiteStore>()((set, get) => {
         coins: 0,
         owned: [],
         gear: {},
+        look: look ?? DEFAULT_LOOK,
       };
       commit((d) => {
         const games = { ...d.games };

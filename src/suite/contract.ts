@@ -1,3 +1,4 @@
+import type { Look } from '../content/avatar';
 import type { ComponentType } from 'react';
 import type { Gear } from '../content/shop';
 
@@ -26,6 +27,8 @@ export interface PlayerView {
   age: number | null;
   /** What the hero wears, from the shared shop. */
   gear: Gear;
+  /** The hero's look (M8): skin, hair, eyes and the rest, drawn from parts. */
+  look: Look;
   /** The shared wallet. */
   coins: number;
 }

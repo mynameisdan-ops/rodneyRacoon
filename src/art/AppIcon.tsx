@@ -45,15 +45,7 @@ export function AppIcon({ size, shape }: { size: number; shape: 'round' | 'full'
         <g transform={`translate(256 256) scale(${inner}) translate(-256 -256)`}>
           <g transform="translate(250 318) scale(4.3)">
             <Shoulders avatar={avatar} />
-            <Head
-              skin={avatar.skin}
-              hairColor={avatar.hairColor}
-              hairStyle={avatar.hairStyle}
-              expr="determined"
-              s={BODY.head.s}
-              weight={0.36}
-              wind={0.5}
-            />
+            <Head face={avatar} expr="determined" s={BODY.head.s} weight={0.36} wind={0.5} />
           </g>
           <g transform="translate(404 112) rotate(-8)">
             <circle r={78} fill="#2f7d4f" stroke={INK} strokeWidth={10} />

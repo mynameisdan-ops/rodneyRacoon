@@ -1,5 +1,13 @@
 import { useState, type ReactNode } from 'react';
-import { HAIR_COLORS, HAIR_STYLES, SKIN_TONES } from '../content/avatar';
+import {
+  DEFAULT_LOOK,
+  EYE_COLORS,
+  HAIR_COLORS,
+  HAIR_STYLES,
+  LOOK_PRESETS,
+  SKIN_TONES,
+} from '../content/avatar';
+import { LookHead } from '../art/hero/LookHead';
 import { DEFAULT_AVATAR } from '../art/hero/avatar';
 import { Hero } from '../art/hero/Hero';
 import { ItemIcon } from '../art/hero/ItemIcon';
@@ -16,7 +24,7 @@ import { ScenePreview } from './ScenePreview';
 
 /**
  * Dev-only page (open with #gallery in a dev build) for checking art at a glance.
- * `#gallery-poses` (or `gear`, `gear-poses`, `icons`, `hair`, `stickers`, `worlds`) shows one
+ * `#gallery-poses` (or `gear`, `gear-poses`, `icons`, `hair`, `look`, `stickers`, `worlds`) shows one
  * section on its own, for screenshots; `#gallery-worlds-1` shows one world's backdrops.
  */
 /** Outfits for the every-pose rows: one row each, so every slot's gear is seen moving. */
@@ -185,6 +193,80 @@ export function ArtGallery({ section }: { section?: string }) {
               ))}
             </div>
           ))}
+        </>
+      )}
+      {show('look') && (
+        <>
+          <h1>The Look (M8): presets, hair styles, parts</h1>
+          <div className="gallery__row">
+            {LOOK_PRESETS.map((look, i) => (
+              <figure key={i}>
+                <Hero
+                  avatar={{
+                    ...look,
+                    shirt: ['#e63946', '#3a86ff', '#2a9d5c', '#ff9f1c', '#6a4c93', '#ff70a6'][i]!,
+                  }}
+                  pose={i % 2 ? 'cheer' : 'idle'}
+                  size={210}
+                  pet={false}
+                />
+                <figcaption>preset {i + 1}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <div className="gallery__row">
+            {HAIR_STYLES.map((hairStyle, i) => (
+              <figure key={hairStyle}>
+                <LookHead
+                  look={{ ...DEFAULT_LOOK, hairStyle, hairColor: HAIR_COLORS[i % 5]!.value }}
+                  size={130}
+                />
+                <figcaption>{hairStyle}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <div className="gallery__row">
+            {EYE_COLORS.map((e) => (
+              <figure key={e.value}>
+                <LookHead look={{ ...DEFAULT_LOOK, eyes: e.value }} size={110} />
+                <figcaption>{e.name}</figcaption>
+              </figure>
+            ))}
+            {(
+              [
+                ['lashes', { lashes: true }],
+                ['freckles', { freckles: true, skin: SKIN_TONES[0].value }],
+                ['glasses', { glasses: true }],
+              ] as const
+            ).map(([name, part]) => (
+              <figure key={name}>
+                <LookHead look={{ ...DEFAULT_LOOK, ...part }} size={110} />
+                <figcaption>{name}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <div className="gallery__row">
+            {(['long', 'ponytail', 'pigtails', 'bob'] as const).map((hairStyle) =>
+              (['happy', 'shout'] as const).map((pose) => (
+                <figure key={hairStyle + pose}>
+                  <Hero
+                    avatar={{
+                      ...DEFAULT_AVATAR,
+                      hairStyle,
+                      lashes: true,
+                      gear: { hat: 'explorer-hat' },
+                    }}
+                    pose={pose === 'happy' ? 'run' : 'jump'}
+                    expression={pose}
+                    size={150}
+                    wind={pose === 'shout' ? 0.8 : 0}
+                    pet={false}
+                  />
+                  <figcaption>{hairStyle}, hat</figcaption>
+                </figure>
+              )),
+            )}
+          </div>
         </>
       )}
       {show('hair') && (

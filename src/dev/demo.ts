@@ -1,6 +1,7 @@
 import type { Screen } from '../App';
 import type { LwhScreen } from '../games/long-way-home/LongWayHome';
 import type { Profile } from '../games/long-way-home/save';
+import { LOOK_PRESETS } from '../content/avatar';
 import { getLevel } from '../content/levels';
 import { planPage, updateWeakFacts, type Answer, type WeakFact } from '../game/adaptive';
 import { CONFIG } from '../game/config';
@@ -107,6 +108,7 @@ const SAM: DemoProfile = {
   id: 'demo-sam',
   name: 'Sam',
   color: '#3a86ff',
+  look: LOOK_PRESETS[0]!,
   age: 9,
   ...history([12, 13, 13, 14, 15, 16, 17, 18, 18, 19, 20, 20], 9),
   progress: passed(19),
@@ -121,6 +123,7 @@ const AVA: DemoProfile = {
   id: 'demo-ava',
   name: 'Ava',
   color: '#ff70a6',
+  look: LOOK_PRESETS[1]!,
   age: 6,
   progress: passed(3),
   coins: 45,
