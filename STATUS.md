@@ -1,6 +1,6 @@
 # Status: Mr. Rodgers' Neighborhood (rodneyRacoon)
 
-Last updated: Dec 18, 2026 (M15, the Hometown Fair, and M8, the Look picker, merged).
+Last updated: Dec 19, 2026 (M15 and M8 merged Dec 18; lint skips `.claude`).
 History: `docs/decisions.md`.
 
 ## Goals
@@ -58,7 +58,8 @@ rewards, audio and parent settings. (Met Dec 18; what's left is play-testing and
 ## Handoff
 
 - Nothing in flight: `main` is at the wrap-up commit, pushed. On the user's PC, `handover.md` is
-  the user's own old file (out of date; leave it), and the main checkout needs a `git pull`.
+  the user's own old file (out of date; leave it). Lint ignores `.claude`, so leftover
+  session worktrees there don't break `npm run check`.
 - Gotchas: in a worktree the dev server can't load the bundled font (a harmless 403); run
   `npx prettier --write` on the files you changed only, since some files in `src/` aren't
   formatted and a folder-wide run reformats them.

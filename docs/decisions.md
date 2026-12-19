@@ -142,3 +142,9 @@ settings) `docs/archive/decisions-2026-11.md` (Nov 6–13, 2026: Pages, the bloc
   warning). STATUS rewritten as a short snapshot; what still needs the kids is listed there.
 - Gotcha recorded in `CLAUDE.md`: format only changed files; a folder-wide Prettier run twice
   reformatted untouched files this session (reverted both times).
+
+## 2026-12-19: Lint skips `.claude`
+
+- `npm run check` failed: ESLint scanned session worktrees under `.claude/worktrees/` (955
+  errors, none in `src/`). `eslint.config.js` now ignores `.claude`. The merged `story-opening`
+  worktree was removed; the M15 one was kept (it had uncommitted work, since merged).
