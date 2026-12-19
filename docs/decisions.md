@@ -134,3 +134,11 @@ settings) `docs/archive/decisions-2026-11.md` (Nov 6–13, 2026: Pages, the bloc
 - `#gallery-look-hats` (`LookHead` takes a `hat`) draws all 14 shop hats on all 8 hair styles. All
   112 look right: the tucked hats hide the top of the ponytail and its tie, and the long styles
   hang below every brim. No drawing changes needed.
+
+## 2026-12-18: Wrap-up: M8 and M15 merged, M10 done
+
+- M10 marked done: the Dec 18 install and play-test on the PC and the tablet was what it waited on.
+- `heroSpecs` moved to `art/hero/avatar.ts` (exported from `Hero.tsx` it added a fast-refresh lint
+  warning). STATUS rewritten as a short snapshot; what still needs the kids is listed there.
+- Gotcha recorded in `CLAUDE.md`: format only changed files; a folder-wide Prettier run twice
+  reformatted untouched files this session (reverted both times).

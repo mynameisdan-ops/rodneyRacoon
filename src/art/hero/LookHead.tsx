@@ -3,7 +3,8 @@ import type { Look } from '../../content/avatar';
 import { wornItem } from '../../content/shop';
 import { BODY } from './body';
 import type { Expression } from './expressions';
-import { Head, heroSpecs } from './Hero';
+import { heroSpecs } from './avatar';
+import { Head } from './Hero';
 
 interface Props {
   look: Pick<Look, 'skin' | 'hairStyle' | 'hairColor' | 'eyes' | 'lashes' | 'freckles' | 'glasses'>;

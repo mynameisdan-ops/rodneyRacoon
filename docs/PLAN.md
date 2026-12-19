@@ -1,7 +1,7 @@
 # Project Plan: "The Long Way Home"
 
-Last updated Dec 18, 2026 (the names are final, the twister opening and a fractions world after
-level 40 decided, and M15's design written: the Hometown Fair, §3a; the game is the first of a suite, `src/suite/CLAUDE.md`). The forward plan: design, milestones with their status, and open
+Last updated Dec 18, 2026 (M15, the Hometown Fair, §3a, and M8, the Look picker, §5, built and
+merged; M10 done after the tablet play-test; the game is the first of a suite, `src/suite/CLAUDE.md`). The forward plan: design, milestones with their status, and open
 questions. Update it when a design decision changes or a milestone moves. Current state:
 `STATUS.md`. History: `docs/decisions.md` (older entries in `docs/archive/`). Where code lives
 and how to extend it: `CLAUDE.md` and the area guides it lists.
@@ -325,7 +325,7 @@ branch, ⬜ not started.
 | M7b | Saturday-morning cartoon look: style test (approved) → the new hero and animation beats (Phase B) → each world's backdrop, obstacles, chaser and scenes repainted (Phase C) → the UI to match (D) → the tablet check (E) | The game looks and moves like a cartoon | ✅ (Phase E, the tablet check, moved to M10's tablet testing at the user's request) |
 | M8 | A Look picker of drawn parts (no photos), a new save version | Kids make a hero that looks like them | ✅ (built Dec 18 on `m8-look-picker`; parts approved and merged Dec 18) |
 | M9 | Audio: synthesized SFX and music loops, the map's speaker button, save v6 | Sound on | ✅ |
-| M10 | Settings and stats (with the unlock switch), PWA polish (PNG icons 192/512, Pages `base` path), final deploy, tablet testing (including M7b's: scene frame rate and the first-frame hitch) | Installed on PC and tablet | 🟡 Settings, stats and PWA polish merged (Oct 3); deployed to GitHub Pages (public repo, Nov 6); the tablet test is the user's |
+| M10 | Settings and stats (with the unlock switch), PWA polish (PNG icons 192/512, Pages `base` path), final deploy, tablet testing (including M7b's: scene frame rate and the first-frame hitch) | Installed on PC and tablet | ✅ Settings, stats and PWA polish merged (Oct 3); deployed to GitHub Pages (public repo, Nov 6); installed and play-tested on the PC and the tablet (Dec 18) |
 | M11 | The suite: main menu, game contract, shared players, wallet, shop and math stats, save v10 | The Long Way Home opens from a menu tile | ✅ (built on `claude/project-thread-fd3ej7`, Dec 2) |
 | M12 | Crunchy Numbers: the grid math game (rules for ages 6–12, critters, why cards, parent tabs) | A child clears boards from the menu's second tile | ✅ (built on `claude/project-thread-skxxv2`, Dec 2) |
 | M13 | Western Wagons: the 1849 trail game (store math, rivers, hunting, sourced history) | A child drives the wagon to Oregon from the menu's third tile | ✅ (built on `claude/project-thread-mqywm6`, Dec 2) |

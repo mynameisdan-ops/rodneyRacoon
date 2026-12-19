@@ -2,7 +2,7 @@ import { memo, useId } from 'react';
 import type { HairStyle, Look } from '../../content/avatar';
 import { wornItem, type ShopItem } from '../../content/shop';
 import { INK, ink, shade, tint } from '../style';
-import type { AvatarConfig } from './avatar';
+import { heroSpecs, type AvatarConfig } from './avatar';
 import { BODY, capeColor, CX, type BodyDef } from './body';
 import { POSE_EXPRESSION, type Expression } from './expressions';
 import { Boot, Cape, Hat, Pack, Pet, Specs } from './gear';
@@ -40,22 +40,6 @@ export type FaceLook = Pick<
   Look,
   'skin' | 'hairStyle' | 'hairColor' | 'eyes' | 'lashes' | 'freckles'
 >;
-
-/** Their own glasses (M8): thin dark round frames, drawn like the shop's round specs. */
-const OWN_GLASSES: SpecsItem = {
-  id: 'own-glasses',
-  slot: 'specs',
-  art: 'round',
-  name: 'Glasses',
-  price: 0,
-  color: '#3a2e3e',
-  accent: '#d8ecff',
-};
-
-/** What sits on his nose: shop specs when worn, else his own glasses, if he has them. */
-export function heroSpecs(avatar: Pick<AvatarConfig, 'gear' | 'glasses'>): SpecsItem | undefined {
-  return wornItem(avatar.gear, 'specs') ?? (avatar.glasses ? OWN_GLASSES : undefined);
-}
 
 interface Props {
   avatar: AvatarConfig;

@@ -107,7 +107,9 @@ strip by itself; `#moments-1-4` is the sticker contact sheet (details in `src/ar
   crawl): screenshot `#scene-N-ms` or `#gallery-<section>` frames with headless Chrome instead.
   The dev server sometimes misses edits made by tools: `touch` the file. On Windows, long Bash
   heredocs fail (run a script file instead), and Python must open files with `encoding='utf-8'`
-  and `newline=''` (the files contain −, × and ÷; CRLF otherwise).
+  and `newline=''` (the files contain −, × and ÷; CRLF otherwise). Run `npx prettier --write`
+  on the files you changed only: some files in `src/` aren't formatted, and a folder-wide run
+  rewrites them (one rewrote 3,200 lines of Magpie's photo credits).
 
 ## Before ending a session
 

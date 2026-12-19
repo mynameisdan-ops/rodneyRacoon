@@ -5,7 +5,8 @@ import { INK, shade, tint } from '../style';
 import type { AvatarConfig } from './avatar';
 import { BODY } from './body';
 import type { Expression } from './expressions';
-import { Head, heroSpecs } from './Hero';
+import { heroSpecs } from './avatar';
+import { Head } from './Hero';
 import './CutIn.css';
 
 /*
