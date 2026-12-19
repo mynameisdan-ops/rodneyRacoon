@@ -24,7 +24,7 @@ import { ScenePreview } from './ScenePreview';
 
 /**
  * Dev-only page (open with #gallery in a dev build) for checking art at a glance.
- * `#gallery-poses` (or `gear`, `gear-poses`, `icons`, `hair`, `look`, `stickers`, `worlds`) shows one
+ * `#gallery-poses` (or `gear`, `gear-poses`, `icons`, `hair`, `look`, `look-hats`, `stickers`, `worlds`) shows one
  * section on its own, for screenshots; `#gallery-worlds-1` shows one world's backdrops.
  */
 /** Outfits for the every-pose rows: one row each, so every slot's gear is seen moving. */
@@ -267,6 +267,28 @@ export function ArtGallery({ section }: { section?: string }) {
               )),
             )}
           </div>
+        </>
+      )}
+      {show('look-hats') && (
+        <>
+          <h1>Every hat on every hair style</h1>
+          {SHOP_ITEMS.filter((i) => i.slot === 'hat').map((hat) => (
+            <div key={hat.id} className="gallery__row">
+              {HAIR_STYLES.map((hairStyle, i) => (
+                <figure key={hairStyle}>
+                  <LookHead
+                    look={{ ...DEFAULT_LOOK, hairStyle, hairColor: HAIR_COLORS[i % 5]!.value }}
+                    hat={hat.id}
+                    crop="hat"
+                    size={120}
+                  />
+                  <figcaption>
+                    {hat.art}, {hairStyle}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          ))}
         </>
       )}
       {show('hair') && (

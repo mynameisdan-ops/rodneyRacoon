@@ -76,8 +76,8 @@ are playable with rewards, audio and parent settings.
   editor builds the hero from drawn parts (8 hair styles, skin, hair and eye colors, lashes,
   freckles, glasses, pants, shoes) with icon tabs and picture buttons, starting from 6 unnamed
   presets; save v11 adds `Player.look` (older players keep the hero they had). Needs a try with
-  the kids: can they find their own look, and do the new hair styles hold up under hats and in
-  the cut scenes?
+  the kids: can they find their own look, and does long hair hold up in the cut scenes? (Every
+  hat on every hair style checked out in `#gallery-look-hats`.)
 - **Checks:** 805 unit tests, lint and build pass; CI runs them on every push.
 - **Live:** https://mynameisdan-ops.github.io/rodneyRacoon/ (public repo, Pages Source: GitHub
   Actions, since Nov 6). Every push to `main` deploys. The game, manifest, service worker and

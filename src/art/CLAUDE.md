@@ -81,7 +81,8 @@ sticker moments. Obstacles: `obstacles/CLAUDE.md`.
 - `#gallery` shows everything; `#gallery-<section>` shows one section small enough for a 1280×800
   shot: `gear`, `poses`, `icons`, `gear-poses`, `hair`, `stickers`, `scenes`, `worlds`.
   `#gallery-worlds-1` shows World 1's backdrop as the scene, the map and the page strip draw it.
-  `#gallery-look` shows the Look's presets, hair styles and parts.
+  `#gallery-look` shows the Look's presets, hair styles and parts; `#gallery-look-hats` puts
+  every shop hat on every hair style (check it after adding a hat or a hair style).
 - `#scene-12` opens level 12's scene in the scrubber; `#scene-12-2600` is its frame at 2.6s of
   real time, without controls.
 - `#strip` plays a page of answers on the page strip; `#strip-combo-300` holds one moment

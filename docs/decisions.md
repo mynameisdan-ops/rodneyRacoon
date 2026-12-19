@@ -128,3 +128,9 @@ settings) `docs/archive/decisions-2026-11.md` (Nov 6–13, 2026: Pages, the bloc
   bangs hide them at button size); smiles stay with the expressions.
 - The picker: icon tabs (no reading) over picture buttons drawn by `LookHead`; age is a tab for a
   new player. The parent approved the parts in `#gallery-look` (PLAN §5), and it merged.
+
+## 2026-12-18: Every hat on every hair style
+
+- `#gallery-look-hats` (`LookHead` takes a `hat`) draws all 14 shop hats on all 8 hair styles. All
+  112 look right: the tucked hats hide the top of the ponytail and its tie, and the long styles
+  hang below every brim. No drawing changes needed.
