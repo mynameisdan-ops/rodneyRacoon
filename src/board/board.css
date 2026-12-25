@@ -1,0 +1,372 @@
+/*
+ * The board games (chess and checkers), in design units on the 1280×800 stage: seats down the
+ * left, the board in the middle, buttons down the right. `bg--chess` and `bg--checkers` set the
+ * colors of the board and the table.
+ */
+.bg--chess {
+  --bg-light: #f6e6bd;
+  --bg-dark: #7fae78;
+  --bg-table: #3f7f94;
+  --bg-table-2: #37728a;
+}
+.bg--checkers {
+  --bg-light: #f3dcae;
+  --bg-dark: #5b7f5e;
+  --bg-table: #c98a4b;
+  --bg-table-2: #bd7d40;
+}
+
+/* ---- the start screen ---- */
+.bg-title,
+.bg-play {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font-family: var(--font-display);
+}
+.bg-title__bar {
+  position: absolute;
+  top: 24px;
+  left: 28px;
+  right: 28px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.bg-title__name {
+  margin: 0;
+  font-size: 104px;
+  font-weight: 400;
+  line-height: 1;
+  color: #ffd23f;
+  -webkit-text-stroke: 12px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0 9px 0 var(--ink);
+  transform: rotate(-2deg);
+}
+.bg-title__cards {
+  position: absolute;
+  top: 180px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+}
+.bg-card {
+  width: 430px;
+  height: 400px;
+  padding: 24px;
+  border: 5px solid var(--ink);
+  border-radius: 36px;
+  background: var(--lit-top) var(--chip);
+  box-shadow: 0 9px 0 var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 48px;
+}
+.bg-card:active {
+  transform: translateY(5px);
+  box-shadow: 0 4px 0 var(--ink);
+}
+.bg-card__art {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bg-title__continue {
+  position: absolute;
+  bottom: 70px;
+  left: 0;
+  right: 0;
+  width: 400px;
+  margin: 0 auto;
+}
+
+/* ---- the table ---- */
+.bg-play {
+  background:
+    radial-gradient(ellipse 70% 90% at 50% 45%, rgba(255, 255, 255, 0.22), rgba(20, 10, 30, 0.28)),
+    repeating-linear-gradient(90deg, var(--bg-table) 0 120px, var(--bg-table-2) 120px 240px);
+}
+.bg-frame {
+  position: absolute;
+  left: 270px;
+  top: 30px;
+  padding: 14px;
+  border: 4px solid var(--ink);
+  border-radius: 22px;
+  background: linear-gradient(#8a5a34, #6d4326);
+  box-shadow: 0 9px 0 var(--ink);
+}
+.bg-board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(8, 88px);
+  grid-auto-rows: 88px;
+  outline: 3px solid var(--ink);
+  touch-action: none;
+}
+.bg-square {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: var(--bg-light);
+  touch-action: none;
+}
+.bg-square--dark {
+  background: var(--bg-dark);
+}
+.bg-square--trail {
+  background: #f2cf63;
+}
+.bg-square--dark.bg-square--trail {
+  background: #d3b04a;
+}
+.bg-square--selected {
+  background: #ffe27a !important;
+}
+.bg-square:focus-visible {
+  outline: 6px solid #3a86ff;
+  outline-offset: -6px;
+  z-index: 1;
+}
+/* A dot where a piece can go; a ring round a piece it can take. */
+.bg-square--target::after,
+.bg-square--take::after {
+  content: '';
+  position: absolute;
+  inset: 29px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: #ffd23f;
+}
+.bg-square--take::after {
+  inset: 2px;
+  border: 8px solid #e8743b;
+  background: none;
+}
+/* Pulses are opacity only, so they stay smooth on the tablet. */
+.bg-square--mover::before,
+.bg-square--danger::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 8px #ffd23f;
+  animation: bg-pulse 0.7s ease-in-out infinite alternate;
+}
+.bg-square--danger::before {
+  background: #ef5a4c;
+  box-shadow: none;
+}
+@keyframes bg-pulse {
+  from {
+    opacity: 0.45;
+  }
+}
+
+.bg-piece {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  transition: transform 240ms cubic-bezier(0.3, 0.8, 0.4, 1);
+}
+.bg-piece--top {
+  z-index: 2;
+}
+.bg-piece__art {
+  transition: transform 100ms;
+}
+.bg-piece__art--up {
+  transform: translateY(-7px) scale(1.1);
+}
+.bg-piece__art--shake {
+  animation: bg-shake 0.35s;
+}
+@keyframes bg-shake {
+  25%,
+  75% {
+    transform: translateX(-7px);
+  }
+  50% {
+    transform: translateX(7px);
+  }
+}
+.bg-piece svg,
+.bg-seat svg,
+.bg-card svg,
+.bg-choice svg,
+.bg-end svg {
+  display: block;
+}
+
+/* ---- which piece a pawn becomes ---- */
+.bg-choice {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: 16px;
+  background: rgba(26, 18, 32, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+.bg-choice__piece {
+  width: 150px;
+  height: 160px;
+  border: 4px solid var(--ink);
+  border-radius: 26px;
+  background: var(--chip);
+  box-shadow: 0 7px 0 var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---- the seats ---- */
+.bg-seats {
+  position: absolute;
+  left: 20px;
+  top: 30px;
+  bottom: 30px;
+  width: 226px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.bg-seat {
+  height: 290px;
+  padding: 12px;
+  border: 4px solid var(--ink);
+  border-radius: 26px;
+  background: rgba(255, 248, 232, 0.72);
+  display: flex;
+  flex-direction: column;
+}
+.bg-seat--on {
+  background: #ffe27a;
+  box-shadow: 0 0 0 7px #fff8e8;
+}
+.bg-seat__who {
+  height: 108px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bg-seat__name {
+  font-size: 32px;
+}
+.bg-seat__taken {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+}
+.bg-seat__taken > span {
+  width: 27px;
+  height: 36px;
+}
+.bg-seat__turn {
+  height: 38px;
+  font-size: 30px;
+  text-align: center;
+}
+.bg-say {
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bg-say__pop {
+  font-size: 46px;
+  color: #ffd23f;
+  -webkit-text-stroke: 9px var(--ink);
+  paint-order: stroke fill;
+  animation: title-pop 420ms cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+
+/* ---- the buttons ---- */
+.bg-tools {
+  position: absolute;
+  right: 36px;
+  top: 30px;
+  bottom: 30px;
+  width: 190px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+.bg-tools .icon-button {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.bg-tools__gap {
+  flex: 1;
+}
+.bg-tools .bg-tools__undo {
+  width: 110px;
+  height: 100px;
+}
+.bg-tools__again {
+  min-width: 0;
+  width: 190px;
+  padding: 0;
+}
+
+/* ---- the end of a game ---- */
+.bg-end {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: rgba(26, 18, 32, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bg-end__card {
+  width: 760px;
+  padding: 34px 40px 40px;
+  border: 5px solid var(--ink);
+  border-radius: 40px;
+  background: var(--chip);
+  box-shadow: 0 10px 0 var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.bg-end__title {
+  margin: 0;
+  font-size: 68px;
+  font-weight: 400;
+  text-align: center;
+  color: #ffd23f;
+  -webkit-text-stroke: 11px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0 7px 0 var(--ink);
+}
+.bg-end__cast {
+  min-height: 190px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 20px;
+}
+.bg-end__who {
+  margin: 0;
+  font-size: 38px;
+}
+.bg-end__buttons {
+  display: flex;
+  gap: 24px;
+  margin-top: 8px;
+}

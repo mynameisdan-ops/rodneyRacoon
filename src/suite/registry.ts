@@ -1,3 +1,5 @@
+import { checkers } from '../games/checkers';
+import { chess } from '../games/chess';
 import { crunchyNumbers } from '../games/crunchy-numbers';
 import { libraryAfterDark } from '../games/library-after-dark';
 import { longWayHome } from '../games/long-way-home';
@@ -17,6 +19,8 @@ export const GAMES: readonly AnyGame[] = [
   westernWagons,
   magpieMap,
   libraryAfterDark,
+  chess,
+  checkers,
 ];
 
 export function getGame(id: string): AnyGame | undefined {

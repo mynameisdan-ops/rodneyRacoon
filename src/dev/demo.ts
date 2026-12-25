@@ -31,6 +31,8 @@ import { DEFAULT_AUDIO, migrate } from '../state/schema';
  *   #demo/magpie  #demo/magpie/europe/2 (Magpie on the Map: the Bureau, a region's case)
  *   #demo/library  #demo/library/intro  #demo/library/play  #demo/library/read  #demo/library/album
  *     #demo/library/caught  #demo/library/midnight  (Library After Dark; add /easy, /medium or /hard)
+ *   #demo/chess  #demo/chess/play  #demo/chess/play/f2f3,e7e5,g2g4 (after those moves), and the
+ *     same for #demo/checkers
  *   #demo/page/12/blocks, #demo/page/3/mix, #demo/page/3/mix+blocks (Sam with those settings on)
  *   #demo/opening (the story opening, as the map's replay button plays it), #demo/map/1/new (Sam
  *     with nothing played: level 1 starts with the opening)
@@ -224,6 +226,14 @@ function screenFor(hash: string, sam: Profile): Screen {
         ? { name: 'game', id: 'library-after-dark', devStart: { screen: parts[0], difficulty } }
         : { name: 'game', id: 'library-after-dark' };
     }
+    case 'chess':
+    case 'checkers':
+      // #demo/chess (its start screen), #demo/chess/play, #demo/chess/play/e2e4,e7e5 (after moves).
+      return {
+        name: 'game',
+        id: name,
+        devStart: arg ? { moves: hash.split('/')[3]?.split(',').filter(Boolean) ?? [] } : undefined,
+      };
     default:
       return { name: 'menu' };
   }

@@ -17,7 +17,8 @@ export type SongId =
   | 'crunchy'
   | 'wagons'
   | 'magpie'
-  | 'library';
+  | 'library'
+  | 'board';
 export type StingId = 'win' | 'retry' | 'world' | 'home';
 
 // prettier-ignore
@@ -174,6 +175,20 @@ export const SONGS: Record<SongId, Song> = {
       B: {
         chords: 'Bb | F | Gm | A',
         lead: 'F5 . D5 . Bb4 - - . | A4 . C5 . F5 - - . | G5 . Bb5 . A5 . G5 . | E5 - - - A4 - - .',
+      },
+    },
+  },
+  // Chess and checkers: a slow, thoughtful stroll in F that leaves room to think.
+  board: {
+    bpm: 84, form: 'AABA', lead: 'flute', bass: 'rootFifth', arp: 'none', drums: 'none',
+    sections: {
+      A: {
+        chords: 'F | Dm | Bb | C',
+        lead: 'C5 - . A4 C5 - F5 - | A5 - . F5 D5 - - . | D5 - . F5 Bb5 - A5 - | G5 - - - . . C5 .',
+      },
+      B: {
+        chords: 'Bb | F | Gm | C',
+        lead: 'D5 - F5 - Bb5 - . . | A5 - F5 - C5 - . . | Bb4 - D5 - G5 - F5 - | E5 - - - C5 - . .',
       },
     },
   },
