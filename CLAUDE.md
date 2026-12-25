@@ -13,7 +13,7 @@ each right answer moves the hero along the trail, and each passed page ends in a
   Older entries are in `docs/archive/` (grep it for the history of a decision).
 - `docs/feedback.md`: play-test notes waiting to be handled.
 - Area guides: `src/game/`, `src/content/`, `src/content/cutscenes/`, `src/art/`,
-  `src/art/obstacles/`, `src/audio/`, `src/screens/`, `src/state/` and `src/suite/` each have a `CLAUDE.md`
+  `src/art/obstacles/`, `src/audio/`, `src/board/`, `src/screens/`, `src/state/` and `src/suite/` each have a `CLAUDE.md`
   with that area's rules and step-by-step recipes (add a skill, level, world, obstacle, shop item,
   sound, screen, save field). They load when you read files there; read one directly when planning work in an area.
 - Skip `package-lock.json` (use `npm ls <pkg>`), `dist/` and `node_modules/`.
@@ -43,7 +43,7 @@ npm run icons      # redraw the PNG icons in public/ from #icon-… (needs the d
 
 Dev-only pages: `#demo/<screen>` opens any screen with made-up players in memory (list in
 `src/screens/CLAUDE.md`; `#demo/magpie/europe/2` opens a Magpie on the Map case, `#demo/library/play`
-Library After Dark's halls); `#gallery` (or one section, e.g. `#gallery-gear`) shows all the art;
+Library After Dark's halls; `#demo/chess/easy` and `#demo/checkers/play` a board game); `#gallery` (or one section, e.g. `#gallery-gear`) shows all the art;
 `#scene-12` scrubs a level's scene and `#scene-12-2600` shows one frame (`#scene-opening`,
 `#scene-opening-6000`: the story opening; `#demo/opening` plays it in the game); `#strip` plays the page
 strip by itself; `#moments-1-4` is the sticker contact sheet (details in `src/art/CLAUDE.md`);
@@ -58,6 +58,7 @@ strip by itself; `#moments-1-4` is the sticker contact sheet (details in `src/ar
 | `src/App.tsx`, `src/main.tsx` | The suite's router (a `Screen` union, no URL routing) and `GameHost`; entry and dev pages |
 | `src/suite/` | The suite shell: the game contract and registry, main menu, shared math stats (add a game: its `CLAUDE.md`) |
 | `src/games/<id>/` | One folder per game: its definition, root component, save and parent tabs. A Long Way Home's screens, logic and art still live in the folders below |
+| `src/board/` | The board-game kit chess and checkers share: match, screens, saves, the computer opponent (a worker) |
 | `src/pwa.ts`, `vite.config.ts`, `public/` | Install prompt, the PWA manifest and service worker, icons |
 | `src/game/` | Pure logic: problems, adaptive difficulty, scoring, coins, shop, progress, stats, `config.ts` |
 | `src/content/` | Data: levels, skills, stickers, shop items, music, scene sounds; `cutscenes/` has a script file per world |

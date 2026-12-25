@@ -2,16 +2,18 @@ import { useMemo, useState } from 'react';
 import { playSfx } from '../audio/engine';
 import { useMusic } from '../audio/hooks';
 import type { GameProps } from '../suite/contract';
+import type { Level } from './config';
 import type { BoardKit } from './kit';
 import { newMatch, replay, type Match } from './match';
 import { PlayScreen } from './PlayScreen';
-import type { BoardSave } from './save';
+import { afterMove, gameCoins, type BoardSave, type Foe } from './save';
 import { TitleScreen } from './TitleScreen';
 import './board.css';
 
-/** Dev-only (`#demo/chess/...`): open a game after these moves. */
+/** Dev-only (`#demo/chess/...`): open a game after these moves, against Rodney if `level` is set. */
 export interface BoardDevStart {
   moves: string[];
+  level?: Level;
 }
 
 interface Props<P> extends GameProps<BoardSave> {
@@ -19,20 +21,25 @@ interface Props<P> extends GameProps<BoardSave> {
   devStart?: BoardDevStart;
 }
 
+interface Game<P> {
+  /** Counts up, so each game starts fresh. */
+  n: number;
+  start: Match<P>;
+  foe: Foe;
+}
+
 /** A whole board game: the start screen and the board. Chess and checkers are each a `kit`. */
-export function BoardGame<P>({
-  kit,
-  save,
-  update,
-  muted,
-  setMuted,
-  saveFailed,
-  exit,
-  devStart,
-}: Props<P>) {
-  const [game, setGame] = useState<{ n: number; start: Match<P> } | null>(() =>
-    devStart ? { n: 0, start: replay(kit.rules, devStart.moves) ?? newMatch(kit.rules) } : null,
-  );
+export function BoardGame<P>({ kit, devStart, ...props }: Props<P>) {
+  const { player, save, update, earn, muted, setMuted } = props;
+  const [game, setGame] = useState<Game<P> | null>(() => {
+    if (!devStart) return null;
+    const { moves, level } = devStart;
+    return {
+      n: 0,
+      start: replay(kit.rules, moves) ?? newMatch(kit.rules),
+      foe: level ? { level, side: 0 } : null,
+    };
+  });
   useMusic(kit.song, game ? 'quiet' : 'groove');
   const { current } = save;
   // A saved game these rules can't follow (a damaged save) isn't offered.
@@ -41,40 +48,38 @@ export function BoardGame<P>({
     [current, game, kit],
   );
 
-  const begin = (start: Match<P>) => {
+  const begin = (start: Match<P>, foe: Foe) => {
     playSfx('go');
-    setGame({ n: (game?.n ?? 0) + 1, start });
+    setGame({ n: (game?.n ?? 0) + 1, start, foe });
   };
-
-  const changed = (match: Match<P>) =>
-    update((s) =>
-      match.outcome
-        ? { ...s, friendGames: s.friendGames + 1, current: null }
-        : { ...s, current: { moves: [...match.moves] } },
-    );
 
   if (!game)
     return (
       <TitleScreen
+        {...props}
         kit={kit}
-        canContinue={saved !== null}
-        muted={muted}
-        saveFailed={saveFailed}
-        setMuted={setMuted}
-        onContinue={() => saved && begin(saved)}
-        onFriend={() => begin(newMatch(kit.rules))}
-        exit={exit}
+        onContinue={saved && (() => begin(saved, current!.foe))}
+        onPlay={(foe) => {
+          if (foe) update((s) => ({ ...s, side: foe.side }));
+          begin(newMatch(kit.rules), foe);
+        }}
       />
     );
+  const { foe } = game;
   return (
     <PlayScreen
       key={game.n}
       kit={kit}
+      player={player}
+      foe={foe}
       start={game.start}
       muted={muted}
       setMuted={setMuted}
-      onChange={changed}
-      onAgain={() => begin(newMatch(kit.rules))}
+      onChange={(match) => {
+        update((s) => afterMove(s, foe, match));
+        return earn(gameCoins(foe, match));
+      }}
+      onAgain={() => begin(newMatch(kit.rules), foe)}
       onHome={() => setGame(null)}
     />
   );

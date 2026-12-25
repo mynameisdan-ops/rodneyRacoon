@@ -48,3 +48,16 @@ settings), `docs/archive/decisions-2026-11.md` (Nov 6–13, 2026: Pages, the blo
 - Archived the Dec 18 entries (final names to M15) to `docs/archive/decisions-2026-12-18.md`.
 - Also removed the leftover session worktrees in `.claude/worktrees/` (amazing-wright, whose
   commit was in `main` and held only build output, and an empty interesting-goldberg folder).
+
+## 2026-12-25: Chess and Checkers (M16, `claude/blissful-ritchie-nwb0eo`)
+
+- Asked for: both games, two players first, then a computer opponent. They share a kit,
+  `src/board/`; each game adds only its rules, thinking, pieces and tile. Move generators match the
+  published perft counts.
+- The opponent is Rodney, at Easy, Medium and Hard, picked before each game. He thinks in a worker
+  for at most 1.2 s. In seeded trial games each level beat the one below nearly every time; Easy
+  plays a random move a third of the time or more, so a beginner can win.
+- American checkers rules: jumps must be taken. Ties (repetition, quiet moves) are called alone.
+- Coins only against Rodney (with a friend only one child would get them); a star per level beaten.
+- The menu now has three smaller tiles a row, or the new games would sit out of sight below the
+  fold; the Settings tabs wrap. One new theme, `board`.

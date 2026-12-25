@@ -1,7 +1,7 @@
 import { defineBoardGame } from '../../board/define';
 import { ChessTile } from './Tile';
 
-/** Chess: two players on one device. */
+/** Chess: with a friend on one device, or against Rodney. */
 export const chess = defineBoardGame({
   id: 'chess',
   title: 'Chess',

@@ -3,10 +3,14 @@ import type { BoardKit } from '../../../board/kit';
 import type { BoardSave } from '../../../board/save';
 import type { GameProps } from '../../../suite/contract';
 import { ChessPiece } from '../art/ChessPiece';
+import { chessBrain } from '../logic/brain';
 import { chessRules, type ChessPos } from '../logic/rules';
 
 const kit: BoardKit<ChessPos> = {
   rules: chessRules,
+  brain: chessBrain,
+  makeWorker: () =>
+    new Worker(new URL('../logic/brain.worker.ts', import.meta.url), { type: 'module' }),
   title: 'Chess',
   theme: 'chess',
   song: 'board',

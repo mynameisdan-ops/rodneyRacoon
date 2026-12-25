@@ -31,7 +31,8 @@ The router is `src/App.tsx` (`Screen`: players, editPlayer, settings, menu, shop
    `onShellPause` in `src/ui/leaveMenu.ts`). It plays
    sound through `src/audio/engine.ts`; the shell applies volumes and mute.
 4. Games never import each other or the shell's screens. Shared pieces: `src/ui/`,
-   `src/audio/engine.ts`, `src/art/hero/`, `src/art/style.ts`, `src/game/rng.ts`.
+   `src/audio/engine.ts`, `src/art/hero/`, `src/art/style.ts`, `src/game/rng.ts`, and for a
+   two-sided board game `src/board/` (its `CLAUDE.md` has the recipe).
 
 A game's save changes need no suite version bump: bump the game's own `save.version` and teach
 its `migrate` the old shape. A save from a newer game version blocks loading (never overwritten).

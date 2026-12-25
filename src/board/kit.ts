@@ -1,10 +1,14 @@
 import type { ComponentType } from 'react';
 import type { SongId } from '../content/music';
+import type { Brain } from './brain';
 import type { BoardRules, Piece } from './rules';
 
 /** Everything the shared screens need to know about one board game. */
 export interface BoardKit<P> {
   rules: BoardRules<P>;
+  /** How the computer plays it, and a worker that thinks with it (`serveBrain`). */
+  brain: Brain<P>;
+  makeWorker(): Worker;
   title: string;
   /** Styles the board: `bg--<theme>` in `board.css`. */
   theme: 'chess' | 'checkers';

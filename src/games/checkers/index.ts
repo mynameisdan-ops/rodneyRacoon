@@ -1,7 +1,7 @@
 import { defineBoardGame } from '../../board/define';
 import { CheckersTile } from './Tile';
 
-/** Checkers: two players on one device. */
+/** Checkers: with a friend on one device, or against Rodney. */
 export const checkers = defineBoardGame({
   id: 'checkers',
   title: 'Checkers',

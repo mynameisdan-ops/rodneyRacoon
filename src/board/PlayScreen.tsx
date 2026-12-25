@@ -1,11 +1,20 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { avatarForProfile } from '../art/hero/avatar';
+import { Hero } from '../art/hero/Hero';
+import { Rodney } from '../art/rodney/Rodney';
 import { playSfx, playSting } from '../audio/engine';
+import type { PlayerView } from '../suite/contract';
 import { MenuButton } from '../ui/MenuButton';
 import { HomeIcon, SpeakerIcon } from '../ui/icons';
 import { Board } from './Board';
+import { openOpponent, type Opponent } from './brain';
+import { BOARD } from './config';
+import { EndCard } from './EndCard';
 import type { BoardKit } from './kit';
 import { advance, openMoves, replay, tap, targets, type Match } from './match';
-import { other, type Move, type Side } from './rules';
+import { moveKey, other, type Move, type Side } from './rules';
+import type { Foe } from './save';
+import { Seat } from './Seat';
 import { FlipIcon, UndoIcon } from './icons';
 
 /** Between the jumps of a chain, and before the card at the end of a game. */
@@ -14,11 +23,13 @@ const END_CARD_MS = 1100;
 
 interface Props<P> {
   kit: BoardKit<P>;
+  player: PlayerView;
+  foe: Foe;
   start: Match<P>;
   muted: boolean;
   setMuted(muted: boolean): void;
-  /** Called after every move and every undo. */
-  onChange(match: Match<P>): void;
+  /** Called after every move and every undo; returns the coins earned, at the end of a game. */
+  onChange(match: Match<P>): number;
   onAgain(): void;
   onHome(): void;
 }
@@ -33,6 +44,8 @@ interface Held {
 
 export function PlayScreen<P>({
   kit,
+  player,
+  foe,
   start,
   muted,
   setMuted,
@@ -46,21 +59,26 @@ export function PlayScreen<P>({
   /** A move being shown, with the steps of its path already made. */
   const [sliding, setSliding] = useState<{ move: Move; done: number } | null>(null);
   const [choice, setChoice] = useState<Move[] | null>(null);
-  const [flipped, setFlipped] = useState(false);
+  const [flipped, setFlipped] = useState(foe?.side === 1);
   const [shake, setShake] = useState<{ sq: number; n: number } | null>(null);
   const [card, setCard] = useState(false);
+  const [coins, setCoins] = useState(0);
   const { outcome, legal, turn } = match;
+  /** Rodney is to move. */
+  const rodneys = foe !== null && !outcome && turn !== foe.side;
 
   const finish = (move: Move) => {
     const next = advance(rules, match, move);
     setSliding(null);
     setMatch(next);
-    onChange(next);
+    setCoins(onChange(next));
     const grew =
       rules.pieceAt(match.pos, move.from)?.kind !==
       rules.pieceAt(next.pos, move.path[move.path.length - 1]!)?.kind;
-    if (next.outcome) playSting('win');
-    else if (next.danger !== null) playSfx('alert');
+    if (next.outcome) {
+      const { winner } = next.outcome;
+      playSting(foe && winner !== foe.side ? 'retry' : 'win');
+    } else if (next.danger !== null) playSfx('alert');
     else if (grew) playSfx('sparkle');
     else if (move.takes.length > 0) playSfx('impact', { size: 0.4 });
     else playSfx('land', { size: 0.4 });
@@ -83,6 +101,34 @@ export function PlayScreen<P>({
     // `make` only reads the match, which can't change while a move is being shown.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sliding]);
+
+  // Rodney thinks in a worker that lives as long as the game.
+  const opponent = useRef<Opponent | null>(null);
+  const plays = foe !== null;
+  useEffect(() => {
+    if (!plays) return;
+    const o = openOpponent(kit.brain, kit.makeWorker);
+    opponent.current = o;
+    return () => o.close();
+  }, [plays, kit]);
+  useEffect(() => {
+    if (!rodneys) return;
+    let live = true;
+    let timer: ReturnType<typeof setTimeout>;
+    const since = performance.now();
+    void opponent.current!.ask({ moves: match.moves, level: foe.level }).then((key) => {
+      const wait = Math.max(0, BOARD.pauseMs - (performance.now() - since));
+      const move = legal.find((m) => moveKey(m) === key);
+      if (live && move) timer = setTimeout(() => make(move), wait);
+    });
+    return () => {
+      // The move was taken back (or the game left) while he was thinking.
+      live = false;
+      clearTimeout(timer);
+    };
+    // Asked once per position; everything else here follows from the match.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [match]);
 
   useEffect(() => {
     if (!outcome) return;
@@ -107,7 +153,7 @@ export function PlayScreen<P>({
   };
 
   const press = (sq: number) => {
-    if (busy || choice) return;
+    if (busy || rodneys || choice) return;
     if (held && go(held, sq)) return;
     // Half way through a chain of jumps there's no putting the piece down (only undo).
     if (held && held.steps.length > 0) return;
@@ -128,6 +174,10 @@ export function PlayScreen<P>({
     else if (held.again) setHeld(null);
   };
 
+  // Against Rodney, back to the player's own last turn: his answer goes too.
+  let backTo = match.moves.length - 1;
+  if (foe && backTo % 2 !== foe.side) backTo--;
+
   const putDown = () => {
     setHeld(null);
     setChoice(null);
@@ -136,7 +186,7 @@ export function PlayScreen<P>({
   const undo = () => {
     // Half way through a move, only that move is taken back.
     if (choice || (held && held.steps.length > 0)) return putDown();
-    const back = replay(rules, match.moves.slice(0, -1));
+    const back = replay(rules, match.moves.slice(0, backTo));
     if (!back) return;
     putDown();
     setShake(null);
@@ -162,24 +212,24 @@ export function PlayScreen<P>({
           .map((p) => (p.sq === shown!.from ? { ...p, sq: at } : p));
 
   const top: Side = flipped ? 0 : 1;
-  const nameOf = (side: Side) => kit.sides[side];
   const seat = (side: Side) => {
-    const on = !outcome && turn === side;
+    const isRodney = foe !== null && side !== foe.side;
     return (
-      <div className={on ? 'bg-seat bg-seat--on' : 'bg-seat'}>
-        <div className="bg-seat__who">
-          <Piece piece={{ side, kind: kit.crest }} size={84} />
-          <span className="bg-seat__name">{nameOf(side)}</span>
-        </div>
-        <div className="bg-seat__taken">
-          {match.taken[side].map((p, i) => (
-            <span key={i}>
-              <Piece piece={p} size={34} />
-            </span>
-          ))}
-        </div>
-        <div className="bg-seat__turn">{on ? 'Your turn!' : ''}</div>
-      </div>
+      <Seat
+        kit={kit}
+        who={
+          !foe ? (
+            <Piece piece={{ side, kind: kit.crest }} size={84} />
+          ) : isRodney ? (
+            <Rodney size={88} />
+          ) : (
+            <Hero avatar={avatarForProfile(player)} pose="idle" size={106} pet={false} />
+          )
+        }
+        name={!foe ? kit.sides[side] : isRodney ? 'Rodney' : player.name}
+        taken={match.taken[side]}
+        say={outcome || turn !== side ? null : isRodney ? 'Hmm…' : 'Your turn!'}
+      />
     );
   };
 
@@ -193,7 +243,7 @@ export function PlayScreen<P>({
               {kit.dangerText}
             </span>
           )}
-          {!outcome && mustTake && (
+          {!rodneys && !outcome && mustTake && (
             <span key={match.moves.length} className="bg-say__pop">
               {kit.mustTakeText}
             </span>
@@ -210,7 +260,9 @@ export function PlayScreen<P>({
           trail={match.last ? [match.last.from, ...match.last.path] : []}
           selected={at ?? held?.from ?? null}
           targets={held && !choice ? targets(open, held.steps) : new Set()}
-          movers={mustTake && !held && !busy ? new Set(legal.map((m) => m.from)) : new Set()}
+          movers={
+            mustTake && !held && !busy && !rodneys ? new Set(legal.map((m) => m.from)) : new Set()
+          }
           danger={match.danger}
           shake={shake}
           onPress={press}
@@ -265,7 +317,7 @@ export function PlayScreen<P>({
           type="button"
           className="icon-button bg-tools__undo"
           aria-label="Take back a move"
-          disabled={match.moves.length === 0 || busy}
+          disabled={backTo < 0 || busy}
           onClick={undo}
         >
           <UndoIcon size={56} />
@@ -278,33 +330,15 @@ export function PlayScreen<P>({
       </div>
 
       {outcome && card && (
-        <div className="bg-end">
-          <div className="bg-end__card" role="dialog" aria-label="The end">
-            <h2 className="bg-end__title">{kit.endings[outcome.reason]}</h2>
-            <div className="bg-end__cast">
-              {(outcome.winner === null ? ([0, 1] as const) : [outcome.winner]).map((side) => (
-                <Piece key={side} piece={{ side, kind: kit.crest }} size={180} />
-              ))}
-            </div>
-            <p className="bg-end__who">
-              {outcome.winner === null
-                ? 'It’s a tie! Good game!'
-                : `${nameOf(outcome.winner)} wins!`}
-            </p>
-            <div className="bg-end__buttons">
-              <button
-                type="button"
-                className="big-button big-button--quiet"
-                onClick={() => setCard(false)}
-              >
-                See the board
-              </button>
-              <button type="button" className="big-button" onClick={onAgain} autoFocus>
-                Play again ▶
-              </button>
-            </div>
-          </div>
-        </div>
+        <EndCard
+          kit={kit}
+          player={player}
+          foe={foe}
+          outcome={outcome}
+          coins={coins}
+          onLook={() => setCard(false)}
+          onAgain={onAgain}
+        />
       )}
     </div>
   );

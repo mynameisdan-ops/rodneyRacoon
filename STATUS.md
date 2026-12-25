@@ -1,6 +1,6 @@
 # Status: Mr. Rodgers' Neighborhood (rodneyRacoon)
 
-Last updated: Dec 19, 2026 (M15 and M8 merged Dec 18; lint skips `.claude`; merged branches pruned).
+Last updated: Dec 25, 2026 (Chess and Checkers built on `claude/blissful-ritchie-nwb0eo`, not merged).
 History: `docs/decisions.md`.
 
 ## Goals
@@ -21,12 +21,14 @@ rewards, audio and parent settings. (Met Dec 18; what's left is play-testing and
 
 ## Current state
 
-- **Everything is on `main`** and live at https://mynameisdan-ops.github.io/rodneyRacoon/ (every
-  push to `main` deploys). No open PRs; `main` is the only branch, local and on GitHub (the merged
-  ones were deleted Dec 19).
-- **A suite of five games** behind a main menu, sharing players, one wallet, the shop, the hero,
+- **Everything but Chess and Checkers is on `main`** and live at https://mynameisdan-ops.github.io/rodneyRacoon/ (every
+  push to `main` deploys). No open PRs. Chess and Checkers (M16) wait on
+  `claude/blissful-ritchie-nwb0eo`.
+- **A suite of seven games** behind a main menu, sharing players, one wallet, the shop, the hero,
   sound and math stats (save v11): The Long Way Home, Crunchy Numbers, Magpie on the Map, Western
-  Wagons and Library After Dark (each has a `CLAUDE.md` in `src/games/<id>/`).
+  Wagons, Library After Dark, Chess and Checkers (each has a `CLAUDE.md` in `src/games/<id>/`).
+- **Chess and Checkers (M16):** full rules, with a friend on one device or against Rodney at three
+  levels; take-back, a saved game to pick up, a star per level beaten (`src/board/CLAUDE.md`).
 - **The Long Way Home:** M0–M10 built: 40 levels with cut scenes, the twister opening, adaptive
   difficulty, the chaser, rewards, audio, Settings and stats, the × ÷ mix, Blocks, "+ and −
   only", and the Harder and Faster trails after home.
@@ -37,10 +39,12 @@ rewards, audio and parent settings. (Met Dec 18; what's left is play-testing and
   unnamed presets (save v11, `Player.look`). Every hat checked on every hair style
   (`#gallery-look-hats`).
 - **Play-tested Dec 18** on the PC and the tablet (installed from Pages): it went well.
-- **Checks:** 805 unit tests, lint (7 old fast-refresh warnings) and build pass; CI runs them.
+- **Checks:** 847 unit tests, lint (7 old fast-refresh warnings) and build pass; CI runs them.
 
 ## Waiting on a play-test
 
+- Chess and Checkers: can each child beat Easy; is Hard quick enough on the tablet; the menu's
+  smaller tiles (three a row now).
 - The × ÷ mix (30%), the Blocks wait (5 s) and readability on the tablet.
 - The Look picker: can each child find a look that's theirs? Long hair in the cut scenes (wind)
   hasn't been looked at.
@@ -51,15 +55,16 @@ rewards, audio and parent settings. (Met Dec 18; what's left is play-testing and
 
 ## Next steps
 
-1. Play with the kids: each builds their look (✎ on the players screen), and the 9-year-old plays
+1. Try Chess and Checkers on the tablet, then merge the branch to `main` (which deploys it).
+2. Play with the kids: each builds their look (✎ on the players screen), and the 9-year-old plays
    the Hometown Fair. Note what they say in `docs/feedback.md`.
-2. Work through `docs/feedback.md` (one branch per batch, as before).
-3. Swap the menu's raccoon stand-in (`src/suite/Host.tsx`) for Rodney's art.
+3. Work through `docs/feedback.md` (one branch per batch, as before).
+4. Swap the menu's raccoon stand-in (`src/suite/Host.tsx`) for Rodney's art.
 
 ## Handoff
 
-- Nothing in flight: `main` is pushed and is the only branch. New work starts a fresh branch
-  from `main`. On the user's PC, the untracked `handover.md` (out of date) and
+- In flight: `claude/blissful-ritchie-nwb0eo` (Chess and Checkers), pushed. New work starts a
+  fresh branch from `main`. On the user's PC, the untracked `handover.md` (out of date) and
   `m7b-worlds-4-5.png` are the user's own: leave them. `.claude/worktrees/` was cleared Dec 19;
   lint ignores `.claude`, so future session worktrees there don't break `npm run check`.
 - Gotchas: in a worktree the dev server can't load the bundled font (a harmless 403); run

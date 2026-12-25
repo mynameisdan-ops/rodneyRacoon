@@ -1,7 +1,7 @@
 import type { ComponentType } from 'react';
 import { defineGame, type GameDefinition, type GameProps } from '../suite/contract';
 import { BoardProgress } from './parent';
-import { emptySave, migrateSave, SAVE_VERSION, type BoardSave } from './save';
+import { emptySave, migrateSave, SAVE_VERSION, summary, type BoardSave } from './save';
 
 /** A board game's `GameDefinition`: chess and checkers save and report alike. */
 export function defineBoardGame(
@@ -14,7 +14,7 @@ export function defineBoardGame(
   return defineGame<BoardSave>({
     ...def,
     save: { version: SAVE_VERSION, empty: emptySave, migrate: migrateSave },
-    summary: () => ({ stars: 0, maxStars: 0 }),
+    summary,
     reset: emptySave,
     Progress: BoardProgress,
   });

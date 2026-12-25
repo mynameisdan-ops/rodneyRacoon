@@ -1,6 +1,6 @@
 # Project Plan: "The Long Way Home"
 
-Last updated Dec 18, 2026 (M15, the Hometown Fair, §3a, and M8, the Look picker, §5, built and
+Last updated Dec 25, 2026 (M16, Chess and Checkers, built; M15, the Hometown Fair, §3a, and M8, the Look picker, §5, built and
 merged; M10 done after the tablet play-test; the game is the first of a suite, `src/suite/CLAUDE.md`). The forward plan: design, milestones with their status, and open
 questions. Update it when a design decision changes or a milestone moves. Current state:
 `STATUS.md`. History: `docs/decisions.md` (older entries in `docs/archive/`). Where code lives
@@ -332,6 +332,7 @@ branch, ⬜ not started.
 | — | Dec 2 feedback: "+ and − only" and the Harder/Faster trails (A Long Way Home) | A child walks home without × and ÷, then replays harder | ✅ (built on `claude/project-thread-6nbmtd`, Dec 2) |
 | M14 | Magpie on the Map: the world-geography detective game (60 places, 6 regions × 5 cases, 3 age bands, voices, parent tabs) | A child catches a thief from the menu's Magpie tile | ✅ (built on `claude/project-thread-lypi34`, Dec 2) |
 | M15 | The fractions world after level 40 (decided Dec 18): 8 bonus levels with whole-number answers ("½ of 12"), the Hometown Fair, on every trail (design: §3a) | A child who got home plays fractions at the fair | ✅ (built Dec 18 on `m15-hometown-fair`; play-test with the 9-year-old) |
+| M16 | Chess and Checkers: two players on one device, then against Rodney (three levels), on a shared board kit (`src/board/`) | A child plays a sibling or Rodney from the menu | 🟡 (built Dec 25 on `claude/blissful-ritchie-nwb0eo`) |
 
 **Open gaps:** none for the deploy (live on Pages since Nov 6; every push to `main` deploys). The repainted scenes
 and the new audio haven't been checked on the tablet yet (M10); if the first frame of a scene
