@@ -3,7 +3,7 @@ import { defineGame, type GameDefinition, type GameProps } from '../suite/contra
 import { BoardProgress } from './parent';
 import { emptySave, migrateSave, SAVE_VERSION, summary, type BoardSave } from './save';
 
-/** A board game's `GameDefinition`: chess and checkers save and report alike. */
+/** A board game's `GameDefinition`: chess, checkers and backgammon save and report alike. */
 export function defineBoardGame(
   def: Pick<GameDefinition<BoardSave>, 'id' | 'title' | 'ages'> & {
     /** The board's colors and two pieces for the tile. */

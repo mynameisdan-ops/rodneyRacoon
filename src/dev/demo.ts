@@ -33,6 +33,9 @@ import { DEFAULT_AUDIO, migrate } from '../state/schema';
  *     #demo/library/caught  #demo/library/midnight  (Library After Dark; add /easy, /medium or /hard)
  *   #demo/chess  #demo/chess/play (a friend)  #demo/chess/easy (Rodney; or /medium, /hard)
  *     #demo/chess/play/f2f3,e7e5,g2g4 (after those moves), and the same for #demo/checkers
+ *     and #demo/backgammon (its log: #demo/backgammon/easy/31,8.3,6.1,end)
+ *   #demo/mahjong  #demo/mahjong/boards  #demo/mahjong/turtle (a layout, alone)
+ *     #demo/mahjong/friend (in turns; or /easy, /medium, /hard against Rodney)
  *   #demo/page/12/blocks, #demo/page/3/mix, #demo/page/3/mix+blocks (Sam with those settings on)
  *   #demo/opening (the story opening, as the map's replay button plays it), #demo/map/1/new (Sam
  *     with nothing played: level 1 starts with the opening)
@@ -228,6 +231,7 @@ function screenFor(hash: string, sam: Profile): Screen {
     }
     case 'chess':
     case 'checkers':
+    case 'backgammon':
       // #demo/chess (its start screen), #demo/chess/play (a friend) or /easy, /medium, /hard
       // (Rodney), then the moves so far: #demo/chess/easy/e2e4,e7e5.
       return {
@@ -240,6 +244,17 @@ function screenFor(hash: string, sam: Profile): Screen {
             }
           : undefined,
       };
+    case 'mahjong': {
+      // #demo/mahjong (start), /boards, /<layout> (alone), /friend, /easy, /medium or /hard.
+      const turns = ['friend', 'easy', 'medium', 'hard'].includes(arg ?? '');
+      return {
+        name: 'game',
+        id: name,
+        devStart: arg
+          ? { layout: turns ? undefined : arg, level: turns ? arg : undefined, seed: 7 }
+          : undefined,
+      };
+    }
     default:
       return { name: 'menu' };
   }

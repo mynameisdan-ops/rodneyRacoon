@@ -12,8 +12,7 @@ const save: BoardSave = {
   side: 1,
   current: { moves: ['e2e4'], foe: { level: 'medium', side: 1 } },
 };
-const long = Array.from({ length: 40 }, () => 'x');
-const end = (winner: 0 | 1 | null, moves = long) => ({ moves, outcome: { winner, reason: 'x' } });
+const end = (winner: 0 | 1 | null) => ({ moves: ['x'], outcome: { winner, reason: 'x' } });
 
 describe('board game saves', () => {
   it('keeps a good save', () => expect(migrateSave(save)).toEqual(save));
@@ -52,9 +51,9 @@ describe('board game saves', () => {
   it('pays for playing Rodney, more for winning, nothing for a friend or a quick loss', () => {
     const foe = { level: 'easy', side: 0 } as const;
     const { played, won } = BOARD.coins;
-    expect(gameCoins(foe, end(0))).toBe(won.easy + played);
-    expect(gameCoins(foe, end(1))).toBe(played);
-    expect(gameCoins(foe, end(1, ['a', 'b', 'c', 'd']))).toBe(0);
-    expect(gameCoins(null, end(0))).toBe(0);
+    expect(gameCoins(foe, 0, 20)).toBe(won.easy + played);
+    expect(gameCoins(foe, 1, 20)).toBe(played);
+    expect(gameCoins(foe, 1, 2)).toBe(0);
+    expect(gameCoins(null, 0, 20)).toBe(0);
   });
 });

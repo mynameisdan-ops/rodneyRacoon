@@ -1,13 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { avatarForProfile } from '../art/hero/avatar';
-import { Hero } from '../art/hero/Hero';
-import { Rodney } from '../art/rodney/Rodney';
 import { playSfx, playSting } from '../audio/engine';
 import type { PlayerView } from '../suite/contract';
 import { MenuButton } from '../ui/MenuButton';
 import { HomeIcon, SpeakerIcon } from '../ui/icons';
 import { Board } from './Board';
-import { openOpponent, type Opponent } from './brain';
+import { boardAnswer, openOpponent, type Opponent } from './brain';
 import { BOARD } from './config';
 import { EndCard } from './EndCard';
 import type { BoardKit } from './kit';
@@ -107,7 +104,7 @@ export function PlayScreen<P>({
   const plays = foe !== null;
   useEffect(() => {
     if (!plays) return;
-    const o = openOpponent(kit.brain, kit.makeWorker);
+    const o = openOpponent(boardAnswer(kit.brain), kit.makeWorker);
     opponent.current = o;
     return () => o.close();
   }, [plays, kit]);
@@ -212,26 +209,17 @@ export function PlayScreen<P>({
           .map((p) => (p.sq === shown!.from ? { ...p, sq: at } : p));
 
   const top: Side = flipped ? 0 : 1;
-  const seat = (side: Side) => {
-    const isRodney = foe !== null && side !== foe.side;
-    return (
-      <Seat
-        kit={kit}
-        who={
-          !foe ? (
-            <Piece piece={{ side, kind: kit.crest }} size={84} />
-          ) : isRodney ? (
-            <Rodney size={88} />
-          ) : (
-            <Hero avatar={avatarForProfile(player)} pose="idle" size={106} pet={false} />
-          )
-        }
-        name={!foe ? kit.sides[side] : isRodney ? 'Rodney' : player.name}
-        taken={match.taken[side]}
-        say={outcome || turn !== side ? null : isRodney ? 'Hmm…' : 'Your turn!'}
-      />
-    );
-  };
+  const seat = (side: Side) => (
+    <Seat look={kit} player={player} foe={foe} side={side} on={!outcome && turn === side}>
+      <div className="bg-seat__taken">
+        {match.taken[side].map((p, i) => (
+          <span key={i}>
+            <Piece piece={p} size={34} />
+          </span>
+        ))}
+      </div>
+    </Seat>
+  );
 
   return (
     <div className={`bg-play bg--${kit.theme}`}>
@@ -331,7 +319,7 @@ export function PlayScreen<P>({
 
       {outcome && card && (
         <EndCard
-          kit={kit}
+          look={kit}
           player={player}
           foe={foe}
           outcome={outcome}

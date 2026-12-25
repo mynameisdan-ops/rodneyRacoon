@@ -1,6 +1,6 @@
 # Status: Mr. Rodgers' Neighborhood (rodneyRacoon)
 
-Last updated: Dec 25, 2026 (Chess and Checkers, M16, built and merged).
+Last updated: Dec 25, 2026 (Backgammon and Mahjong, M17, built, not merged yet).
 History: `docs/decisions.md`.
 
 ## Goals
@@ -21,13 +21,16 @@ rewards, audio and parent settings. (Met Dec 18; what's left is play-testing and
 
 ## Current state
 
-- **Everything is on `main`** and live at https://mynameisdan-ops.github.io/rodneyRacoon/ (every
+- **Everything but M17 is on `main`** and live at https://mynameisdan-ops.github.io/rodneyRacoon/ (every
   push to `main` deploys). No open PRs.
-- **A suite of seven games** behind a main menu, sharing players, one wallet, the shop, the hero,
+- **A suite of nine games** behind a main menu, sharing players, one wallet, the shop, the hero,
   sound and math stats (save v11): The Long Way Home, Crunchy Numbers, Magpie on the Map, Western
-  Wagons, Library After Dark, Chess and Checkers (each has a `CLAUDE.md` in `src/games/<id>/`).
+  Wagons, Library After Dark, Chess, Checkers, Backgammon and Mahjong (each has a `CLAUDE.md` in `src/games/<id>/`).
 - **Chess and Checkers (M16):** full rules, with a friend on one device or against Rodney at three
   levels; take-back, a saved game to pick up, a star per level beaten (`src/board/CLAUDE.md`).
+- **Backgammon and Mahjong (M17, on `claude/blissful-ritchie-nwb0eo`):** backgammon with a friend or
+  Rodney; Mahjong is the tile-matching game: six boards alone (28 to 144 tiles, always solvable),
+  or taking turns for points with a friend or Rodney. Both pick up where they were left.
 - **The Long Way Home:** M0–M10 built: 40 levels with cut scenes, the twister opening, adaptive
   difficulty, the chaser, rewards, audio, Settings and stats, the × ÷ mix, Blocks, "+ and −
   only", and the Harder and Faster trails after home.
@@ -38,12 +41,14 @@ rewards, audio and parent settings. (Met Dec 18; what's left is play-testing and
   unnamed presets (save v11, `Player.look`). Every hat checked on every hair style
   (`#gallery-look-hats`).
 - **Play-tested Dec 18** on the PC and the tablet (installed from Pages): it went well.
-- **Checks:** 847 unit tests, lint (7 old fast-refresh warnings) and build pass; CI runs them.
+- **Checks:** 888 unit tests, lint (7 old fast-refresh warnings) and build pass; CI runs them.
 
 ## Waiting on a play-test
 
 - Chess and Checkers: can each child beat Easy; is Hard quick enough on the tablet; the menu's
   smaller tiles (three a row now).
+- Backgammon: is tapping a point clear without help; is "to go" (steps left) understood? Mahjong:
+  are the Turtle's tiles big enough on the tablet; is the matching game the one that was wanted?
 - The × ÷ mix (30%), the Blocks wait (5 s) and readability on the tablet.
 - The Look picker: can each child find a look that's theirs? Long hair in the cut scenes (wind)
   hasn't been looked at.
@@ -54,7 +59,7 @@ rewards, audio and parent settings. (Met Dec 18; what's left is play-testing and
 
 ## Next steps
 
-1. Try Chess and Checkers on the tablet.
+1. Merge M17 to `main`, then try the four board games on the tablet.
 2. Play with the kids: each builds their look (✎ on the players screen), and the 9-year-old plays
    the Hometown Fair. Note what they say in `docs/feedback.md`.
 3. Work through `docs/feedback.md` (one branch per batch, as before).
@@ -62,7 +67,7 @@ rewards, audio and parent settings. (Met Dec 18; what's left is play-testing and
 
 ## Handoff
 
-- Nothing in flight. New work starts a fresh branch from `main`. On the user's PC, the untracked `handover.md` (out of date) and
+- M17 waits on its branch for a go-ahead to merge. New work starts a fresh branch from `main`. On the user's PC, the untracked `handover.md` (out of date) and
   `m7b-worlds-4-5.png` are the user's own: leave them. `.claude/worktrees/` was cleared Dec 19;
   lint ignores `.claude`, so future session worktrees there don't break `npm run check`.
 - Gotchas: in a worktree the dev server can't load the bundled font (a harmless 403); run

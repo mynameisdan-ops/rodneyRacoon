@@ -1,4 +1,4 @@
-import { serveBrain } from '../../../board/brain';
+import { boardAnswer, serveBrain } from '../../../board/brain';
 import { checkersBrain } from './brain';
 
-serveBrain(checkersBrain);
+serveBrain(boardAnswer(checkersBrain));

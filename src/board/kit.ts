@@ -3,17 +3,13 @@ import type { SongId } from '../content/music';
 import type { Brain } from './brain';
 import type { BoardRules, Piece } from './rules';
 
-/** Everything the shared screens need to know about one board game. */
-export interface BoardKit<P> {
-  rules: BoardRules<P>;
-  /** How the computer plays it, and a worker that thinks with it (`serveBrain`). */
-  brain: Brain<P>;
-  makeWorker(): Worker;
+/** What the start screen, the seats and the end card need to know about a two-sided game. */
+export interface TableLook {
   title: string;
-  /** Styles the board: `bg--<theme>` in `board.css`. */
-  theme: 'chess' | 'checkers';
+  /** Colors the board and the table: `bg--<theme>` in `board.css`. */
+  theme: 'chess' | 'checkers' | 'backgammon' | 'mahjong';
   song: SongId;
-  /** What the two sides are called; the first one starts. */
+  /** What the two sides are called. */
   sides: readonly [string, string];
   /** A piece drawn to fill `size` × `size`. */
   Piece: ComponentType<{ piece: Piece; size: number }>;
@@ -21,6 +17,14 @@ export interface BoardKit<P> {
   crest: string;
   /** What to say when a game ends, by `Outcome.reason` ("Checkmate!"). */
   endings: Record<string, string>;
+}
+
+/** Everything the shared screens need to know about a game on the 8×8 board. */
+export interface BoardKit<P> extends TableLook {
+  rules: BoardRules<P>;
+  /** How the computer plays it, and a worker that thinks with it (`serveBrain`). */
+  brain: Brain<P>;
+  makeWorker(): Worker;
   /** Shown while `danger` is on ("Check!"). */
   dangerText?: string;
   /** Said when a jump must be taken; the pieces that can are lit. */

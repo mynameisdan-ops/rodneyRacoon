@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { avatarForProfile } from '../art/hero/avatar';
 import { Hero } from '../art/hero/Hero';
 import { Rodney, type RodneyPose } from '../art/rodney/Rodney';
@@ -7,12 +7,16 @@ import type { GameProps } from '../suite/contract';
 import { SpeakerIcon } from '../ui/icons';
 import { Stars } from '../ui/Stars';
 import { LEVEL_NAME, LEVELS } from './config';
-import type { BoardKit } from './kit';
+import type { TableLook } from './kit';
 import type { Side } from './rules';
-import type { BoardSave, Foe } from './save';
+import type { Foe, MatchSave } from './save';
 
-interface Props<P> extends Omit<GameProps<BoardSave>, 'update' | 'earn' | 'logFacts'> {
-  kit: BoardKit<P>;
+interface Props extends Omit<GameProps<MatchSave>, 'update' | 'earn' | 'logFacts'> {
+  look: TableLook;
+  /** Said under each side when picking one; left out, there's nothing to pick. */
+  sideNotes?: readonly [string, string];
+  /** A way to play alone, as the first card. */
+  solo?: { art: ReactNode; name: string; onPick(): void };
   /** Picks up the saved game; null when there isn't one. */
   onContinue: (() => void) | null;
   onPlay(foe: Foe): void;
@@ -21,8 +25,10 @@ interface Props<P> extends Omit<GameProps<BoardSave>, 'update' | 'earn' | 'logFa
 const LEVEL_POSE: readonly RodneyPose[] = ['wave', 'idle', 'cheer'];
 
 /** The start screen: pictures say who plays and how hard it is, the words are extra. */
-export function TitleScreen<P>({
-  kit,
+export function TitleScreen({
+  look,
+  sideNotes,
+  solo,
   player,
   save,
   muted,
@@ -31,17 +37,17 @@ export function TitleScreen<P>({
   onContinue,
   onPlay,
   exit,
-}: Props<P>) {
+}: Props) {
   /** Against Rodney: pick a side and a level. */
   const [setup, setSetup] = useState(false);
-  const [side, setSide] = useState<Side>(save.side);
-  const { Piece } = kit;
+  const [side, setSide] = useState<Side>(sideNotes ? save.side : 0);
+  const { Piece } = look;
   const hero = (size: number) => (
     <Hero avatar={avatarForProfile(player)} pose="cheer" size={size} pet={false} />
   );
 
   return (
-    <div className={`bg-title bg--${kit.theme}`}>
+    <div className={`bg-title bg--${look.theme}`}>
       <WorldBackdrop worldId="backyard" height={800} horizon={420} groundTop={560} />
       <div className="bg-title__bar">
         <button
@@ -52,7 +58,7 @@ export function TitleScreen<P>({
         >
           ◀
         </button>
-        <h1 className="bg-title__name">{kit.title}</h1>
+        <h1 className="bg-title__name">{look.title}</h1>
         <button
           type="button"
           className="icon-button"
@@ -65,18 +71,24 @@ export function TitleScreen<P>({
       </div>
 
       {!setup && (
-        <div className="bg-title__cards">
+        <div className={solo ? 'bg-title__cards bg-title__cards--three' : 'bg-title__cards'}>
+          {solo && (
+            <button type="button" className="bg-card" onClick={solo.onPick}>
+              <span className="bg-card__art">{solo.art}</span>
+              <span className="bg-card__name">{solo.name}</span>
+            </button>
+          )}
           <button type="button" className="bg-card" onClick={() => onPlay(null)}>
             <span className="bg-card__art">
-              <Piece piece={{ side: 0, kind: kit.crest }} size={170} />
-              <Piece piece={{ side: 1, kind: kit.crest }} size={170} />
+              <Piece piece={{ side: 0, kind: look.crest }} size={solo ? 140 : 170} />
+              <Piece piece={{ side: 1, kind: look.crest }} size={solo ? 140 : 170} />
             </span>
             <span className="bg-card__name">2 players</span>
           </button>
           <button type="button" className="bg-card" onClick={() => setSetup(true)}>
             <span className="bg-card__art">
-              {hero(230)}
-              <Rodney pose="wave" size={200} />
+              {hero(solo ? 200 : 230)}
+              <Rodney pose="wave" size={solo ? 170 : 200} />
             </span>
             <span className="bg-card__name">Play Rodney</span>
           </button>
@@ -90,24 +102,26 @@ export function TitleScreen<P>({
 
       {setup && (
         <>
-          <div className="bg-sides" role="radiogroup" aria-label="Your pieces">
-            {([0, 1] as const).map((s) => (
-              <button
-                key={s}
-                type="button"
-                role="radio"
-                aria-checked={s === side}
-                className={s === side ? 'bg-side bg-side--on' : 'bg-side'}
-                onClick={() => setSide(s)}
-              >
-                <Piece piece={{ side: s, kind: kit.crest }} size={100} />
-                <span>
-                  {kit.sides[s]}
-                  <small>{s === 0 ? 'goes first' : 'goes second'}</small>
-                </span>
-              </button>
-            ))}
-          </div>
+          {sideNotes && (
+            <div className="bg-sides" role="radiogroup" aria-label="Your pieces">
+              {([0, 1] as const).map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  role="radio"
+                  aria-checked={s === side}
+                  className={s === side ? 'bg-side bg-side--on' : 'bg-side'}
+                  onClick={() => setSide(s)}
+                >
+                  <Piece piece={{ side: s, kind: look.crest }} size={100} />
+                  <span>
+                    {look.sides[s]}
+                    <small>{sideNotes[s]}</small>
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
           <div className="bg-title__cards bg-title__cards--levels">
             {LEVELS.map((level, i) => (
               <button

@@ -1,5 +1,5 @@
 /*
- * The board games (chess and checkers), in design units on the 1280×800 stage: seats down the
+ * The board games' shared look, in design units on the 1280×800 stage: seats down the
  * left, the board in the middle, buttons down the right. `bg--chess` and `bg--checkers` set the
  * colors of the board and the table.
  */
@@ -14,6 +14,14 @@
   --bg-dark: #5b7f5e;
   --bg-table: #c98a4b;
   --bg-table-2: #bd7d40;
+}
+.bg--backgammon {
+  --bg-table: #7a5a9a;
+  --bg-table-2: #70518f;
+}
+.bg--mahjong {
+  --bg-table: #2f8a6a;
+  --bg-table-2: #2a7f61;
 }
 
 /* ---- the start screen ---- */
@@ -84,6 +92,13 @@
   right: 0;
   width: 400px;
   margin: 0 auto;
+}
+
+.bg-title__cards--three {
+  gap: 28px;
+}
+.bg-title__cards--three .bg-card {
+  width: 380px;
 }
 
 /* Against Rodney: which pieces, then how hard. */

@@ -1,0 +1,178 @@
+/* Mahjong (design units); the table, seats and cards are in `src/board/board.css`. */
+
+/* ---- the boards ---- */
+.mj-boards {
+  position: absolute;
+  top: 40px;
+  left: 128px;
+  right: 60px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px 28px;
+}
+.mj-board {
+  width: auto;
+  height: 340px;
+  padding: 20px;
+}
+.mj-board svg {
+  flex: none;
+}
+.mj-board__name {
+  font-size: 36px;
+}
+.mj-board__name small {
+  font-size: 24px;
+  color: var(--ink-soft);
+}
+
+/* ---- the buttons ---- */
+.mj-tools {
+  position: absolute;
+  left: 18px;
+  top: 24px;
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+.mj-tools .icon-button {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.mj-left {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  font-size: 40px;
+  color: #fff8e8;
+  -webkit-text-stroke: 7px var(--ink);
+  paint-order: stroke fill;
+}
+.mj-mix--now {
+  background-color: var(--gold);
+}
+.mj-tools--turns {
+  position: static;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px 18px;
+}
+.mj-seats .bg-seat {
+  height: 238px;
+}
+.mj-seats .bg-seat__turn {
+  margin-top: auto;
+}
+.mj-score {
+  font-size: 48px;
+  line-height: 1;
+}
+.mj-score small {
+  font-size: 22px;
+}
+
+/* ---- the tiles ---- */
+.mj-pile {
+  position: absolute;
+  /* Keeps the layers' stacking inside, under the cards. */
+  isolation: isolate;
+  inset: 0;
+  pointer-events: none;
+}
+.mj-tile {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  pointer-events: auto;
+  touch-action: none;
+  transition: transform 100ms;
+}
+.mj-tile svg {
+  display: block;
+}
+.mj-tile:focus-visible {
+  outline: 5px solid #3a86ff;
+  border-radius: 12px;
+}
+.mj-tile--held {
+  transform: translateY(-8px) scale(1.06);
+}
+.mj-tile--held::after,
+.mj-tile--shown::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border: 7px solid #ffb400;
+  border-radius: 14px;
+  background: rgba(255, 210, 63, 0.3);
+}
+.mj-tile--shown::after {
+  animation: bg-pulse 0.5s ease-in-out infinite alternate;
+}
+/* Two names for one shake, so tapping again starts it over. */
+.mj-tile--shake {
+  animation: bg-shake 0.35s;
+}
+.mj-tile--shake2 {
+  animation: mj-shake 0.35s;
+}
+@keyframes mj-shake {
+  25%,
+  75% {
+    transform: translateX(-7px);
+  }
+  50% {
+    transform: translateX(7px);
+  }
+}
+.mj-tile--leaving {
+  pointer-events: none;
+  animation: mj-pop 420ms ease-in both;
+}
+@keyframes mj-pop {
+  35% {
+    opacity: 1;
+    transform: scale(1.22) rotate(-4deg);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.3) rotate(16deg);
+  }
+}
+.mj-plus {
+  position: absolute;
+  top: -10px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 60px;
+  color: #ffd23f;
+  -webkit-text-stroke: 10px var(--ink);
+  paint-order: stroke fill;
+}
+
+.mj-stuck {
+  position: absolute;
+  left: 250px;
+  right: 0;
+  top: 300px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  pointer-events: none;
+}
+.mj-stuck .big-button {
+  pointer-events: auto;
+}
+.mj-stuck .bg-say__pop {
+  font-size: 72px;
+}

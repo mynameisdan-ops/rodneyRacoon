@@ -1,0 +1,211 @@
+/* Backgammon's table (design units); the shared parts are in `src/board/board.css`. */
+.bk-seats {
+  left: 14px;
+  width: 198px;
+}
+.bk-seats .bg-seat {
+  height: 226px;
+  padding: 10px;
+}
+.bk-seats .bg-seat__who {
+  gap: 4px;
+}
+.bk-seats .bg-seat__name {
+  font-size: 24px;
+}
+.bk-seats .bg-seat__name--long {
+  font-size: 18px;
+}
+.bk-seats .bg-seat__turn {
+  margin-top: auto;
+}
+.bk-pips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 30px;
+}
+.bk-pips small {
+  font-size: 18px;
+}
+.bk-tools {
+  display: grid;
+  grid-template-columns: 72px 72px;
+  justify-content: center;
+  gap: 16px 20px;
+}
+.bk-tools .icon-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.bk-frame {
+  left: 226px;
+  top: 18px;
+  padding: 10px;
+}
+.bk-board {
+  position: relative;
+  /* Keeps the checkers' and dice's stacking inside, under the cards. */
+  isolation: isolate;
+  width: 1012px;
+  height: 728px;
+  background: #2f7a63;
+  outline: 3px solid var(--ink);
+  touch-action: none;
+}
+.bk-felt {
+  position: absolute;
+  inset: 0;
+}
+.bk-spike {
+  fill: #c9553f;
+  stroke: rgba(26, 18, 32, 0.55);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.bk-spike--light {
+  fill: #f3dcae;
+}
+.bk-bar,
+.bk-tray {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, #6d4326, #8a5a34 40%, #6d4326);
+  box-shadow: 0 0 0 3px var(--ink);
+}
+.bk-tray::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 10px;
+  margin-top: -5px;
+  background: var(--ink);
+}
+/* A small house and the side's checker, faint, until checkers cover them. */
+.bk-crest {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0.55;
+}
+
+.bk-place,
+.bk-bar-button {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  touch-action: none;
+}
+.bk-place:focus-visible,
+.bk-bar-button:focus-visible {
+  outline: 6px solid #3a86ff;
+  outline-offset: -6px;
+}
+/* A place the held checker can go: it glows, with a dot at its open end. */
+.bk-place--target {
+  z-index: 60;
+  background: rgba(255, 226, 122, 0.45);
+  box-shadow: inset 0 0 0 5px #ffd23f;
+}
+.bk-place--target::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 14px;
+  width: 30px;
+  height: 30px;
+  margin-left: -15px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: #ffd23f;
+}
+.bk-place--top.bk-place--target::after {
+  top: auto;
+  bottom: 14px;
+}
+
+.bk-man {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  transition: transform 380ms cubic-bezier(0.3, 0.8, 0.4, 1);
+}
+.bk-man svg,
+.bk-die svg,
+.bk-go svg {
+  display: block;
+}
+/* A checker that can move: a gold ring that pulses (opacity only). */
+.bk-man--can::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border: 6px solid #ffe27a;
+  border-radius: 50%;
+  animation: bg-pulse 0.7s ease-in-out infinite alternate;
+}
+
+/* The strip between the points: dice on the right, what to do on the left. */
+.bk-dice,
+.bk-act {
+  position: absolute;
+  top: 300px;
+  height: 128px;
+  width: 432px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  z-index: 50;
+}
+.bk-dice {
+  left: 496px;
+  pointer-events: none;
+}
+.bk-act {
+  left: 0;
+  pointer-events: none;
+}
+.bk-act button {
+  pointer-events: auto;
+}
+.bk-die {
+  animation: bk-tumble 520ms cubic-bezier(0.3, 1.3, 0.5, 1) both;
+}
+.bk-die--used svg {
+  opacity: 0.35;
+}
+@keyframes bk-tumble {
+  from {
+    opacity: 0;
+    transform: translate(160px, -60px) rotate(420deg) scale(0.6);
+  }
+}
+.bk-go {
+  min-width: 150px;
+  padding: 0 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 42px;
+}
+.bk-undo {
+  width: 88px;
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bk-stuck {
+  white-space: nowrap;
+}

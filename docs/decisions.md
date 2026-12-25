@@ -61,3 +61,15 @@ settings), `docs/archive/decisions-2026-11.md` (Nov 6–13, 2026: Pages, the blo
 - Coins only against Rodney (with a friend only one child would get them); a star per level beaten.
 - The menu now has three smaller tiles a row, or the new games would sit out of sight below the
   fold; the Settings tabs wrap. One new theme, `board`.
+
+## 2026-12-25: Backgammon and Mahjong (M17, `claude/blissful-ritchie-nwb0eo`)
+
+- Asked for: "mahjong and backgammon as well". Mahjong is read as tile matching (clear a pile by
+  pairs), not the four-player game: that one needs hidden hands, so it can't share a screen, and
+  is hard at 6. To keep two players and Rodney, it can also be played in turns for points.
+- Every deal can be cleared (built by taking the board apart backwards); a stuck board is shuffled.
+- The Chinese characters are drawn as strokes, with a small digit or letter, so no font is needed.
+- Backgammon has no doubling cube. The dice are in the save, so leaving can't get a new roll; steps
+  can be taken back until ✓ ends the turn, never the roll.
+- In seeded games Medium beat Easy 262 of 300, Hard beat Medium 97 of 120 (dice even things out).
+- `src/board/` split: `TableLook` and `MatchSave` hold what a game without an 8×8 board needs.

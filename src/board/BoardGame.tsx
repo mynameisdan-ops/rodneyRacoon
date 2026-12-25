@@ -57,7 +57,8 @@ export function BoardGame<P>({ kit, devStart, ...props }: Props<P>) {
     return (
       <TitleScreen
         {...props}
-        kit={kit}
+        look={kit}
+        sideNotes={['goes first', 'goes second']}
         onContinue={saved && (() => begin(saved, current!.foe))}
         onPlay={(foe) => {
           if (foe) update((s) => ({ ...s, side: foe.side }));
@@ -77,7 +78,8 @@ export function BoardGame<P>({ kit, devStart, ...props }: Props<P>) {
       setMuted={setMuted}
       onChange={(match) => {
         update((s) => afterMove(s, foe, match));
-        return earn(gameCoins(foe, match));
+        const mine = match.moves.filter((_, i) => i % 2 === foe?.side).length;
+        return match.outcome ? earn(gameCoins(foe, match.outcome.winner, mine)) : 0;
       }}
       onAgain={() => begin(newMatch(kit.rules), foe)}
       onHome={() => setGame(null)}

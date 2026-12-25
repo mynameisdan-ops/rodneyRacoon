@@ -1,10 +1,10 @@
 import type { PlayerView } from '../suite/contract';
 import { Stat } from '../ui/SettingsParts';
 import { LEVEL_NAME, LEVELS } from './config';
-import type { BoardSave } from './save';
+import type { MatchSave } from './save';
 
-/** The parent's Progress tab for chess and checkers. */
-export function BoardProgress({ save }: { player: PlayerView; save: BoardSave }) {
+/** The parent's Progress tab for the two-sided games. */
+export function BoardProgress({ save }: { player: PlayerView; save: MatchSave }) {
   return (
     <>
       <table className="progress__table">

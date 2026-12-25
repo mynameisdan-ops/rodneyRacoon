@@ -4,7 +4,7 @@ import { replay } from './match';
 import { moveKey, type BoardRules } from './rules';
 import { think, type Thinker } from './search';
 
-/** Everything the computer needs to play one game. */
+/** Everything the computer needs to play one game on the 8×8 board. */
 export interface Brain<P> {
   rules: BoardRules<P>;
   mind: Thinker<P>;
@@ -16,23 +16,28 @@ export interface Question {
   level: Level;
 }
 
-/** The computer's move after `moves`, as a `moveKey`. */
-export function answer<P>({ rules, mind, skill }: Brain<P>, { moves, level }: Question): string {
-  const match = replay(rules, moves)!;
-  const end = performance.now() + BOARD.thinkMs;
-  const move = think(rules, mind, match.pos, {
-    skill: skill[level],
-    rng: createRng(randomSeed()),
-    seen: match.seen,
-    late: () => performance.now() > end,
-  });
-  return moveKey(move!);
-}
+/** Answers a question with a move, written the way the game saves it. */
+export type Answer = (question: Question) => string;
+
+/** The computer's move after `moves` in a game on the 8×8 board, as a `moveKey`. */
+export const boardAnswer =
+  <P>({ rules, mind, skill }: Brain<P>): Answer =>
+  ({ moves, level }) => {
+    const match = replay(rules, moves)!;
+    const end = performance.now() + BOARD.thinkMs;
+    const move = think(rules, mind, match.pos, {
+      skill: skill[level],
+      rng: createRng(randomSeed()),
+      seen: match.seen,
+      late: () => performance.now() > end,
+    });
+    return moveKey(move!);
+  };
 
 /** In a game's worker file: answers each question it is sent. */
-export function serveBrain<P>(brain: Brain<P>): void {
+export function serveBrain(answer: Answer): void {
   self.onmessage = (e: MessageEvent<{ id: number; question: Question }>) =>
-    self.postMessage({ id: e.data.id, key: answer(brain, e.data.question) });
+    self.postMessage({ id: e.data.id, key: answer(e.data.question) });
 }
 
 export interface Opponent {
@@ -41,14 +46,14 @@ export interface Opponent {
 }
 
 /** Thinks in a worker, so the board stays smooth; if there can't be one, thinks right here. */
-export function openOpponent<P>(brain: Brain<P>, makeWorker: () => Worker): Opponent {
+export function openOpponent(answer: Answer, makeWorker: () => Worker): Opponent {
   let worker: Worker | null = null;
   let nextId = 0;
   const waiting = new Map<number, { question: Question; done: (key: string) => void }>();
   const giveUp = () => {
     worker?.terminate();
     worker = null;
-    for (const { question, done } of waiting.values()) done(answer(brain, question));
+    for (const { question, done } of waiting.values()) done(answer(question));
     waiting.clear();
   };
   try {
@@ -64,7 +69,7 @@ export function openOpponent<P>(brain: Brain<P>, makeWorker: () => Worker): Oppo
   return {
     ask: (question) =>
       new Promise((done) => {
-        if (!worker) return done(answer(brain, question));
+        if (!worker) return done(answer(question));
         const id = nextId++;
         waiting.set(id, { question, done });
         worker.postMessage({ id, question });

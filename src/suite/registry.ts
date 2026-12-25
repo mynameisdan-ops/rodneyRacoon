@@ -1,8 +1,10 @@
+import { backgammon } from '../games/backgammon';
 import { checkers } from '../games/checkers';
 import { chess } from '../games/chess';
 import { crunchyNumbers } from '../games/crunchy-numbers';
 import { libraryAfterDark } from '../games/library-after-dark';
 import { longWayHome } from '../games/long-way-home';
+import { mahjong } from '../games/mahjong';
 import { magpieMap } from '../games/magpie-map';
 import { westernWagons } from '../games/western-wagons';
 import type { GameDefinition } from './contract';
@@ -21,6 +23,8 @@ export const GAMES: readonly AnyGame[] = [
   libraryAfterDark,
   chess,
   checkers,
+  backgammon,
+  mahjong,
 ];
 
 export function getGame(id: string): AnyGame | undefined {
