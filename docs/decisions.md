@@ -49,7 +49,7 @@ settings), `docs/archive/decisions-2026-11.md` (Nov 6–13, 2026: Pages, the blo
 - Also removed the leftover session worktrees in `.claude/worktrees/` (amazing-wright, whose
   commit was in `main` and held only build output, and an empty interesting-goldberg folder).
 
-## 2026-12-25: Chess and Checkers (M16, `claude/blissful-ritchie-nwb0eo`)
+## 2026-12-25: Chess and Checkers (M16, `claude/blissful-ritchie-nwb0eo`, merged)
 
 - Asked for: both games, two players first, then a computer opponent. They share a kit,
   `src/board/`; each game adds only its rules, thinking, pieces and tile. Move generators match the
