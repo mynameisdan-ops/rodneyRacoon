@@ -62,7 +62,7 @@ settings), `docs/archive/decisions-2026-11.md` (Nov 6–13, 2026: Pages, the blo
 - The menu now has three smaller tiles a row, or the new games would sit out of sight below the
   fold; the Settings tabs wrap. One new theme, `board`.
 
-## 2026-12-25: Backgammon and Mahjong (M17, `claude/blissful-ritchie-nwb0eo`)
+## 2026-12-25: Backgammon and Mahjong (M17, `claude/blissful-ritchie-nwb0eo`, merged Dec 26)
 
 - Asked for: "mahjong and backgammon as well". Mahjong is read as tile matching (clear a pile by
   pairs), not the four-player game: that one needs hidden hands, so it can't share a screen, and

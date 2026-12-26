@@ -1,6 +1,6 @@
 # Status: Mr. Rodgers' Neighborhood (rodneyRacoon)
 
-Last updated: Dec 25, 2026 (Backgammon and Mahjong, M17, built, not merged yet).
+Last updated: Dec 26, 2026 (Backgammon and Mahjong, M17, built and merged).
 History: `docs/decisions.md`.
 
 ## Goals
@@ -21,14 +21,14 @@ rewards, audio and parent settings. (Met Dec 18; what's left is play-testing and
 
 ## Current state
 
-- **Everything but M17 is on `main`** and live at https://mynameisdan-ops.github.io/rodneyRacoon/ (every
+- **Everything is on `main`** and live at https://mynameisdan-ops.github.io/rodneyRacoon/ (every
   push to `main` deploys). No open PRs.
 - **A suite of nine games** behind a main menu, sharing players, one wallet, the shop, the hero,
   sound and math stats (save v11): The Long Way Home, Crunchy Numbers, Magpie on the Map, Western
   Wagons, Library After Dark, Chess, Checkers, Backgammon and Mahjong (each has a `CLAUDE.md` in `src/games/<id>/`).
 - **Chess and Checkers (M16):** full rules, with a friend on one device or against Rodney at three
   levels; take-back, a saved game to pick up, a star per level beaten (`src/board/CLAUDE.md`).
-- **Backgammon and Mahjong (M17, on `claude/blissful-ritchie-nwb0eo`):** backgammon with a friend or
+- **Backgammon and Mahjong (M17):** backgammon with a friend or
   Rodney; Mahjong is the tile-matching game: six boards alone (28 to 144 tiles, always solvable),
   or taking turns for points with a friend or Rodney. Both pick up where they were left.
 - **The Long Way Home:** M0–M10 built: 40 levels with cut scenes, the twister opening, adaptive
@@ -59,7 +59,7 @@ rewards, audio and parent settings. (Met Dec 18; what's left is play-testing and
 
 ## Next steps
 
-1. Merge M17 to `main`, then try the four board games on the tablet.
+1. Try the four board games on the tablet.
 2. Play with the kids: each builds their look (✎ on the players screen), and the 9-year-old plays
    the Hometown Fair. Note what they say in `docs/feedback.md`.
 3. Work through `docs/feedback.md` (one branch per batch, as before).
@@ -67,7 +67,7 @@ rewards, audio and parent settings. (Met Dec 18; what's left is play-testing and
 
 ## Handoff
 
-- M17 waits on its branch for a go-ahead to merge. New work starts a fresh branch from `main`. On the user's PC, the untracked `handover.md` (out of date) and
+- Nothing in flight. New work starts a fresh branch from `main`. On the user's PC, the untracked `handover.md` (out of date) and
   `m7b-worlds-4-5.png` are the user's own: leave them. `.claude/worktrees/` was cleared Dec 19;
   lint ignores `.claude`, so future session worktrees there don't break `npm run check`.
 - Gotchas: in a worktree the dev server can't load the bundled font (a harmless 403); run
